@@ -657,7 +657,6 @@ ISSUER_LOGOS = {
     "IA Brasil Notícias": "iabrasil",
     "Credly": "credly",
     "Pensador": "pensador",
-    "SuperMe": "superme",
     "Dale Carnegie Training": "dale",
     "Segware": "segware",
     "DVA Mercedes-Benz": "mercedes",
