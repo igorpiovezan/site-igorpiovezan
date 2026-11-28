@@ -271,34 +271,6 @@
         "en": "Igor Agenor Piovezan at AWS re:Invent 2019.",
         "pt-BR": "Igor Agenor Piovezan no AWS re:Invent 2019."
       }
-    },
-    {
-      "file": "photos/superme_avatar_large.webp",
-      "width": 800,
-      "height": 800,
-      "source": "https://www.superme.ai/igorpiovezan",
-      "caption": {
-        "en": "Public SuperMe profile photograph.",
-        "pt-BR": "Fotografia pública do perfil no SuperMe."
-      },
-      "alt": {
-        "en": "Igor Agenor Piovezan, public SuperMe profile photograph.",
-        "pt-BR": "Igor Agenor Piovezan, fotografia pública do perfil no SuperMe."
-      }
-    },
-    {
-      "file": "photos/superme_og-card.webp",
-      "width": 1100,
-      "height": 578,
-      "source": "https://www.superme.ai/igorpiovezan",
-      "caption": {
-        "en": "SuperMe profile card.",
-        "pt-BR": "Cartão do perfil no SuperMe."
-      },
-      "alt": {
-        "en": "SuperMe profile card for Igor Agenor Piovezan.",
-        "pt-BR": "Cartão do perfil no SuperMe de Igor Agenor Piovezan."
-      }
     }
   ],
   "logos": [
@@ -2055,15 +2027,6 @@
       "width": 198,
       "height": 36,
       "source": "https://cdn.pensador.com/img/logo.png",
-      "chip": "light"
-    },
-    {
-      "id": "superme",
-      "name": "SuperMe",
-      "file": "logos/superme.png",
-      "width": 192,
-      "height": 192,
-      "source": "https://www.superme.ai/android-chrome-192x192.png",
       "chip": "light"
     },
     {
