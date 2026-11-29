@@ -292,8 +292,12 @@
     "pt-BR": "Privacidade"
   },
   "footerNote": {
-    "en": "Public career profile. No contact form and no phone on this site.",
-    "pt-BR": "Perfil público de carreira. Este site não tem formulário nem telefone."
+    "en": "Public career profile. No contact form on this site.",
+    "pt-BR": "Perfil público de carreira. Este site não tem formulário."
+  },
+  "whatsapp": {
+    "en": "WhatsApp",
+    "pt-BR": "WhatsApp"
   },
   "connect": {
     "en": "For a conversation about technology leadership or AI-native platforms for security, smart home, and multimedia, use LinkedIn.",

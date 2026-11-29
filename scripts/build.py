@@ -877,6 +877,7 @@ def render_hero(bundle, lang, assets) -> str:
         '<p class="hero-actions">'
         f'{marked_link(assets, bundle["site"]["linkedin"], "LinkedIn", "linkedin")}'
         f'<a href="mailto:{e(bundle["site"]["email"])}">{e(bundle["site"]["email"])}</a>'
+        f'<a href="{e(bundle["site"]["whatsapp"])}" rel="noopener noreferrer">{e(ui(bundle, lang, "whatsapp"))}</a>'
         f'{cv_links(assets)}'
         f'<a href="#igor">{e(ui(bundle, lang, "publicStills"))}</a>'
         "</p></div>"
@@ -1575,8 +1576,9 @@ def llms_txt(bundle) -> str:
         f"LinkedIn: {bundle['site']['linkedin']}",
         f"GitHub: {bundle['site']['github']}",
         f"Email: {bundle['site']['email']}",
+        f"WhatsApp: {bundle['site']['whatsapp']}",
         "",
-        "This site publishes his public career only. The email above is the address on his résumé. It has no phone number and no contact form.",
+        "This site publishes his public career only. The email and WhatsApp link above are the contact details he approved from his résumé. It has no contact form.",
         "",
         "## Footprint",
         "",

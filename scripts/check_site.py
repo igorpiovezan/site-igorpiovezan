@@ -185,6 +185,13 @@ def check_prod(out: Path) -> None:
     published_email = site.get("email") or ""
     if published_email:
         blob = blob.replace(published_email, "")
+    approved_whatsapp = site.get("whatsapp") or ""
+    if approved_whatsapp:
+        found = set(re.findall(r"https://wa\.me/\d+", blob))
+        if found != {approved_whatsapp}:
+            fail(f"unexpected WhatsApp links: {sorted(found)}")
+        blob = blob.replace(approved_whatsapp, "")
+        blob = re.sub(r"WhatsApp", "", blob)
     forbidden = (
         r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}",
         r"\+\d{10,}",
