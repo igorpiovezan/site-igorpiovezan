@@ -197,6 +197,7 @@
       rect = box;
       sizedW = 0;
       sizedH = 0;
+      strength = 0;
       want = 1;
     }
 
@@ -237,17 +238,17 @@
           resize(rect);
         }
       }
-      var follow = 1 - Math.exp(-7 * dt);
-      var snap = 1 - Math.exp(-18 * dt);
+      var follow = 1 - Math.exp(-dt / 0.65);
+      var snap = 1 - Math.exp(-dt / 0.34);
       bodyX += (targetX - bodyX) * follow;
       bodyY += (targetY - bodyY) * follow;
       specX += (targetX - specX) * snap;
       specY += (targetY - specY) * snap;
-      sheenVx += ((targetX - sheenX) * 34 - sheenVx * 16) * dt;
-      sheenVy += ((targetY - sheenY) * 34 - sheenVy * 16) * dt;
+      sheenVx += ((targetX - sheenX) * 9 - sheenVx * 8) * dt;
+      sheenVy += ((targetY - sheenY) * 9 - sheenVy * 8) * dt;
       sheenX += sheenVx * dt;
       sheenY += sheenVy * dt;
-      strength += (want - strength) * (1 - Math.exp(-9 * dt));
+      strength += (want - strength) * (1 - Math.exp(-dt / 0.85));
       if (want || strength > 0.004) time += dt;
       if (!want && strength < 0.01 && host) {
         if (canvas.parentNode === host) host.removeChild(canvas);
@@ -519,27 +520,70 @@
     var items = ".logo-chip, .chips li, .tagline li, .proof li, .tech-card, .plate, .work-card, .press-card, .cover, .honor, .school, .cert, .seal, .note, .talk, .role, .company, .timeline li, .quote, .photo-frame, .still-media, .portrait-frame, .replay, button, .hero-actions a, .profile-links a, summary";
     var running = false;
     var lastNow = 0;
-    var pulled = null;
+    var hops = [];
+    var shiftX = 0;
+    var shiftY = 0;
+    var shiftTX = 0;
+    var shiftTY = 0;
+    var tiltX = 0;
+    var tiltY = 0;
+    var tiltTX = 0;
+    var tiltTY = 0;
 
-    function setPull(el, x, y) {
-      if (pulled && pulled !== el) {
-        pulled.style.removeProperty("--pull-x");
-        pulled.style.removeProperty("--pull-y");
-        pulled.classList.remove("is-pulled");
-        pulled = null;
+    function hopFor(el) {
+      for (var i = 0; i < hops.length; i++) {
+        if (hops[i].el === el) return hops[i];
+      }
+      var hop = { el: el, x: 0, y: 0, tx: 0, ty: 0 };
+      hops.push(hop);
+      el.classList.add("is-pulled");
+      return hop;
+    }
+
+    function aimPull(el, clientX, clientY) {
+      for (var i = 0; i < hops.length; i++) {
+        if (hops[i].el !== el) {
+          hops[i].tx = 0;
+          hops[i].ty = 0;
+        }
       }
       if (!el || el.classList.contains("portrait-frame")) return;
       var box = el.getBoundingClientRect();
       if (!box.width || !box.height) return;
-      var dx = x - (box.left + box.width / 2);
-      var dy = y - (box.top + box.height / 2);
+      var dx = clientX - (box.left + box.width / 2);
+      var dy = clientY - (box.top + box.height / 2);
       var dist = Math.hypot(dx, dy) || 1;
-      var limit = Math.min(6, Math.max(box.width, box.height) * 0.06);
-      var force = Math.min(limit, dist * 0.12);
-      el.style.setProperty("--pull-x", (dx / dist * force).toFixed(2) + "px");
-      el.style.setProperty("--pull-y", (dy / dist * force).toFixed(2) + "px");
-      el.classList.add("is-pulled");
-      pulled = el;
+      var limit = Math.min(4, Math.max(box.width, box.height) * 0.04);
+      var force = Math.min(limit, dist * 0.06);
+      var hop = hopFor(el);
+      hop.tx = dx / dist * force;
+      hop.ty = dy / dist * force;
+    }
+
+    function stepHops(dt) {
+      var speed = 2.4 * dt;
+      var moving = false;
+      for (var i = hops.length - 1; i >= 0; i--) {
+        var hop = hops[i];
+        var dx = hop.tx - hop.x;
+        var dy = hop.ty - hop.y;
+        if (Math.abs(dx) <= speed) hop.x = hop.tx;
+        else hop.x += dx > 0 ? speed : -speed;
+        if (Math.abs(dy) <= speed) hop.y = hop.ty;
+        else hop.y += dy > 0 ? speed : -speed;
+        var idle = !hop.tx && !hop.ty && Math.abs(hop.x) < 0.04 && Math.abs(hop.y) < 0.04;
+        if (idle) {
+          hop.el.style.removeProperty("--pull-x");
+          hop.el.style.removeProperty("--pull-y");
+          hop.el.classList.remove("is-pulled");
+          hops.splice(i, 1);
+          continue;
+        }
+        hop.el.style.setProperty("--pull-x", hop.x.toFixed(2) + "px");
+        hop.el.style.setProperty("--pull-y", hop.y.toFixed(2) + "px");
+        moving = true;
+      }
+      return moving;
     }
 
     document.addEventListener("pointermove", function (event) {
@@ -555,29 +599,23 @@
         root.classList.toggle("is-hot", hot);
       }
       glass.place(surface, event.clientX, event.clientY);
-      setPull(surface, event.clientX, event.clientY);
+      aimPull(surface, event.clientX, event.clientY);
       kick();
       if (!host) return;
       var heroBox = host.getBoundingClientRect();
       var inside = event.clientX >= heroBox.left && event.clientX <= heroBox.right && event.clientY >= heroBox.top && event.clientY <= heroBox.bottom;
       if (!inside || !heroBox.width || !heroBox.height) {
-        host.style.removeProperty("--shift-x");
-        host.style.removeProperty("--shift-y");
-        var portrait = host.querySelector(".portrait");
-        if (portrait) {
-          portrait.style.removeProperty("--tilt-x");
-          portrait.style.removeProperty("--tilt-y");
-        }
+        shiftTX = 0;
+        shiftTY = 0;
+        tiltTX = 0;
+        tiltTY = 0;
       } else {
         var px = (event.clientX - heroBox.left) / heroBox.width - 0.5;
         var py = (event.clientY - heroBox.top) / heroBox.height - 0.5;
-        host.style.setProperty("--shift-x", (px * 14).toFixed(2) + "px");
-        host.style.setProperty("--shift-y", (py * 8).toFixed(2) + "px");
-        var frame = host.querySelector(".portrait");
-        if (frame) {
-          frame.style.setProperty("--tilt-x", (-py * 3.2).toFixed(2) + "deg");
-          frame.style.setProperty("--tilt-y", (px * 4).toFixed(2) + "deg");
-        }
+        shiftTX = px * 14;
+        shiftTY = py * 8;
+        tiltTX = -py * 3.2;
+        tiltTY = px * 4;
       }
     });
 
@@ -585,7 +623,11 @@
       cursor.classList.remove("is-on");
       root.classList.remove("cursor-on");
       glass.leave();
-      setPull(null, 0, 0);
+      aimPull(null, 0, 0);
+      shiftTX = 0;
+      shiftTY = 0;
+      tiltTX = 0;
+      tiltTY = 0;
       kick();
     });
 
@@ -607,14 +649,41 @@
       }
       var dt = lastNow ? Math.min(0.05, (now - lastNow) / 1000) : 0.016;
       lastNow = now;
-      rx += (tx - rx) * 0.2;
-      ry += (ty - ry) * 0.2;
+      var follow = 1 - Math.exp(-dt / 0.22);
+      rx += (tx - rx) * follow;
+      ry += (ty - ry) * follow;
       dot.style.transform = "translate3d(" + tx + "px," + ty + "px,0) translate(-50%, -50%)";
       ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0) translate(-50%, -50%)";
+      var drift = 1 - Math.exp(-dt / 0.7);
+      shiftX += (shiftTX - shiftX) * drift;
+      shiftY += (shiftTY - shiftY) * drift;
+      tiltX += (tiltTX - tiltX) * drift;
+      tiltY += (tiltTY - tiltY) * drift;
+      if (host) {
+        if (Math.abs(shiftX) < 0.05 && Math.abs(shiftY) < 0.05 && !shiftTX && !shiftTY) {
+          host.style.removeProperty("--shift-x");
+          host.style.removeProperty("--shift-y");
+        } else {
+          host.style.setProperty("--shift-x", shiftX.toFixed(2) + "px");
+          host.style.setProperty("--shift-y", shiftY.toFixed(2) + "px");
+        }
+        var frame = host.querySelector(".portrait");
+        if (frame) {
+          if (Math.abs(tiltX) < 0.02 && Math.abs(tiltY) < 0.02 && !tiltTX && !tiltTY) {
+            frame.style.removeProperty("--tilt-x");
+            frame.style.removeProperty("--tilt-y");
+          } else {
+            frame.style.setProperty("--tilt-x", tiltX.toFixed(2) + "deg");
+            frame.style.setProperty("--tilt-y", tiltY.toFixed(2) + "deg");
+          }
+        }
+      }
       glass.step(dt);
       var drawing = glass.draw();
+      var hopping = stepHops(dt);
       var cursorMoving = Math.abs(tx - rx) > 0.3 || Math.abs(ty - ry) > 0.3;
-      if (cursor.classList.contains("is-on") || cursorMoving || drawing) {
+      var heroMoving = Math.abs(shiftTX - shiftX) > 0.05 || Math.abs(shiftTY - shiftY) > 0.05 || Math.abs(tiltTX - tiltX) > 0.02 || Math.abs(tiltTY - tiltY) > 0.02;
+      if (cursor.classList.contains("is-on") || cursorMoving || drawing || hopping || heroMoving) {
         window.requestAnimationFrame(tick);
       } else {
         running = false;

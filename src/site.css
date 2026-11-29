@@ -1198,6 +1198,8 @@ figure.photo { margin: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  :root { --glide: cubic-bezier(0.42, 0, 0.58, 1); }
+
   @keyframes brow {
     from { opacity: 0; letter-spacing: 0.58em; }
     to { opacity: 1; letter-spacing: 0.14em; }
@@ -1447,14 +1449,13 @@ figure.photo { margin: 0; }
   html.reveal-ready .reveal {
     opacity: 1;
     transform: none;
-    transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+    transition: opacity 0.9s var(--glide), transform 2.6s var(--glide);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
   html.reveal-ready .reveal.is-in:hover,
   html.reveal-ready .reveal.is-in:focus-within {
     transition-delay: 0ms;
-    transition-duration: 0.45s;
   }
 
   html.reveal-ready .reveal:not(.is-in) {
@@ -1476,7 +1477,7 @@ figure.photo { margin: 0; }
   .band h2.reveal::after { background: #e2b56a; }
 
   html.reveal-ready h2.reveal::after {
-    transition: transform 0.9s var(--ease);
+    transition: transform 1.2s var(--glide);
     transition-delay: calc(var(--reveal-delay, 0ms) + 120ms);
   }
 
@@ -1489,7 +1490,7 @@ figure.photo { margin: 0; }
 
   .photo-frame img,
   .still-media img {
-    transition: transform 1s var(--ease);
+    transition: transform 2.4s var(--glide);
   }
 
   .photo:hover .photo-frame img,
@@ -1505,7 +1506,7 @@ figure.photo { margin: 0; }
   .press-card,
   .cover,
   .logo-chip {
-    transition: border-color 0.45s var(--ease), background-color 0.45s var(--ease), transform 0.45s var(--ease);
+    transition: border-color 1.5s var(--glide), background-color 1.5s var(--glide), transform 2.6s var(--glide);
   }
 
   .tech-card,
@@ -1605,7 +1606,7 @@ figure.photo { margin: 0; }
   }
 
   .tech-art {
-    transition: opacity 0.6s var(--ease), transform 0.7s var(--ease);
+    transition: opacity 1.6s var(--glide), transform 2.4s var(--glide);
   }
 
   .tech-card:hover .tech-art,
@@ -1624,7 +1625,7 @@ figure.photo { margin: 0; }
   }
 
   .logo {
-    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    transition: opacity 1.2s var(--glide), transform 1.4s var(--glide);
   }
 
   @supports (animation-timeline: scroll(root)) {
@@ -1648,6 +1649,7 @@ figure.photo { margin: 0; }
     opacity: 0;
   }
 
+  html.has-pointer .cursor { transition: opacity 0.7s var(--glide); }
   html.has-pointer .cursor.is-on { opacity: 1; }
 
   .cursor-dot,
@@ -1670,7 +1672,7 @@ figure.photo { margin: 0; }
     height: 52px;
     border: 1.5px solid rgba(246, 231, 193, 0.95);
     box-shadow: 0 0 18px 2px rgba(226, 181, 106, 0.55);
-    transition: width 0.28s var(--ease), height 0.28s var(--ease), background-color 0.28s var(--ease);
+    transition: width 1.25s var(--glide), height 1.25s var(--glide), background-color 1.25s var(--glide);
   }
 
   html.has-pointer.is-hot .cursor-ring {
@@ -1681,7 +1683,6 @@ figure.photo { margin: 0; }
 
   html.has-pointer .portrait.is-photo {
     transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-    transition: transform 0.16s linear;
   }
 
   html.has-pointer .hero-copy {
