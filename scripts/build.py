@@ -489,11 +489,28 @@ def tagline_list(bundle, lang: str) -> str:
     return f'<ul class="tagline" aria-label="{e(label)}">{lis}</ul>'
 
 
-def stack_block(bundle, lang, items) -> str:
+def stack_block(bundle, assets, lang, items) -> str:
     if not items:
         return ""
+    catalog = {}
+    for group in bundle["stack"]:
+        for item in group["items"]:
+            catalog.setdefault(item["name"], item)
+    logos = []
+    texts = []
+    for name in items:
+        item = catalog.get(name)
+        chip = stack_chip(assets, item) if item else ""
+        if chip:
+            logos.append(chip)
+        else:
+            texts.append(f"<li>{e(name)}</li>")
+    body = ""
+    if logos:
+        body += f'<div class="stack-logos">{"".join(logos)}</div>'
+    if texts:
+        body += f'<ul class="chips">{"".join(texts)}</ul>'
     label = ui(bundle, lang, "technologies")
-    body = chips(items)
     if len(items) > 14:
         return (
             f'<details class="stack"><summary>{e(ui(bundle, lang, "showStack"))} ({len(items)})</summary>'
@@ -1034,7 +1051,7 @@ def render_home(bundle, lang, assets) -> str:
                 )
                 + "</p>"
                 f"{highlight_html}"
-                f'{stack_block(bundle, lang, role.get("technologies") or [])}'
+                f'{stack_block(bundle, assets, lang, role.get("technologies") or [])}'
                 "</div></article>"
             )
         grouped.append(

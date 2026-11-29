@@ -754,6 +754,7 @@ summary {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(7.4rem, 1fr));
   gap: 0.55rem;
+  margin-top: 0.85rem;
 }
 
 .stack-logos .logo-chip {

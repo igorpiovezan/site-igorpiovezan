@@ -1091,13 +1091,16 @@
         "name": "xAI (Grok, Grok Bot, Grok Build)"
       },
       {
-        "name": "Kiro"
+        "name": "Kiro",
+        "logo": "kiro"
       },
       {
-        "name": "Kiro Crew"
+        "name": "Kiro Crew",
+        "logo": "kiro"
       },
       {
-        "name": "Kiro CLI"
+        "name": "Kiro CLI",
+        "logo": "kiro"
       },
       {
         "name": "Opus"
