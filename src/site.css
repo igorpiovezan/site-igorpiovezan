@@ -693,27 +693,16 @@ summary {
 
 .hero-context { padding-bottom: 0.4rem; }
 
-.mark-note {
-  margin: 1.5rem 0 0.75rem;
-  color: #ddd4c4;
-  font-size: 0.82rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.hero-marks,
 .mark-field,
 .tech-marks {
   display: grid;
   gap: 0.65rem;
 }
 
-.hero-marks,
 .mark-field {
   grid-template-columns: repeat(auto-fill, minmax(8.4rem, 1fr));
 }
 
-.hero-marks .logo-chip,
 .mark-field .logo-chip,
 .tech-marks .logo-chip {
   flex-direction: column;
@@ -723,7 +712,6 @@ summary {
   padding: 0.85rem 0.65rem 0.75rem;
 }
 
-.hero-marks .logo,
 .mark-field .logo,
 .tech-marks .logo {
   height: 2.7rem;

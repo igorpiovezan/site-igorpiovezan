@@ -817,9 +817,6 @@ def mark_row(assets, ids, class_name: str) -> str:
     return f'<div class="{class_name}">{"".join(chips)}</div>'
 
 
-HERO_MARKS = ("aws", "mongodb", "docker", "kubernetes", "python", "terraform", "grafana", "rust")
-
-
 def badge_for(assets, url: str):
     for badge in assets.get("badges") or []:
         if badge.get("match") and badge["match"] in (url or ""):
@@ -886,8 +883,6 @@ def render_hero(bundle, lang, assets) -> str:
         f'<ul class="proof" aria-label="{e(ui(bundle, lang, "impactTitle"))}">{stats}</ul>'
         "</div>"
         '<div class="wrap hero-context">'
-        f'<p class="mark-note">{e(ui(bundle, lang, "markNote"))}</p>'
-        f'{mark_row(assets, HERO_MARKS, "hero-marks")}'
         '<button type="button" class="replay">'
         f'{e(ui(bundle, lang, "replayEntrance"))}</button>'
         "</div></section>"
