@@ -1490,6 +1490,69 @@
       "chip": "light"
     },
     {
+      "id": "modelcontextprotocol",
+      "name": "Model Context Protocol",
+      "file": "logos/marks/modelcontextprotocol.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://github.com/modelcontextprotocol/docs/blob/573dc60c2e7aab2605b29d0bf27194aa7b02e4fb/logo/light.svg",
+      "chip": "light"
+    },
+    {
+      "id": "android",
+      "name": "Android",
+      "file": "logos/marks/android.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://partnermarketinghub.withgoogle.com/brands/android/visual-identity/visual-identity/logo-lock-ups",
+      "chip": "light"
+    },
+    {
+      "id": "googleplay",
+      "name": "Google Play",
+      "file": "logos/marks/googleplay.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://partnermarketinghub.withgoogle.com/brands/google-play/visual-identity/primary-logos/",
+      "chip": "light"
+    },
+    {
+      "id": "xcode",
+      "name": "Xcode",
+      "file": "logos/marks/xcode.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://developer.apple.com/develop",
+      "chip": "light"
+    },
+    {
+      "id": "appstore",
+      "name": "App Store",
+      "file": "logos/marks/appstore.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://developer.apple.com/app-store",
+      "chip": "light"
+    },
+    {
+      "id": "ios",
+      "name": "iOS",
+      "file": "logos/marks/ios.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://en.wikipedia.org/wiki/IOS",
+      "chip": "light"
+    },
+    {
+      "id": "scrumalliance",
+      "name": "Scrum Alliance",
+      "file": "logos/marks/scrumalliance.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://www.scrumalliance.org/ScrumRedesignDEVSite/media/ScrumAllianceMedia/Files%20and%20PDFs/Infographics/S_BrandGuidelines_2018_rev.pdf",
+      "chip": "light"
+    },
+    {
       "id": "cplusplus",
       "name": "cplusplus",
       "file": "logos/marks/cplusplus.svg",

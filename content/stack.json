@@ -113,6 +113,26 @@
         "logo": "react"
       },
       {
+        "name": "Android",
+        "logo": "android"
+      },
+      {
+        "name": "Google Play",
+        "logo": "googleplay"
+      },
+      {
+        "name": "Xcode",
+        "logo": "xcode"
+      },
+      {
+        "name": "iOS",
+        "logo": "ios"
+      },
+      {
+        "name": "App Store",
+        "logo": "appstore"
+      },
+      {
         "name": "Spring Framework",
         "logo": "spring"
       },
@@ -1121,7 +1141,8 @@
         "name": "Nova Micro"
       },
       {
-        "name": "Model Context Protocol"
+        "name": "Model Context Protocol",
+        "logo": "modelcontextprotocol"
       },
       {
         "name": "Amazon Nova Sonic",
@@ -1226,7 +1247,8 @@
         "name": "FinOps"
       },
       {
-        "name": "Scrum"
+        "name": "Scrum",
+        "logo": "scrumalliance"
       },
       {
         "name": "Kanban"
