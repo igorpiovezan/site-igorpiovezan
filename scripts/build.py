@@ -879,7 +879,7 @@ def render_hero(bundle, lang, assets) -> str:
         f'<p class="lede">{e(text(profile["location"]["label"], lang))}</p>'
         '<p class="hero-actions">'
         f'{marked_link(assets, bundle["site"]["linkedin"], "LinkedIn", "linkedin")}'
-        f'{marked_link(assets, bundle["site"]["github"], "GitHub", "github")}'
+        f'<a href="mailto:{e(bundle["site"]["email"])}">{e(bundle["site"]["email"])}</a>'
         f'{cv_links(assets)}'
         f'<a href="#igor">{e(ui(bundle, lang, "publicStills"))}</a>'
         "</p></div>"
@@ -1579,8 +1579,9 @@ def llms_txt(bundle) -> str:
         f"Role: {text(profile['jobTitle'], 'en')} at {profile['worksFor']['name']} ({profile['worksFor']['url']})",
         f"LinkedIn: {bundle['site']['linkedin']}",
         f"GitHub: {bundle['site']['github']}",
+        f"Email: {bundle['site']['email']}",
         "",
-        "This site publishes his public career only. It has no phone number, no personal email, and no contact form.",
+        "This site publishes his public career only. The email above is the address on his résumé. It has no phone number and no contact form.",
         "",
         "## Footprint",
         "",

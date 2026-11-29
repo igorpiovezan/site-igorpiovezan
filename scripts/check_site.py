@@ -182,6 +182,9 @@ def check_prod(out: Path) -> None:
         if langs != ["en", "pt-BR", "x-default"]:
             fail(f"sitemap hreflang set is wrong: {langs}")
     blob = "\n".join(pages.values()) + (out / "llms.txt").read_text(encoding="utf-8") + (out / "llms-full.txt").read_text(encoding="utf-8")
+    published_email = site.get("email") or ""
+    if published_email:
+        blob = blob.replace(published_email, "")
     forbidden = (
         r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}",
         r"\+\d{10,}",
