@@ -131,6 +131,34 @@
     "en": "About",
     "pt-BR": "Sobre"
   },
+  "pillarsTitle": {
+    "en": "Pillars",
+    "pt-BR": "Pilares"
+  },
+  "pillarPeople": {
+    "en": "People",
+    "pt-BR": "Pessoas"
+  },
+  "pillarPeopleBody": {
+    "en": "Leads 100+ tech professionals. Builds teams and develops new leaders, with ownership of strategy, people, and delivery.",
+    "pt-BR": "Lidera mais de 100 profissionais de tecnologia. Forma times e novas lideranças, com autonomia sobre estratégia, pessoas e entrega."
+  },
+  "pillarTechnology": {
+    "en": "Technology",
+    "pt-BR": "Tecnologias"
+  },
+  "pillarTechnologyBody": {
+    "en": "Cloud and AWS architecture, with AI and agents on the path from pull request to production.",
+    "pt-BR": "Arquitetura em nuvem e AWS, com IA e agentes no caminho do pull request à produção."
+  },
+  "pillarProjects": {
+    "en": "Projects",
+    "pt-BR": "Projetos"
+  },
+  "pillarProjectsBody": {
+    "en": "Products and platforms at Segware for security, video, access control, remote concierge, and IoT, serving 16 million+ people.",
+    "pt-BR": "Produtos e plataformas na Segware para segurança, vídeo, controle de acesso, portaria remota e IoT, atendendo mais de 16 milhões de pessoas."
+  },
   "experienceTitle": {
     "en": "Experience",
     "pt-BR": "Experiência"

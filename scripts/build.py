@@ -517,15 +517,16 @@ def stack_block(bundle, assets, lang, items) -> str:
 
 CHAPTER = {
     "about": "01",
-    "igor": "02",
-    "technologies": "03",
-    "world": "04",
-    "experience": "05",
-    "work": "06",
-    "speaking": "07",
-    "footprint": "08",
-    "background": "09",
-    "notes": "10",
+    "pillars": "02",
+    "igor": "03",
+    "technologies": "04",
+    "world": "05",
+    "experience": "06",
+    "work": "07",
+    "speaking": "08",
+    "footprint": "09",
+    "background": "10",
+    "notes": "11",
 }
 
 GLYPHS = {
@@ -1236,9 +1237,26 @@ def render_home(bundle, lang, assets) -> str:
         + "".join(grouped)
         + "</div></section>"
     )
+    pillars = (
+        f'<section id="pillars"><div class="wrap">{h2(CHAPTER["pillars"], ui(bundle, lang, "pillarsTitle"))}'
+        '<div class="pillar-grid">'
+        + "".join(
+            '<article class="pillar reveal">'
+            f"<h3>{e(ui(bundle, lang, key))}</h3>"
+            f"<p>{e(ui(bundle, lang, body))}</p>"
+            "</article>"
+            for key, body in (
+                ("pillarPeople", "pillarPeopleBody"),
+                ("pillarTechnology", "pillarTechnologyBody"),
+                ("pillarProjects", "pillarProjectsBody"),
+            )
+        )
+        + "</div></div></section>"
+    )
     return (
         hero
         + about
+        + pillars
         + render_igor(bundle, lang, assets)
         + render_technologies(bundle, lang, assets)
         + render_world(bundle, lang, assets)

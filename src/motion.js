@@ -183,7 +183,7 @@
       face = host.classList.contains("portrait-frame");
       quiet = host.matches(".portrait-frame, .photo-frame, .still-media") ? 1 : 0;
       var media = host.matches(".photo-frame, .still-media, .portrait-frame");
-      var light = host.matches(".logo-chip:not(.on-dark), .chips li, .tagline li, .plate, .press-card, .cover, .school, .cert, .honor, .note, .talk, .quote, .seal, .role, .company, .timeline li, summary");
+      var light = host.matches(".logo-chip:not(.on-dark), .chips li, .tagline li, .plate, .pillar, .press-card, .cover, .school, .cert, .honor, .note, .talk, .quote, .seal, .role, .company, .timeline li, summary");
       canvas.classList.toggle("is-over", media);
       canvas.classList.toggle("is-face", face);
       canvas.classList.toggle("is-light", !media && light);
@@ -517,7 +517,7 @@
     var ry = 0;
     var hot = false;
     var glass = createGlass();
-    var items = ".logo-chip, .chips li, .tagline li, .proof li, .tech-card, .plate, .work-card, .press-card, .cover, .honor, .school, .cert, .seal, .note, .talk, .role, .company, .timeline li, .quote, .photo-frame, .still-media, .portrait-frame, .replay, button, .hero-actions a, .profile-links a, summary";
+    var items = ".logo-chip, .chips li, .tagline li, .proof li, .tech-card, .plate, .pillar, .work-card, .press-card, .cover, .honor, .school, .cert, .seal, .note, .talk, .role, .company, .timeline li, .quote, .photo-frame, .still-media, .portrait-frame, .replay, button, .hero-actions a, .profile-links a, summary";
     var running = false;
     var lastNow = 0;
     var hops = [];

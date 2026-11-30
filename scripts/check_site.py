@@ -87,6 +87,7 @@ def check_prod(out: Path) -> None:
                 fail(f"{name} missing the IFSC exam award")
             for marker in (
                 'id="about"',
+                'id="pillars"',
                 'id="igor"',
                 'id="technologies"',
                 'id="world"',
