@@ -26,7 +26,10 @@
       "marks": [
         "anthropic",
         "cursor",
-        "bedrock"
+        "bedrock",
+        {"logo": "kiro", "name": "Kiro"},
+        {"logo": "kiro", "name": "Kiro Crew"},
+        {"logo": "kiro", "name": "Kiro CLI"}
       ]
     },
     {

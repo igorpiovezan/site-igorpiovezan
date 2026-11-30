@@ -722,8 +722,49 @@ summary {
 
 .tech-marks {
   grid-column: 1 / -1;
-  grid-template-columns: repeat(auto-fill, minmax(6.6rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(6.75rem, 1fr));
+  align-items: stretch;
   margin-top: 1.15rem;
+}
+
+.tech-marks .logo-chip {
+  aspect-ratio: 1;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0.55rem 0.45rem 0.4rem;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: center;
+  gap: 0.3rem;
+  border: 1px solid rgba(226, 181, 106, 0.45);
+  border-radius: 0.4rem;
+  background: #fff;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.tech-marks .logo {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+}
+
+.tech-marks .mark-name {
+  width: 100%;
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.15;
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .tech-card.has-marks,

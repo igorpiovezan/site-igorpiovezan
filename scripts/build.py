@@ -827,7 +827,12 @@ def render_stack_catalog(bundle, lang, assets) -> str:
 
 
 def mark_row(assets, ids, class_name: str) -> str:
-    chips = [logo_chip(assets, logo_id, labeled=True) for logo_id in ids or []]
+    chips = []
+    for item in ids or []:
+        if isinstance(item, dict):
+            chips.append(logo_chip(assets, item.get("logo") or "", labeled=True, label=item.get("name") or ""))
+        else:
+            chips.append(logo_chip(assets, item, labeled=True))
     chips = [chip for chip in chips if chip]
     if not chips:
         return ""
