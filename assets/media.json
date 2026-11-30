@@ -2478,6 +2478,1005 @@
       "height": 136,
       "source": "https://github.com/an-tao/drogon/wiki/images/drogon-white17.jpg",
       "chip": "light"
+    },
+    {
+      "id": "icon-activity",
+      "name": "activity",
+      "file": "logos/icons/activity.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/activity",
+      "chip": "light"
+    },
+    {
+      "id": "icon-app-window",
+      "name": "app-window",
+      "file": "logos/icons/app-window.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/app-window",
+      "chip": "light"
+    },
+    {
+      "id": "icon-arrow-left-right",
+      "name": "arrow-left-right",
+      "file": "logos/icons/arrow-left-right.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/arrow-left-right",
+      "chip": "light"
+    },
+    {
+      "id": "icon-arrow-right",
+      "name": "arrow-right",
+      "file": "logos/icons/arrow-right.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/arrow-right",
+      "chip": "light"
+    },
+    {
+      "id": "icon-arrow-right-left",
+      "name": "arrow-right-left",
+      "file": "logos/icons/arrow-right-left.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/arrow-right-left",
+      "chip": "light"
+    },
+    {
+      "id": "icon-badge-check",
+      "name": "badge-check",
+      "file": "logos/icons/badge-check.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/badge-check",
+      "chip": "light"
+    },
+    {
+      "id": "icon-bird",
+      "name": "bird",
+      "file": "logos/icons/bird.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/bird",
+      "chip": "light"
+    },
+    {
+      "id": "icon-blocks",
+      "name": "blocks",
+      "file": "logos/icons/blocks.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/blocks",
+      "chip": "light"
+    },
+    {
+      "id": "icon-book-open",
+      "name": "book-open",
+      "file": "logos/icons/book-open.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/book-open",
+      "chip": "light"
+    },
+    {
+      "id": "icon-bot",
+      "name": "bot",
+      "file": "logos/icons/bot.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/bot",
+      "chip": "light"
+    },
+    {
+      "id": "icon-box",
+      "name": "box",
+      "file": "logos/icons/box.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/box",
+      "chip": "light"
+    },
+    {
+      "id": "icon-boxes",
+      "name": "boxes",
+      "file": "logos/icons/boxes.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/boxes",
+      "chip": "light"
+    },
+    {
+      "id": "icon-braces",
+      "name": "braces",
+      "file": "logos/icons/braces.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/braces",
+      "chip": "light"
+    },
+    {
+      "id": "icon-brain",
+      "name": "brain",
+      "file": "logos/icons/brain.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/brain",
+      "chip": "light"
+    },
+    {
+      "id": "icon-bug",
+      "name": "bug",
+      "file": "logos/icons/bug.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/bug",
+      "chip": "light"
+    },
+    {
+      "id": "icon-building",
+      "name": "building",
+      "file": "logos/icons/building.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/building",
+      "chip": "light"
+    },
+    {
+      "id": "icon-building-2",
+      "name": "building-2",
+      "file": "logos/icons/building-2.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/building-2",
+      "chip": "light"
+    },
+    {
+      "id": "icon-cable",
+      "name": "cable",
+      "file": "logos/icons/cable.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/cable",
+      "chip": "light"
+    },
+    {
+      "id": "icon-cctv",
+      "name": "cctv",
+      "file": "logos/icons/cctv.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/cctv",
+      "chip": "light"
+    },
+    {
+      "id": "icon-chart-column",
+      "name": "chart-column",
+      "file": "logos/icons/chart-column.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/chart-column",
+      "chip": "light"
+    },
+    {
+      "id": "icon-chart-line",
+      "name": "chart-line",
+      "file": "logos/icons/chart-line.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/chart-line",
+      "chip": "light"
+    },
+    {
+      "id": "icon-clapperboard",
+      "name": "clapperboard",
+      "file": "logos/icons/clapperboard.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/clapperboard",
+      "chip": "light"
+    },
+    {
+      "id": "icon-clipboard-check",
+      "name": "clipboard-check",
+      "file": "logos/icons/clipboard-check.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/clipboard-check",
+      "chip": "light"
+    },
+    {
+      "id": "icon-cloud",
+      "name": "cloud",
+      "file": "logos/icons/cloud.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/cloud",
+      "chip": "light"
+    },
+    {
+      "id": "icon-cloudy",
+      "name": "cloudy",
+      "file": "logos/icons/cloudy.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/cloudy",
+      "chip": "light"
+    },
+    {
+      "id": "icon-code",
+      "name": "code",
+      "file": "logos/icons/code.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/code",
+      "chip": "light"
+    },
+    {
+      "id": "icon-coins",
+      "name": "coins",
+      "file": "logos/icons/coins.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/coins",
+      "chip": "light"
+    },
+    {
+      "id": "icon-compass",
+      "name": "compass",
+      "file": "logos/icons/compass.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/compass",
+      "chip": "light"
+    },
+    {
+      "id": "icon-cpu",
+      "name": "cpu",
+      "file": "logos/icons/cpu.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/cpu",
+      "chip": "light"
+    },
+    {
+      "id": "icon-database",
+      "name": "database",
+      "file": "logos/icons/database.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/database",
+      "chip": "light"
+    },
+    {
+      "id": "icon-door-open",
+      "name": "door-open",
+      "file": "logos/icons/door-open.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/door-open",
+      "chip": "light"
+    },
+    {
+      "id": "icon-eye",
+      "name": "eye",
+      "file": "logos/icons/eye.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/eye",
+      "chip": "light"
+    },
+    {
+      "id": "icon-fence",
+      "name": "fence",
+      "file": "logos/icons/fence.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/fence",
+      "chip": "light"
+    },
+    {
+      "id": "icon-file-code",
+      "name": "file-code",
+      "file": "logos/icons/file-code.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/file-code",
+      "chip": "light"
+    },
+    {
+      "id": "icon-file-lock",
+      "name": "file-lock",
+      "file": "logos/icons/file-lock.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/file-lock",
+      "chip": "light"
+    },
+    {
+      "id": "icon-file-pen",
+      "name": "file-pen",
+      "file": "logos/icons/file-pen.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/file-pen",
+      "chip": "light"
+    },
+    {
+      "id": "icon-file-text",
+      "name": "file-text",
+      "file": "logos/icons/file-text.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/file-text",
+      "chip": "light"
+    },
+    {
+      "id": "icon-film",
+      "name": "film",
+      "file": "logos/icons/film.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/film",
+      "chip": "light"
+    },
+    {
+      "id": "icon-fingerprint",
+      "name": "fingerprint",
+      "file": "logos/icons/fingerprint.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/fingerprint",
+      "chip": "light"
+    },
+    {
+      "id": "icon-folder",
+      "name": "folder",
+      "file": "logos/icons/folder.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/folder",
+      "chip": "light"
+    },
+    {
+      "id": "icon-folder-open",
+      "name": "folder-open",
+      "file": "logos/icons/folder-open.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/folder-open",
+      "chip": "light"
+    },
+    {
+      "id": "icon-folder-tree",
+      "name": "folder-tree",
+      "file": "logos/icons/folder-tree.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/folder-tree",
+      "chip": "light"
+    },
+    {
+      "id": "icon-gauge",
+      "name": "gauge",
+      "file": "logos/icons/gauge.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/gauge",
+      "chip": "light"
+    },
+    {
+      "id": "icon-git-branch",
+      "name": "git-branch",
+      "file": "logos/icons/git-branch.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/git-branch",
+      "chip": "light"
+    },
+    {
+      "id": "icon-git-pull-request",
+      "name": "git-pull-request",
+      "file": "logos/icons/git-pull-request.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/git-pull-request",
+      "chip": "light"
+    },
+    {
+      "id": "icon-globe",
+      "name": "globe",
+      "file": "logos/icons/globe.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/globe",
+      "chip": "light"
+    },
+    {
+      "id": "icon-graduation-cap",
+      "name": "graduation-cap",
+      "file": "logos/icons/graduation-cap.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/graduation-cap",
+      "chip": "light"
+    },
+    {
+      "id": "icon-handshake",
+      "name": "handshake",
+      "file": "logos/icons/handshake.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/handshake",
+      "chip": "light"
+    },
+    {
+      "id": "icon-headset",
+      "name": "headset",
+      "file": "logos/icons/headset.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/headset",
+      "chip": "light"
+    },
+    {
+      "id": "icon-heart-pulse",
+      "name": "heart-pulse",
+      "file": "logos/icons/heart-pulse.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/heart-pulse",
+      "chip": "light"
+    },
+    {
+      "id": "icon-infinity",
+      "name": "infinity",
+      "file": "logos/icons/infinity.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/infinity",
+      "chip": "light"
+    },
+    {
+      "id": "icon-kanban",
+      "name": "kanban",
+      "file": "logos/icons/kanban.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/kanban",
+      "chip": "light"
+    },
+    {
+      "id": "icon-key-round",
+      "name": "key-round",
+      "file": "logos/icons/key-round.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/key-round",
+      "chip": "light"
+    },
+    {
+      "id": "icon-landmark",
+      "name": "landmark",
+      "file": "logos/icons/landmark.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/landmark",
+      "chip": "light"
+    },
+    {
+      "id": "icon-languages",
+      "name": "languages",
+      "file": "logos/icons/languages.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/languages",
+      "chip": "light"
+    },
+    {
+      "id": "icon-layers",
+      "name": "layers",
+      "file": "logos/icons/layers.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/layers",
+      "chip": "light"
+    },
+    {
+      "id": "icon-lightbulb",
+      "name": "lightbulb",
+      "file": "logos/icons/lightbulb.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/lightbulb",
+      "chip": "light"
+    },
+    {
+      "id": "icon-list-ordered",
+      "name": "list-ordered",
+      "file": "logos/icons/list-ordered.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/list-ordered",
+      "chip": "light"
+    },
+    {
+      "id": "icon-lock",
+      "name": "lock",
+      "file": "logos/icons/lock.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/lock",
+      "chip": "light"
+    },
+    {
+      "id": "icon-mail",
+      "name": "mail",
+      "file": "logos/icons/mail.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/mail",
+      "chip": "light"
+    },
+    {
+      "id": "icon-map",
+      "name": "map",
+      "file": "logos/icons/map.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/map",
+      "chip": "light"
+    },
+    {
+      "id": "icon-megaphone",
+      "name": "megaphone",
+      "file": "logos/icons/megaphone.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/megaphone",
+      "chip": "light"
+    },
+    {
+      "id": "icon-memory-stick",
+      "name": "memory-stick",
+      "file": "logos/icons/memory-stick.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/memory-stick",
+      "chip": "light"
+    },
+    {
+      "id": "icon-message-square",
+      "name": "message-square",
+      "file": "logos/icons/message-square.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/message-square",
+      "chip": "light"
+    },
+    {
+      "id": "icon-message-square-text",
+      "name": "message-square-text",
+      "file": "logos/icons/message-square-text.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/message-square-text",
+      "chip": "light"
+    },
+    {
+      "id": "icon-move-horizontal",
+      "name": "move-horizontal",
+      "file": "logos/icons/move-horizontal.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/move-horizontal",
+      "chip": "light"
+    },
+    {
+      "id": "icon-network",
+      "name": "network",
+      "file": "logos/icons/network.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/network",
+      "chip": "light"
+    },
+    {
+      "id": "icon-package",
+      "name": "package",
+      "file": "logos/icons/package.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/package",
+      "chip": "light"
+    },
+    {
+      "id": "icon-pen-tool",
+      "name": "pen-tool",
+      "file": "logos/icons/pen-tool.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/pen-tool",
+      "chip": "light"
+    },
+    {
+      "id": "icon-phone",
+      "name": "phone",
+      "file": "logos/icons/phone.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/phone",
+      "chip": "light"
+    },
+    {
+      "id": "icon-play",
+      "name": "play",
+      "file": "logos/icons/play.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/play",
+      "chip": "light"
+    },
+    {
+      "id": "icon-puzzle",
+      "name": "puzzle",
+      "file": "logos/icons/puzzle.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/puzzle",
+      "chip": "light"
+    },
+    {
+      "id": "icon-radar",
+      "name": "radar",
+      "file": "logos/icons/radar.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/radar",
+      "chip": "light"
+    },
+    {
+      "id": "icon-radio",
+      "name": "radio",
+      "file": "logos/icons/radio.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/radio",
+      "chip": "light"
+    },
+    {
+      "id": "icon-radio-tower",
+      "name": "radio-tower",
+      "file": "logos/icons/radio-tower.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/radio-tower",
+      "chip": "light"
+    },
+    {
+      "id": "icon-refresh-cw",
+      "name": "refresh-cw",
+      "file": "logos/icons/refresh-cw.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/refresh-cw",
+      "chip": "light"
+    },
+    {
+      "id": "icon-repeat",
+      "name": "repeat",
+      "file": "logos/icons/repeat.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/repeat",
+      "chip": "light"
+    },
+    {
+      "id": "icon-scale",
+      "name": "scale",
+      "file": "logos/icons/scale.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/scale",
+      "chip": "light"
+    },
+    {
+      "id": "icon-scan",
+      "name": "scan",
+      "file": "logos/icons/scan.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/scan",
+      "chip": "light"
+    },
+    {
+      "id": "icon-scan-search",
+      "name": "scan-search",
+      "file": "logos/icons/scan-search.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/scan-search",
+      "chip": "light"
+    },
+    {
+      "id": "icon-scroll-text",
+      "name": "scroll-text",
+      "file": "logos/icons/scroll-text.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/scroll-text",
+      "chip": "light"
+    },
+    {
+      "id": "icon-server",
+      "name": "server",
+      "file": "logos/icons/server.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/server",
+      "chip": "light"
+    },
+    {
+      "id": "icon-settings",
+      "name": "settings",
+      "file": "logos/icons/settings.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/settings",
+      "chip": "light"
+    },
+    {
+      "id": "icon-shapes",
+      "name": "shapes",
+      "file": "logos/icons/shapes.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/shapes",
+      "chip": "light"
+    },
+    {
+      "id": "icon-share-2",
+      "name": "share-2",
+      "file": "logos/icons/share-2.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/share-2",
+      "chip": "light"
+    },
+    {
+      "id": "icon-shield",
+      "name": "shield",
+      "file": "logos/icons/shield.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/shield",
+      "chip": "light"
+    },
+    {
+      "id": "icon-shield-alert",
+      "name": "shield-alert",
+      "file": "logos/icons/shield-alert.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/shield-alert",
+      "chip": "light"
+    },
+    {
+      "id": "icon-shield-check",
+      "name": "shield-check",
+      "file": "logos/icons/shield-check.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/shield-check",
+      "chip": "light"
+    },
+    {
+      "id": "icon-shield-plus",
+      "name": "shield-plus",
+      "file": "logos/icons/shield-plus.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/shield-plus",
+      "chip": "light"
+    },
+    {
+      "id": "icon-shopping-cart",
+      "name": "shopping-cart",
+      "file": "logos/icons/shopping-cart.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/shopping-cart",
+      "chip": "light"
+    },
+    {
+      "id": "icon-siren",
+      "name": "siren",
+      "file": "logos/icons/siren.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/siren",
+      "chip": "light"
+    },
+    {
+      "id": "icon-smartphone",
+      "name": "smartphone",
+      "file": "logos/icons/smartphone.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/smartphone",
+      "chip": "light"
+    },
+    {
+      "id": "icon-sparkles",
+      "name": "sparkles",
+      "file": "logos/icons/sparkles.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/sparkles",
+      "chip": "light"
+    },
+    {
+      "id": "icon-split",
+      "name": "split",
+      "file": "logos/icons/split.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/split",
+      "chip": "light"
+    },
+    {
+      "id": "icon-sprout",
+      "name": "sprout",
+      "file": "logos/icons/sprout.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/sprout",
+      "chip": "light"
+    },
+    {
+      "id": "icon-square-function",
+      "name": "square-function",
+      "file": "logos/icons/square-function.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/square-function",
+      "chip": "light"
+    },
+    {
+      "id": "icon-store",
+      "name": "store",
+      "file": "logos/icons/store.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/store",
+      "chip": "light"
+    },
+    {
+      "id": "icon-target",
+      "name": "target",
+      "file": "logos/icons/target.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/target",
+      "chip": "light"
+    },
+    {
+      "id": "icon-telescope",
+      "name": "telescope",
+      "file": "logos/icons/telescope.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/telescope",
+      "chip": "light"
+    },
+    {
+      "id": "icon-test-tube",
+      "name": "test-tube",
+      "file": "logos/icons/test-tube.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/test-tube",
+      "chip": "light"
+    },
+    {
+      "id": "icon-trash-2",
+      "name": "trash-2",
+      "file": "logos/icons/trash-2.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/trash-2",
+      "chip": "light"
+    },
+    {
+      "id": "icon-trending-down",
+      "name": "trending-down",
+      "file": "logos/icons/trending-down.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/trending-down",
+      "chip": "light"
+    },
+    {
+      "id": "icon-trending-up",
+      "name": "trending-up",
+      "file": "logos/icons/trending-up.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/trending-up",
+      "chip": "light"
+    },
+    {
+      "id": "icon-users",
+      "name": "users",
+      "file": "logos/icons/users.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/users",
+      "chip": "light"
+    },
+    {
+      "id": "icon-users-round",
+      "name": "users-round",
+      "file": "logos/icons/users-round.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/users-round",
+      "chip": "light"
+    },
+    {
+      "id": "icon-wallet",
+      "name": "wallet",
+      "file": "logos/icons/wallet.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/wallet",
+      "chip": "light"
+    },
+    {
+      "id": "icon-warehouse",
+      "name": "warehouse",
+      "file": "logos/icons/warehouse.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/warehouse",
+      "chip": "light"
+    },
+    {
+      "id": "icon-waves",
+      "name": "waves",
+      "file": "logos/icons/waves.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/waves",
+      "chip": "light"
+    },
+    {
+      "id": "icon-workflow",
+      "name": "workflow",
+      "file": "logos/icons/workflow.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/workflow",
+      "chip": "light"
+    },
+    {
+      "id": "icon-wrench",
+      "name": "wrench",
+      "file": "logos/icons/wrench.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/wrench",
+      "chip": "light"
+    },
+    {
+      "id": "icon-zap",
+      "name": "zap",
+      "file": "logos/icons/zap.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://lucide.dev/icons/zap",
+      "chip": "light"
     }
   ],
   "badges": [
@@ -2506,5 +3505,5 @@
       "match": "credential.net/9a542380"
     }
   ],
-  "logoNote": "Marks are career context for organizations and technologies already named on the site. They are not endorsements, partnerships, or a sponsor wall. The Dale Carnegie wordmark is the official file from dalecarnegie.com. Technology marks are the public brand shapes for tools named in the experience record: Simple Icons 16.37.0 (CC0) and the Azure mark from Wikimedia Commons (public domain). Added marks use Simple Icons 16.37.0 (CC0), the AWS architecture icons redistributed by awslabs/aws-icons-for-plantuml, the Dale Carnegie wordmark from dalecarnegie.com, the NetSeg logo from netseg.com.br, and the USJ logotype from the university site as archived on 7 Mar 2016 (the USJ portion only)."
+  "logoNote": "Marks are career context for organizations and technologies already named on the site. They are not endorsements, partnerships, or a sponsor wall. The Dale Carnegie wordmark is the official file from dalecarnegie.com. Technology marks are the public brand shapes for tools named in the experience record: Simple Icons 16.37.0 (CC0) and the Azure mark from Wikimedia Commons (public domain). Added marks use Simple Icons 16.37.0 (CC0), the AWS architecture icons redistributed by awslabs/aws-icons-for-plantuml, the Dale Carnegie wordmark from dalecarnegie.com, the NetSeg logo from netseg.com.br, and the USJ logotype from the university site as archived on 7 Mar 2016 (the USJ portion only). Generic tiles that are not a product brand use Lucide icons (ISC), self-hosted, as neutral marks for the concept. They are not brand logos."
 }
