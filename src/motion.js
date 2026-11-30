@@ -23,11 +23,19 @@
   if (fine) setupPointer(hero);
 
   function setupReveal() {
-    if (!("IntersectionObserver" in window)) return;
     var nodes = document.querySelectorAll(".reveal");
     if (!nodes.length) return;
 
     var pending = [];
+
+    function reached(node) {
+      return node.getBoundingClientRect().top < window.innerHeight;
+    }
+
+    function show(node) {
+      node.classList.add("is-in");
+    }
+
     for (var i = 0; i < nodes.length; i++) {
       var node = nodes[i];
       var parent = node.parentElement;
@@ -41,23 +49,47 @@
         }
       }
       node.style.setProperty("--reveal-delay", Math.min(order, 4) * 80 + "ms");
-      var rect = node.getBoundingClientRect();
-      if (rect.bottom > 0 && rect.top < window.innerHeight * 0.92) {
-        node.classList.add("is-in");
-      } else {
-        pending.push(node);
+      if (reached(node)) show(node);
+      else pending.push(node);
+    }
+
+    function sweep() {
+      var next = [];
+      for (var n = 0; n < pending.length; n++) {
+        if (reached(pending[n])) show(pending[n]);
+        else next.push(pending[n]);
+      }
+      pending = next;
+      if (!pending.length) {
+        window.removeEventListener("scroll", sweep);
+        window.removeEventListener("resize", sweep);
       }
     }
 
+    if (pending.length && "IntersectionObserver" in window) {
+      try {
+        var io = new IntersectionObserver(function (entries) {
+          for (var j = 0; j < entries.length; j++) {
+            if (!entries[j].isIntersecting && !reached(entries[j].target)) continue;
+            show(entries[j].target);
+            io.unobserve(entries[j].target);
+          }
+          sweep();
+        }, { rootMargin: "0px 0px -10% 0px", threshold: 0 });
+        for (var k = 0; k < pending.length; k++) io.observe(pending[k]);
+      } catch (err) {
+        for (var f = 0; f < pending.length; f++) show(pending[f]);
+        pending = [];
+      }
+    } else {
+      for (var f2 = 0; f2 < pending.length; f2++) show(pending[f2]);
+      pending = [];
+    }
+
     if (pending.length) {
-      var io = new IntersectionObserver(function (entries) {
-        for (var j = 0; j < entries.length; j++) {
-          if (!entries[j].isIntersecting) continue;
-          entries[j].target.classList.add("is-in");
-          io.unobserve(entries[j].target);
-        }
-      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.16 });
-      for (var k = 0; k < pending.length; k++) io.observe(pending[k]);
+      window.addEventListener("scroll", sweep, { passive: true });
+      window.addEventListener("resize", sweep);
+      sweep();
     }
 
     document.documentElement.classList.add("reveal-ready");
