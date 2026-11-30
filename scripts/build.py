@@ -161,6 +161,25 @@ def cv_links(assets) -> str:
     )
 
 
+def talk_subjects(bundle, lang: str) -> list:
+    """YouTube talks moved off sameAs. Titles come from the public talk record."""
+    wanted = {
+        "https://www.youtube.com/watch?v=wlxcWPRgmYg",
+        "https://www.youtube.com/watch?v=yrm7_OIMaY8",
+    }
+    by_url = {item.get("url"): item for item in (bundle.get("footprint") or {}).get("talks") or []}
+    subjects = []
+    for url in wanted:
+        talk = by_url.get(url) or {}
+        item = {"@type": "VideoObject", "url": url}
+        if talk.get("title"):
+            item["name"] = text(talk["title"], lang)
+        if talk.get("summary"):
+            item["description"] = text(talk["summary"], lang)
+        subjects.append(item)
+    return subjects
+
+
 def absolute(host: str, path: str) -> str:
     if path == "/":
         return host + "/"
@@ -213,7 +232,7 @@ def ga_script(measurement_id: str) -> str:
 </script>"""
 
 
-def json_ld(bundle, lang: str, page_url: str, title: str, description: str, og_url: str) -> str:
+def json_ld(bundle, lang: str, page_url: str, title: str, description: str, og_url: str, portrait_url: str) -> str:
     host = bundle["site"]["canonicalHost"]
     profile = bundle["profile"]
     creds = bundle["credentials"]
@@ -244,10 +263,11 @@ def json_ld(bundle, lang: str, page_url: str, title: str, description: str, og_u
         "additionalName": profile["additionalName"],
         "familyName": profile["familyName"],
         "jobTitle": job_titles(profile, lang),
-        "description": text(profile["headline"], lang),
+        "description": text(profile["description"], lang),
         "url": host + "/",
-        "image": og_url,
-        "sameAs": bundle["site"]["sameAs"],
+        "image": portrait_url,
+        "sameAs": [url for url in bundle["site"]["sameAs"] if "youtube.com" not in url and "youtu.be" not in url],
+        "subjectOf": talk_subjects(bundle, lang),
         "worksFor": {
             "@type": "Organization",
             "name": profile["worksFor"]["name"],
@@ -357,7 +377,8 @@ def head(bundle, *, lang, title, description, path, robots, css, ga, assets) -> 
     if path in ("/", "/pt-br/"):
         metas.append('<meta property="profile:first_name" content="Igor">')
         metas.append('<meta property="profile:last_name" content="Piovezan">')
-    structured = json_ld(bundle, lang, page_url, title, description, og_image)
+    portrait_url = absolute(host, assets["portrait"]) if assets.get("portrait") else og_image
+    structured = json_ld(bundle, lang, page_url, title, description, og_image, portrait_url)
     return (
         "<!DOCTYPE html>\n"
         f'<html lang="{e(locale["html"])}">\n<head>\n'
@@ -975,7 +996,16 @@ def validate_stack(bundle) -> None:
         raise SystemExit(f"technology catalog is missing record items: {missing[:8]}")
 
 
+# Catalog groups that repeat a technology chapter. One heading keeps both.
+MERGED_STACK_GROUPS = {
+    "aws": "aws",
+    "ai": "ai",
+    "data": "data",
+}
+
+
 def render_stack_catalog(bundle, lang, assets) -> str:
+    chapters = {item["id"]: item for item in bundle["chapters"]["technologies"]}
     groups = []
     for group in bundle["stack"]:
         logos = []
@@ -988,8 +1018,15 @@ def render_stack_catalog(bundle, lang, assets) -> str:
                 texts.append(f"<li>{e(item['name'])}</li>")
         logo_html = f'<div class="stack-logos">{"".join(logos)}</div>' if logos else ""
         text_html = f'<ul class="chips stack-rest">{"".join(texts)}</ul>' if texts else ""
+        chapter = chapters.get(MERGED_STACK_GROUPS.get(group["id"], ""))
+        if chapter:
+            title = text(chapter["name"], lang)
+            lede = f'<p>{e(text(chapter["line"], lang))}</p>'
+        else:
+            title = text(group["title"], lang)
+            lede = ""
         groups.append(
-            f'<div class="stack-group"><h3>{e(text(group["title"], lang))}</h3>{logo_html}{text_html}</div>'
+            f'<div class="stack-group"><h3>{e(title)}</h3>{lede}{logo_html}{text_html}</div>'
         )
     return "".join(groups)
 
@@ -1053,7 +1090,9 @@ def render_hero(bundle, lang, assets) -> str:
         '<div class="hero-copy">'
         f'<p class="kicker">{e(text(profile["jobTitle"], lang))}, {e(profile["worksFor"]["name"])}</p>'
         f'<div class="hero-employer">{employer}</div>'
-        '<h1><span class="name-line">Igor Agenor</span><span class="name-line">Piovezan</span></h1>'
+        '<h1><span class="name-line">Igor Agenor</span> <span class="name-line">Piovezan</span></h1>'
+        f'<p class="who-q">{e(ui(bundle, lang, "whoQuestion"))}</p>'
+        f'<p class="who">{e(text(profile["description"], lang))}</p>'
         f'<p class="headline">{e(text(profile["headline"], lang))}</p>'
         f'<p class="lede">{e(text(profile["location"]["label"], lang))}</p>'
         '<p class="hero-actions">'
@@ -1128,8 +1167,9 @@ def render_photo(photo, lang: str) -> str:
 
 def render_technologies(bundle, lang, assets) -> str:
     cards = []
-    for index, item in enumerate(bundle["chapters"]["technologies"], start=1):
-        wide = " tech-card-wide" if index == 1 else ""
+    shown = [item for item in bundle["chapters"]["technologies"] if item["id"] not in MERGED_STACK_GROUPS.values()]
+    for index, item in enumerate(shown, start=1):
+        wide = ""
         marks = item.get("marks") or []
         if marks:
             art = ""
