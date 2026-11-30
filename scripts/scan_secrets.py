@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -30,6 +31,19 @@ def tracked_files() -> list[Path]:
     return files
 
 
+# The résumé PDFs hold the contact block. The site publishes only that email.
+CV_CONTACT_OK = {
+    "assets/cv/igor-piovezan-linkedin-en.pdf",
+    "assets/cv/igor-piovezan-linkedin-pt-br.pdf",
+}
+PUBLISHED_EMAIL_FILES = {"content/site.json"}
+
+
+def published_email() -> str:
+    site = json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
+    return site.get("email") or ""
+
+
 def main() -> None:
     failures = []
     for path in tracked_files():
@@ -37,11 +51,20 @@ def main() -> None:
             continue
         if path.suffix.lower() in {".png", ".webp", ".ico"}:
             continue
+        if path.relative_to(ROOT).as_posix() in CV_CONTACT_OK:
+            continue
         text = path.read_text(encoding="utf-8", errors="ignore")
+        allowed = published_email()
+        rel = path.relative_to(ROOT).as_posix()
         for label, pattern in PATTERNS:
+            if label == "email" and rel in PUBLISHED_EMAIL_FILES and allowed:
+                others = [match.group(0) for match in pattern.finditer(text) if match.group(0) != allowed]
+                if others:
+                    failures.append(f"{rel}: email")
+                continue
             match = pattern.search(text)
             if match:
-                failures.append(f"{path.relative_to(ROOT)}: {label}")
+                failures.append(f"{rel}: {label}")
     if failures:
         print("\n".join(failures), file=sys.stderr)
         raise SystemExit(f"{len(failures)} secret or contact hit(s)")
