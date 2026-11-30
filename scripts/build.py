@@ -1004,29 +1004,28 @@ MERGED_STACK_GROUPS = {
 }
 
 
+def stack_group_body(assets, group: dict) -> str:
+    logos = []
+    texts = []
+    for item in group["items"]:
+        chip = stack_chip(assets, item)
+        if chip:
+            logos.append(chip)
+        else:
+            texts.append(f"<li>{e(item['name'])}</li>")
+    logo_html = f'<div class="stack-logos">{"".join(logos)}</div>' if logos else ""
+    text_html = f'<ul class="chips stack-rest">{"".join(texts)}</ul>' if texts else ""
+    return logo_html + text_html
+
+
 def render_stack_catalog(bundle, lang, assets) -> str:
-    chapters = {item["id"]: item for item in bundle["chapters"]["technologies"]}
     groups = []
     for group in bundle["stack"]:
-        logos = []
-        texts = []
-        for item in group["items"]:
-            chip = stack_chip(assets, item)
-            if chip:
-                logos.append(chip)
-            else:
-                texts.append(f"<li>{e(item['name'])}</li>")
-        logo_html = f'<div class="stack-logos">{"".join(logos)}</div>' if logos else ""
-        text_html = f'<ul class="chips stack-rest">{"".join(texts)}</ul>' if texts else ""
-        chapter = chapters.get(MERGED_STACK_GROUPS.get(group["id"], ""))
-        if chapter:
-            title = text(chapter["name"], lang)
-            lede = f'<p>{e(text(chapter["line"], lang))}</p>'
-        else:
-            title = text(group["title"], lang)
-            lede = ""
+        if group["id"] in MERGED_STACK_GROUPS:
+            continue
+        body = stack_group_body(assets, group)
         groups.append(
-            f'<div class="stack-group"><h3>{e(title)}</h3>{lede}{logo_html}{text_html}</div>'
+            f'<div class="stack-group"><h3>{e(text(group["title"], lang))}</h3>{body}</div>'
         )
     return "".join(groups)
 
@@ -1093,7 +1092,6 @@ def render_hero(bundle, lang, assets) -> str:
         '<h1><span class="name-line">Igor Agenor</span> <span class="name-line">Piovezan</span></h1>'
         f'<p class="who-q">{e(ui(bundle, lang, "whoQuestion"))}</p>'
         f'<p class="who">{e(text(profile["description"], lang))}</p>'
-        f'<p class="headline">{e(text(profile["headline"], lang))}</p>'
         f'<p class="lede">{e(text(profile["location"]["label"], lang))}</p>'
         '<p class="hero-actions">'
         f'{marked_link(assets, bundle["site"]["linkedin"], "LinkedIn", "linkedin")}'
@@ -1166,10 +1164,10 @@ def render_photo(photo, lang: str) -> str:
 
 
 def render_technologies(bundle, lang, assets) -> str:
+    groups = {group["id"]: group for group in bundle["stack"]}
     cards = []
-    shown = [item for item in bundle["chapters"]["technologies"] if item["id"] not in MERGED_STACK_GROUPS.values()]
-    for index, item in enumerate(shown, start=1):
-        wide = ""
+    for index, item in enumerate(bundle["chapters"]["technologies"], start=1):
+        wide = " tech-card-wide" if index == 1 else ""
         marks = item.get("marks") or []
         if marks:
             art = ""
@@ -1179,6 +1177,10 @@ def render_technologies(bundle, lang, assets) -> str:
             mark = logo_chip(assets, item.get("logo") or "")
             art = f'<div class="tech-art tech-mark">{mark}</div>' if mark else f'<div class="tech-art">{GLYPHS[item["id"]]}</div>'
             extra = ""
+        catalog = groups.get(item["id"]) if item["id"] in MERGED_STACK_GROUPS else None
+        if catalog:
+            extra += stack_group_body(assets, catalog)
+            wide += " has-catalog"
         cards.append(
             f'<article class="tech-card reveal{wide}">'
             f"{art}"
@@ -1188,7 +1190,6 @@ def render_technologies(bundle, lang, assets) -> str:
             f"{extra}"
             "</article>"
         )
-    field = mark_row(assets, bundle["chapters"].get("field") or [], "mark-field")
     return (
         f'<section class="band" id="technologies"><div class="wrap">'
         f'{h2(CHAPTER["technologies"], ui(bundle, lang, "technologiesTitle"))}'
@@ -1710,7 +1711,7 @@ def page_title(bundle, page_id, lang) -> str:
 
 def page_description(bundle, page_id, lang) -> str:
     if page_id == "home":
-        return text(bundle["profile"]["metaDescription"], lang)
+        return text(bundle["profile"]["description"], lang)
     if page_id == "notes":
         return ui(bundle, lang, "notesLead")
     return ui(bundle, lang, "privacyLead")
@@ -1746,7 +1747,6 @@ def sitemap(bundle, assets) -> str:
     specs = (
         ("home", "monthly", "1.0", True),
         ("notes", "monthly", "0.6", False),
-        ("privacy", "yearly", "0.3", False),
     )
     for page_id, freq, priority, images in specs:
         for lang in ("en", "pt-BR"):
@@ -1794,9 +1794,9 @@ def llms_txt(bundle) -> str:
     return "\n".join([
         f"# {profile['name']}",
         "",
-        f"> {text(profile['headline'], 'en')}",
+        f"> {text(profile['description'], 'en')}",
         "",
-        f"> {text(profile['headline'], 'pt-BR')}",
+        f"> {text(profile['description'], 'pt-BR')}",
         "",
         f"Canonical site: {host}/",
         "Languages: English (primary), Portuguese (Brazil) at /pt-br/",
@@ -1811,7 +1811,7 @@ def llms_txt(bundle) -> str:
         "",
         "## Footprint",
         "",
-        text(profile["headline"], "en"),
+        text(profile["description"], "en"),
         "",
         f"Press, talks, credentials, and milestones: {host}/#footprint",
         f"Portuguese: {host}/pt-br/#footprint",
@@ -1839,7 +1839,7 @@ def llms_full(bundle) -> str:
     lines = [
         f"# {profile['name']}",
         "",
-        text(profile["headline"], "en"),
+        text(profile["description"], "en"),
         "",
         "## About",
         "",
@@ -2030,6 +2030,9 @@ def build(env: str, out: Path) -> None:
         title = page_title(bundle, page["id"], lang)
         description = page_description(bundle, page["id"], lang)
         path = page_path(bundle, page["id"], lang)
+        page_robots = robots
+        if page["id"] == "privacy" and env != "test":
+            page_robots = "noindex, follow"
         if page["id"] == "home":
             main = render_home(bundle, lang, assets)
         elif page["id"] == "notes":
@@ -2042,7 +2045,7 @@ def build(env: str, out: Path) -> None:
             title=title,
             description=description,
             path=path,
-            robots=robots,
+            robots=page_robots,
             css=css,
             ga=ga,
             assets=assets,

@@ -112,8 +112,8 @@
     "pt-BR": "Tecnologias"
   },
   "technologiesLead": {
-    "en": "Five parts of the work. Public marks for the brands named here, not endorsements. The full stack stays with each role in Experience.",
-    "pt-BR": "Cinco partes do trabalho. Logotipos das marcas públicas citadas aqui, não um endosso. A stack completa fica na Experiência."
+    "en": "Five groups. The full stack stays with each role in Experience.",
+    "pt-BR": "Cinco grupos. A stack completa fica na Experiência."
   },
   "replayEntrance": {
     "en": "Replay entrance",
@@ -124,8 +124,8 @@
     "pt-BR": "Organizações"
   },
   "worldLead": {
-    "en": "Employers, schools, and the companies named in the public record. Context for the work, not endorsements or partner logos.",
-    "pt-BR": "Empregadores, escolas e as empresas citadas no registro público. Contexto do trabalho, não endosso nem logos de parceria."
+    "en": "Employers, schools, and the companies named in the public record.",
+    "pt-BR": "Empregadores, escolas e as empresas citadas no registro público."
   },
   "alsoOnRecord": {
     "en": "Also on the record",

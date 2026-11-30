@@ -553,6 +553,8 @@ summary {
 .tech-card:nth-child(4),
 .tech-card:nth-child(5) { grid-column: span 3; }
 
+.tech-card.has-catalog { grid-column: 1 / -1; }
+
 .tech-card .index,
 .tech-card h3,
 .tech-card > p { grid-column: 1; }
@@ -1265,18 +1267,15 @@ figure.photo { margin: 0; }
 
 @media (max-width: 1180px) {
   .nav {
-    order: 3;
-    flex: 1 0 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    margin-left: 0;
+    flex-wrap: wrap;
+    overflow: visible;
+    row-gap: 0;
   }
 
-  .nav::-webkit-scrollbar { display: none; }
-
-  .nav a { white-space: nowrap; }
+  .nav a {
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
 }
 
 @media (max-width: 980px) {
@@ -1286,6 +1285,7 @@ figure.photo { margin: 0; }
   .tech-card:nth-child(4),
   .tech-card:nth-child(5) { grid-column: auto; }
   .tech-card-wide { grid-column: 1 / -1; }
+  .tech-card.has-catalog { grid-column: 1 / -1; }
   .plate-grid,
   .work-grid,
   .seal-row { grid-template-columns: 1fr 1fr; }
@@ -1316,6 +1316,7 @@ figure.photo { margin: 0; }
   .tech-grid { grid-template-columns: 1fr; }
   .photo-grid { grid-template-columns: 1fr 1fr; }
   .tech-card-wide { grid-column: auto; }
+  .tech-card.has-catalog { grid-column: 1 / -1; }
   .video-facade.has-still { flex-direction: column; }
   .video-facade.has-still .still-media { width: 100%; }
   .proof { grid-template-columns: 1fr 1fr; }

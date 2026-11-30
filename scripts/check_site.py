@@ -107,12 +107,15 @@ def check_prod(out: Path) -> None:
                     fail(f"{name} missing {marker}")
             media = json.loads((ROOT / "assets" / "media.json").read_text(encoding="utf-8"))
             disclaimer = (
-                "not endorsements or partner logos"
+                "Employers, schools, and the companies named in the public record."
                 if name == "index.html"
-                else "não endosso nem logos de parceria"
+                else "Empregadores, escolas e as empresas citadas no registro público."
             )
             if disclaimer not in html:
-                fail(f"{name} must keep the organizations disclaimer")
+                fail(f"{name} must keep the organizations context line")
+            hero = html[html.find('<section class="hero"'):html.find('id="about"')]
+            if "I lead 100+" in hero or "Lidero mais de 100 profissionais de tecnologia em plataformas AI-native de segurança eletrônica" in hero:
+                fail(f"{name} hero still repeats the old summary")
             if not media.get("portrait"):
                 expected = "Portrait reserved" if name == "index.html" else "Retrato reservado"
                 if expected not in html:
@@ -124,6 +127,9 @@ def check_prod(out: Path) -> None:
         if name == "404.html":
             if 'content="noindex, nofollow"' not in html:
                 fail("404 must be noindex")
+        elif name in {"privacy/index.html", "pt-br/privacidade/index.html"}:
+            if 'content="noindex, follow"' not in html:
+                fail(f"{name} must be noindex, follow")
         elif 'content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"' not in html:
             fail(f"{name} must be indexable in the production build")
         if "igor_consent" not in html or ID not in html:
@@ -161,11 +167,13 @@ def check_prod(out: Path) -> None:
         f"{HOST}/pt-br/",
         f"{HOST}/notes/",
         f"{HOST}/pt-br/notas/",
-        f"{HOST}/privacy/",
-        f"{HOST}/pt-br/privacidade/",
     }
     if set(locs) != expected:
         fail(f"sitemap URLs must be exactly the indexable pages, found {locs}")
+    if f"{HOST}/privacy/" in locs or f"{HOST}/pt-br/privacidade/" in locs:
+        fail("sitemap must not list privacy pages")
+    if 'href="/privacy/"' not in pages["index.html"] or 'href="/pt-br/privacidade/"' not in pages["pt-br/index.html"]:
+        fail("footer must keep the privacy links")
     if f"{HOST}/404.html" in locs or "llms.txt" in "".join(locs):
         fail("sitemap includes a non-indexable URL")
     site = json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))

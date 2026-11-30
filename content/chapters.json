@@ -62,7 +62,10 @@
       "line": {
         "en": "More than 2 million devices across security, smart home, and multimedia. Cloud video with bidirectional audio, alarm monitoring, and access control on the same platforms.",
         "pt-BR": "Mais de 2 milhões de dispositivos de segurança, casa inteligente e multimídia. Vídeo em nuvem com áudio bidirecional, monitoramento de alarmes e controle de acesso nas mesmas plataformas."
-      }
+      },
+      "marks": [
+        {"logo": "mqtt", "name": "MQTT"}
+      ]
     },
     {
       "id": "data",
