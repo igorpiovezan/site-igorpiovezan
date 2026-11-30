@@ -107,12 +107,15 @@ def check_prod(out: Path) -> None:
                     fail(f"{name} missing {marker}")
             media = json.loads((ROOT / "assets" / "media.json").read_text(encoding="utf-8"))
             disclaimer = (
-                "not endorsements or partner logos"
+                "Employers, schools, and the companies named in the public record."
                 if name == "index.html"
-                else "não endosso nem logos de parceria"
+                else "Empregadores, escolas e as empresas citadas no registro público."
             )
             if disclaimer not in html:
-                fail(f"{name} must keep the organizations disclaimer")
+                fail(f"{name} must keep the organizations context line")
+            hero = html[html.find('<section class="hero"'):html.find('id="about"')]
+            if "I lead 100+" in hero or "Lidero mais de 100 profissionais de tecnologia em plataformas AI-native de segurança eletrônica" in hero:
+                fail(f"{name} hero still repeats the old summary")
             if not media.get("portrait"):
                 expected = "Portrait reserved" if name == "index.html" else "Retrato reservado"
                 if expected not in html:

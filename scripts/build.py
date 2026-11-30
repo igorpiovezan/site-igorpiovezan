@@ -1711,7 +1711,7 @@ def page_title(bundle, page_id, lang) -> str:
 
 def page_description(bundle, page_id, lang) -> str:
     if page_id == "home":
-        return text(bundle["profile"]["metaDescription"], lang)
+        return text(bundle["profile"]["description"], lang)
     if page_id == "notes":
         return ui(bundle, lang, "notesLead")
     return ui(bundle, lang, "privacyLead")
@@ -1794,9 +1794,9 @@ def llms_txt(bundle) -> str:
     return "\n".join([
         f"# {profile['name']}",
         "",
-        f"> {text(profile['headline'], 'en')}",
+        f"> {text(profile['description'], 'en')}",
         "",
-        f"> {text(profile['headline'], 'pt-BR')}",
+        f"> {text(profile['description'], 'pt-BR')}",
         "",
         f"Canonical site: {host}/",
         "Languages: English (primary), Portuguese (Brazil) at /pt-br/",
@@ -1811,7 +1811,7 @@ def llms_txt(bundle) -> str:
         "",
         "## Footprint",
         "",
-        text(profile["headline"], "en"),
+        text(profile["description"], "en"),
         "",
         f"Press, talks, credentials, and milestones: {host}/#footprint",
         f"Portuguese: {host}/pt-br/#footprint",
@@ -1839,7 +1839,7 @@ def llms_full(bundle) -> str:
     lines = [
         f"# {profile['name']}",
         "",
-        text(profile["headline"], "en"),
+        text(profile["description"], "en"),
         "",
         "## About",
         "",
