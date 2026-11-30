@@ -382,6 +382,8 @@ def header(bundle, lang, page_id) -> str:
     other_path = bundle["_alts"][other]
     sections = (
         ("about", "navAbout"),
+        ("pillars", "pillarsTitle"),
+        ("igor", "igorTitle"),
         ("technologies", "navTechnologies"),
         ("world", "navWorld"),
         ("experience", "navExperience"),
@@ -1355,7 +1357,7 @@ def render_home(bundle, lang, assets) -> str:
     featured_skills = chips(profile["featuredSkills"])
     all_skills = chips(profile["skills"])
     languages = "<ul>" + "".join(
-        f'<li>{e(text(item["name"], lang))} — {e(text(item["level"], lang))}</li>'
+        f'<li>{e(text(item["name"], lang))} · {e(text(item["level"], lang))}</li>'
         for item in profile["languages"]
     ) + "</ul>"
     rec = profile["recommendations"][0]
@@ -1621,7 +1623,7 @@ def render_privacy(bundle, lang) -> str:
 def render_404(bundle, css, ga) -> str:
     host = bundle["site"]["canonicalHost"]
     page_url = host + "/404.html"
-    title = "Page not found — Igor Agenor Piovezan"
+    title = "Page not found, Igor Agenor Piovezan"
     description = "That address is not on this site."
     bundle["_alts"] = {"en": "/404.html", "pt-BR": "/404.html"}
     assets = bundle["_assets"]
@@ -1660,10 +1662,10 @@ def page_title(bundle, page_id, lang) -> str:
     name = bundle["profile"]["name"]
     if page_id == "home":
         role = "CTO at Segware" if lang == "en" else "CTO na Segware"
-        return f"{name} — {role}"
+        return f"{name}, {role}"
     if page_id == "notes":
-        return f"{ui(bundle, lang, 'notesPageTitle')} — {name}"
-    return f"{ui(bundle, lang, 'privacyTitle')} — {name}"
+        return f"{ui(bundle, lang, 'notesPageTitle')}, {name}"
+    return f"{ui(bundle, lang, 'privacyTitle')}, {name}"
 
 
 def page_description(bundle, page_id, lang) -> str:
