@@ -1490,6 +1490,15 @@
       "chip": "light"
     },
     {
+      "id": "mqtt",
+      "name": "MQTT",
+      "file": "logos/marks/mqtt.svg",
+      "width": 24,
+      "height": 24,
+      "source": "https://mqtt.org",
+      "chip": "light"
+    },
+    {
       "id": "modelcontextprotocol",
       "name": "Model Context Protocol",
       "file": "logos/marks/modelcontextprotocol.svg",

@@ -648,6 +648,10 @@
         "logo": "aws-iot"
       },
       {
+        "name": "MQTT",
+        "logo": "mqtt"
+      },
+      {
         "name": "DevOps Guru",
         "logo": "aws-devops-guru"
       },
