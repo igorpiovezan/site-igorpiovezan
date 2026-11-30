@@ -83,6 +83,10 @@
     "en": "This frame is ready for a photograph of Igor. Until then it shows the public nameplate.",
     "pt-BR": "Este quadro está pronto para uma fotografia de Igor. Até lá, mostra o cartão público com o nome."
   },
+  "whoQuestion": {
+    "en": "Who is Igor Agenor Piovezan",
+    "pt-BR": "Quem é Igor Agenor Piovezan"
+  },
   "portraitReadyCaption": {
     "en": "Photo taken for speaker display at AWS Summit São Paulo.",
     "pt-BR": "Foto tirada para exibição do speaker no AWS Summit São Paulo."

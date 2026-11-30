@@ -211,6 +211,22 @@ h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.4rem); }
 
 .headline { font-size: 1.15rem; color: var(--cream); }
 
+.who-q {
+  margin: 1.05rem 0 0.35rem;
+  color: #e2b56a;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero .who {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--cream);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
 .hero .headline {
   max-width: 38rem;
   margin: 1.05rem 0 0;
