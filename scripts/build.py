@@ -235,10 +235,6 @@ def json_ld(bundle, lang: str, page_url: str, title: str, description: str, og_u
         }
         if cert.get("url"):
             item["url"] = cert["url"]
-        if cert.get("issued"):
-            item["dateCreated"] = cert["issued"]
-        if cert.get("expires"):
-            item["expires"] = cert["expires"]
         credentials.append(item)
     person = {
         "@type": "Person",
@@ -846,14 +842,6 @@ def badge_for(assets, url: str):
     return None
 
 
-def fmt_cert_date(value: str | None, lang: str) -> str:
-    if not value:
-        return ""
-    if len(value.split("-")) >= 3:
-        return fmt_day(value, lang)
-    return fmt_month(value, lang)
-
-
 def render_hero(bundle, lang, assets) -> str:
     profile = bundle["profile"]
     ready = bool(assets.get("portrait"))
@@ -1166,24 +1154,15 @@ def render_home(bundle, lang, assets) -> str:
             "</article>"
         )
     certs = []
-    updated = bundle["site"]["updated"]
     for cert in creds["certifications"]:
-        bits = [f'{e(ui(bundle, lang, "issued"))} {e(fmt_cert_date(cert.get("issued"), lang))}']
-        if cert.get("expires"):
-            key = "expired" if cert["expires"] < updated else "expires"
-            bits.append(f'{e(ui(bundle, lang, key))} {e(fmt_cert_date(cert["expires"], lang))}')
-        if cert.get("credentialId"):
-            bits.append(f'{e(ui(bundle, lang, "credentialId"))} {e(cert["credentialId"])}')
         link = ""
         if cert.get("url"):
             link = f' <a href="{e(cert["url"])}">{e(ui(bundle, lang, "showCredential"))}</a>'
-        summary = f'<p>{e(text(cert.get("summary"), lang))}</p>' if cert.get("summary") else ""
         certs.append(
             '<article class="cert">'
             f'{org_marks(assets, ISSUER_LOGOS[cert["issuer"]])}'
             f'<h4>{e(text(cert["name"], lang))}</h4>'
-            f'<p class="muted">{e(cert["issuer"])} · {" · ".join(bits)}{link}</p>'
-            f"{summary}"
+            f'<p class="muted">{e(cert["issuer"])}{link}</p>'
             "</article>"
         )
     course_rows = []
@@ -1359,7 +1338,6 @@ def render_footprint(bundle, lang: str, assets) -> str:
             f"{mark}"
             f'<h4>{outbound(item["url"], text(item["title"], lang))}</h4>'
             f'<p class="muted">{e(item["issuer"])}</p>'
-            f'<p>{e(text(item["summary"], lang))}</p>'
             "</article>"
         )
     milestones = []

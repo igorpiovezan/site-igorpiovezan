@@ -9,8 +9,8 @@
         "pt-BR": "Segware na Exposec 2026, sobre portaria remota e analítico de vídeo"
       },
       "summary": {
-        "en": "Portal Security Brasil quotes the CTO on Segware Access Concierge and video analytics. The article misprints his name as Higor Piovezan. The booth photograph is in the public gallery.",
-        "pt-BR": "O Portal Security Brasil cita o CTO sobre o Segware Access Concierge e o analítico de vídeo. A matéria grafa o nome como Higor Piovezan. A fotografia do estande está na galeria pública."
+        "en": "Portal Security Brasil quotes the CTO on Segware Access Concierge and video analytics. The booth photograph is in the public gallery.",
+        "pt-BR": "O Portal Security Brasil cita o CTO sobre o Segware Access Concierge e o analítico de vídeo. A fotografia do estande está na galeria pública."
       }
     },
     {
@@ -166,10 +166,6 @@
       "title": {
         "en": "AWS Certified Cloud Practitioner",
         "pt-BR": "AWS Certified Cloud Practitioner"
-      },
-      "summary": {
-        "en": "Public badge issued by Amazon Web Services Training and Certification in November 2026. Expires November 2029. Credential ID ae030534fc764c35a03eda244a344798.",
-        "pt-BR": "Badge público emitido pela Amazon Web Services Training and Certification em novembro de 2026. Expira em novembro de 2029. ID da credencial ae030534fc764c35a03eda244a344798."
       }
     },
     {
@@ -178,10 +174,6 @@
       "title": {
         "en": "AWS Certified Database – Specialty",
         "pt-BR": "AWS Certified Database – Specialty"
-      },
-      "summary": {
-        "en": "Public badge, issued 11 November 2023, expired 11 November 2026.",
-        "pt-BR": "Badge público, emitido em 11 de novembro de 2023, expirou em 11 de novembro de 2026."
       }
     },
     {
@@ -190,10 +182,6 @@
       "title": {
         "en": "Technology Management: Roadmap & Development",
         "pt-BR": "Gestão da Tecnologia: Roadmap & Development"
-      },
-      "summary": {
-        "en": "Public certificate, issued 14 October 2023. No expiry is shown.",
-        "pt-BR": "Certificado público, emitido em 14 de outubro de 2023. Não há data de expiração."
       }
     },
     {
@@ -202,10 +190,6 @@
       "title": {
         "en": "MongoDB Certified DBA Associate",
         "pt-BR": "MongoDB Certified DBA Associate"
-      },
-      "summary": {
-        "en": "Public badge for C100DBA, issued 22 March 2021. No expiry is shown.",
-        "pt-BR": "Badge público do C100DBA, emitido em 22 de março de 2021. Não há data de expiração."
       }
     }
   ],

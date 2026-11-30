@@ -211,25 +211,9 @@
     "en": "Courses",
     "pt-BR": "Cursos"
   },
-  "issued": {
-    "en": "Issued",
-    "pt-BR": "Emitida"
-  },
-  "expires": {
-    "en": "Expires",
-    "pt-BR": "Expira"
-  },
-  "expired": {
-    "en": "Expired",
-    "pt-BR": "Expirada"
-  },
   "showCredential": {
     "en": "Show credential",
     "pt-BR": "Ver credencial"
-  },
-  "credentialId": {
-    "en": "Credential ID",
-    "pt-BR": "ID da credencial"
   },
   "skillsTitle": {
     "en": "Skills",
