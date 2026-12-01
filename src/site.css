@@ -651,7 +651,7 @@ summary {
 .talk .logo,
 .seal .logo,
 .timeline .logo {
-  height: auto;
+  height: 2.6rem;
   max-height: 2.6rem;
   width: auto;
   max-width: 11rem;
@@ -896,7 +896,7 @@ summary {
 }
 
 .stack-logos .logo {
-  height: auto;
+  height: 2.15rem;
   max-height: 2.15rem;
   width: auto;
   max-width: 100%;
@@ -1302,6 +1302,9 @@ figure.photo { margin: 0; }
 }
 
 @media (max-width: 800px) {
+  main section,
+  main h2,
+  main h3 { scroll-margin-top: 14.5rem; }
   main section { padding: 3rem 0; }
   .hero-layout {
     grid-template-columns: 1fr;
@@ -1330,6 +1333,12 @@ figure.photo { margin: 0; }
   .video-facade.has-still { flex-direction: column; }
   .video-facade.has-still .still-media { width: 100%; }
   .proof { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 360px) {
+  main section,
+  main h2,
+  main h3 { scroll-margin-top: 19.5rem; }
 }
 
 .tech-card.has-marks,
