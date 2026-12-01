@@ -652,20 +652,28 @@ summary {
 }
 
 .logo-chip.is-inline .logo {
-  height: 1.05rem;
+  height: auto;
   width: auto;
-  max-width: 1.45rem;
+  max-height: min(1rem, var(--media-max-h, 1rem));
+  max-width: min(1.35rem, var(--media-max-w, 1.35rem));
 }
 
 .org-marks {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0 0 0.7rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 6rem));
+  justify-content: start;
+  align-items: stretch;
+  gap: 0.35rem;
+  margin: 0 0 0.55rem;
 }
 
-.org-marks .logo-chip { margin: 0; }
+.org-marks .logo-chip {
+  width: 100%;
+  min-height: 2.15rem;
+  height: 100%;
+  margin: 0;
+  padding: 0.28rem 0.4rem;
+}
 
 .org-marks .logo,
 .company-head .logo,
@@ -721,14 +729,15 @@ summary {
 .hero-employer { margin: 0.85rem 0 0.2rem; }
 
 .hero-employer .logo-chip {
-  min-height: 3.4rem;
-  padding: 0.45rem 0.85rem;
+  min-height: 0;
+  padding: 0.3rem 0.5rem;
 }
 
 .hero-employer .logo {
   height: auto;
-  max-height: 1.7rem;
-  max-width: 9rem;
+  width: auto;
+  max-height: min(1.45rem, var(--media-max-h, 1.45rem));
+  max-width: min(6.5rem, var(--media-max-w, 6.5rem));
 }
 
 .logo {
@@ -752,64 +761,56 @@ summary {
 .hero-context { padding-bottom: 0.4rem; }
 
 .mark-field,
-.tech-marks {
+.tech-marks,
+.stack-logos {
   display: grid;
-  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fill, minmax(3.7rem, 4.15rem));
+  justify-content: center;
+  align-items: stretch;
+  gap: 0.4rem;
 }
 
-.mark-field {
-  grid-template-columns: repeat(auto-fill, minmax(8.4rem, 1fr));
-}
+.mark-field { margin-top: 1rem; }
+
+.tech-marks,
+.stack-logos { margin-top: 0.85rem; }
+
+.tech-marks { grid-column: 1 / -1; }
 
 .mark-field .logo-chip,
-.tech-marks .logo-chip {
-  flex-direction: column;
-  gap: 0.45rem;
-  width: 100%;
-  min-height: 6.6rem;
-  padding: 0.85rem 0.65rem 0.75rem;
-}
-
-.mark-field .logo,
-.tech-marks .logo {
-  width: auto;
-  height: auto;
-  max-width: min(100%, var(--media-max-w, 100%));
-  max-height: min(2rem, var(--media-max-h, 2rem));
-}
-
-.mark-field { margin-top: 1.35rem; }
-
-.tech-marks {
-  grid-column: 1 / -1;
-  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
-  align-items: stretch;
-  margin-top: 1.15rem;
-}
-
-.tech-marks .logo-chip {
+.tech-marks .logo-chip,
+.stack-logos .logo-chip,
+#technologies .stack-logos .logo-chip {
   aspect-ratio: 1;
   width: 100%;
   min-height: 0;
   margin: 0;
-  padding: 0.55rem 0.45rem 0.4rem;
+  padding: 0.35rem 0.3rem 0.28rem;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   align-items: center;
   justify-items: center;
-  gap: 0.3rem;
+  gap: 0.2rem;
+  box-sizing: border-box;
+}
+
+.tech-marks .logo-chip,
+#technologies .stack-logos .logo-chip {
   border: 1px solid rgba(226, 181, 106, 0.45);
   border-radius: 0.4rem;
   background: #fff;
-  box-sizing: border-box;
   overflow: hidden;
 }
 
-.tech-marks .logo {
+.mark-field .logo,
+.tech-marks .logo,
+.stack-logos .logo,
+#technologies .stack-logos .logo,
+#technologies .stack-logos .logo-pair {
   width: auto;
   height: auto;
-  max-width: min(100%, var(--media-max-w, 100%));
-  max-height: min(100%, var(--media-max-h, 100%));
+  max-width: min(100%, var(--media-max-w, 2rem));
+  max-height: min(100%, var(--media-max-h, 2rem));
   min-height: 0;
   object-fit: contain;
   object-position: center;
@@ -838,65 +839,31 @@ summary {
 }
 
 .tech-art .logo-chip {
-  min-height: 7.2rem;
-  padding: 0.85rem 1rem;
+  min-height: 0;
+  padding: 0.35rem 0.45rem;
 }
 
 .plate .logo-chip {
-  min-height: 4.8rem;
-  padding: 0.75rem 0.9rem;
+  min-height: 0;
+  padding: 0.3rem 0.45rem;
 }
 
 .plate .logo {
   width: auto;
   height: auto;
-  max-width: min(100%, var(--media-max-w, 100%));
-  max-height: min(2.2rem, var(--media-max-h, 2.2rem));
+  max-width: min(6rem, var(--media-max-w, 6rem));
+  max-height: min(1.6rem, var(--media-max-h, 1.6rem));
 }
 
-.stack-group { margin-top: 2.2rem; }
+.stack-group { margin-top: 1.4rem; }
 
-.stack-group h3 { margin: 0 0 0.85rem; }
+.stack-group h3 { margin: 0 0 0.55rem; }
 
-.stack-logos {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(7.4rem, 1fr));
-  gap: 0.55rem;
-  margin-top: 0.85rem;
-}
-
-#technologies .stack-logos {
-  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
-  align-items: stretch;
-}
-
-#technologies .stack-logos .logo-chip {
-  aspect-ratio: 1;
-  width: 100%;
-  min-height: 0;
-  margin: 0;
-  padding: 0.55rem 0.45rem 0.4rem;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  align-items: center;
-  justify-items: center;
-  gap: 0.3rem;
-  border: 1px solid rgba(226, 181, 106, 0.45);
-  border-radius: 0.4rem;
-  background: #fff;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-#technologies .stack-logos .logo,
 #technologies .stack-logos .logo-pair {
   width: auto;
   height: auto;
-  max-width: min(100%, var(--media-max-w, 100%));
-  max-height: min(100%, var(--media-max-h, 100%));
-  min-height: 0;
-  object-fit: contain;
-  object-position: center;
+  max-width: min(100%, var(--media-max-w, 2rem));
+  max-height: min(100%, var(--media-max-h, 2rem));
 }
 
 #technologies .stack-logos .logo-pair {
@@ -925,23 +892,8 @@ summary {
   overflow: hidden;
 }
 
-.stack-logos .logo-chip {
-  flex-direction: column;
-  gap: 0.4rem;
-  width: 100%;
-  min-height: 6.2rem;
-  padding: 0.7rem 0.45rem 0.6rem;
-}
-
-.stack-logos .logo {
-  width: auto;
-  height: auto;
-  max-width: min(100%, var(--media-max-w, 100%));
-  max-height: min(2rem, var(--media-max-h, 2rem));
-}
-
 .stack-logos .mark-name {
-  font-size: 0.72rem;
+  font-size: 0.62rem;
   overflow-wrap: anywhere;
 }
 
@@ -1779,8 +1731,21 @@ figure.photo { margin: 0; }
     transform: translateY(-4px);
   }
 
-  .logo-chip:hover,
-  .logo-chip:focus-within { transform: scale(1.04); }
+  .logo-chip,
+  .badge-art {
+    transition: transform 0.45s var(--glide);
+  }
+
+  html.has-pointer .logo-chip:hover,
+  html.has-pointer .logo-chip:focus-within,
+  html.has-pointer .badge-art:hover,
+  html.has-pointer .badge-art:focus-within,
+  .logo-chip.is-magnified,
+  .badge-art.is-magnified {
+    position: relative;
+    z-index: 4;
+    transform: scale(1.1);
+  }
 
   html.reveal-ready .plate:not(.is-in) .logo,
   html.reveal-ready .tech-card:not(.is-in) .logo {

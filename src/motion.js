@@ -103,7 +103,7 @@
   function setupMagnify() {
     if (reduce || !("IntersectionObserver" in window)) return;
     var grids = document.querySelectorAll(
-      ".pillar-grid, .plate-grid, .film, .photo-grid, .work-grid, .card-grid, .seal-row, .tech-grid"
+      ".pillar-grid, .plate-grid, .film, .photo-grid, .work-grid, .card-grid, .seal-row, .tech-grid, .tech-marks, .stack-logos, .mark-field, .org-marks"
     );
     if (!grids.length) return;
 
@@ -113,6 +113,7 @@
         var card = grid.children[i];
         if (!card || !card.classList) continue;
         if (card.classList.contains("has-catalog")) continue;
+        if (grid.classList.contains("org-marks") && card.classList.contains("is-inline")) continue;
         list.push(card);
       }
       return list;
