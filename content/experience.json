@@ -23,8 +23,8 @@
         "pt-BR": "mar 2017 – mai 2017 · 3 meses"
       },
       "summary": {
-        "en": "Formal English study in Malta, during the early years at Segware.",
-        "pt-BR": "Estudo formal de inglês em Malta, durante os primeiros anos na Segware."
+        "en": "Three months in Malta, alongside the Segware work.",
+        "pt-BR": "Três meses em Malta, junto com o trabalho na Segware."
       }
     },
     {
@@ -296,13 +296,13 @@
         "en": [
           "Alarm monitoring: real-time data from 500,000 alarm panels and 10 million sensors for tens of thousands of around-the-clock users, with shorter response on critical events.",
           "Access control: hardware integration and facial recognition, improving daily life for more than a million condo residents.",
-          "AI: predictive models that helped reduce burglaries and false alarms across billions of events.",
+          "AI: predictive models for alarm events at that scale.",
           "Cloud video monitoring: a scalable system with two-way audio, built for global deployment of large camera fleets."
         ],
         "pt-BR": [
           "Monitoramento de alarmes: dados em tempo real de 500 mil painéis e 10 milhões de sensores para dezenas de milhares de usuários em operação 24 horas, com menor tempo de resposta em eventos críticos.",
           "Controle de acesso: integração de hardware e reconhecimento facial, melhorando o dia a dia de mais de um milhão de moradores de condomínios.",
-          "IA: modelos preditivos que ajudaram a reduzir furtos e falsos alarmes ao longo de bilhões de eventos.",
+          "IA: modelos preditivos para eventos de alarme nessa escala.",
           "Videomonitoramento em nuvem: um sistema escalável, com áudio bidirecional, preparado para implantação global de grandes frotas de câmeras."
         ]
       },

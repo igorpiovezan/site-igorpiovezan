@@ -654,10 +654,12 @@ def resolve_stage(bundle, stage, lang: str) -> dict:
     source = stage.get("source")
     if source == "company":
         company = next(item for item in bundle["experience"]["companies"] if item["id"] == stage["id"])
-        return {"name": company["name"], "url": company["url"], "line": text(company["summary"], lang)}
+        line = text(stage["line"], lang) if stage.get("line") else text(company["summary"], lang)
+        return {"name": company["name"], "url": company["url"], "line": line}
     if source == "education":
         school = next(item for item in bundle["credentials"]["education"] if item["school"] == stage["school"])
-        return {"name": school["school"], "url": school["url"], "line": text(school["degree"], lang)}
+        line = text(stage["line"], lang) if stage.get("line") else text(school["degree"], lang)
+        return {"name": school["school"], "url": school["url"], "line": line}
     if source == "custom":
         require_locale(stage.get("line"), stage.get("id") or "stage")
         return {"name": stage["name"], "url": stage["url"], "line": text(stage["line"], lang)}
@@ -676,8 +678,8 @@ def validate_chapters(chapters: dict) -> None:
     for stage in chapters.get("stages") or []:
         if stage.get("tier") not in ("primary", "secondary"):
             raise SystemExit("stage tier must be primary or secondary")
-        if stage.get("source") == "custom":
-            require_locale(stage.get("line"), stage.get("id") or "stage")
+        if stage.get("line"):
+            require_locale(stage.get("line"), stage.get("id") or stage.get("school") or "stage")
 
 
 def logo_chip(assets, logo_id: str, labeled: bool = False, label: str = "", alt: str | None = None, inline: bool = False) -> str:

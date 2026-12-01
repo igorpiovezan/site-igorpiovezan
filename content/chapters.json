@@ -95,7 +95,11 @@
       "source": "company",
       "id": "segware",
       "tier": "primary",
-      "logo": "segware"
+      "logo": "segware",
+      "line": {
+        "en": "Employer. Chief Technology Officer.",
+        "pt-BR": "Empregador. Diretor de Tecnologia."
+      }
     },
     {
       "source": "custom",
@@ -104,8 +108,8 @@
       "name": "AWS",
       "url": "https://www.credly.com/badges/74584c30-2541-4bd1-9872-9f9a268094a5",
       "line": {
-        "en": "AWS Certified Cloud Practitioner. AWS Certified Database – Specialty. Six-time re:Invent attendee. Speaker at AWS Summit São Paulo.",
-        "pt-BR": "AWS Certified Cloud Practitioner. AWS Certified Database – Specialty. Seis vezes no re:Invent. Palestrante no AWS Summit São Paulo."
+        "en": "Cloud certifications and public talks.",
+        "pt-BR": "Certificações de nuvem e palestras públicas."
       },
       "logo": "aws"
     },
@@ -116,8 +120,8 @@
       "name": "MongoDB",
       "url": "https://www.mongodb.com/blog/post/atlas-data-federation-segware-tames-growing-demands-security-companies-affordably",
       "line": {
-        "en": "Quoted as a Segware software specialist on Atlas Data Federation and the MongoDB query language.",
-        "pt-BR": "Citado como especialista de software da Segware sobre Atlas Data Federation e a linguagem de consulta da MongoDB."
+        "en": "Quoted in a public case study.",
+        "pt-BR": "Citado em um case público."
       },
       "logo": "mongodb"
     },
@@ -128,8 +132,8 @@
       "name": "RealCloud",
       "url": "https://www.realcloud.ai/case-segware",
       "line": {
-        "en": "Case study of Segware SIGMA AI with RealCloud. The quote is from Igor Piovezan, then technology manager.",
-        "pt-BR": "Case do SIGMA AI da Segware com a RealCloud. A citação é de Igor Piovezan, então gerente de tecnologia."
+        "en": "Partner on the SIGMA AI case study.",
+        "pt-BR": "Parceira no case do SIGMA AI."
       },
       "logo": "realcloud"
     },
@@ -137,37 +141,61 @@
       "source": "company",
       "id": "dva",
       "tier": "primary",
-      "logo": "mercedes"
+      "logo": "mercedes",
+      "line": {
+        "en": "Earlier employer, 2012 to 2016.",
+        "pt-BR": "Empregador anterior, 2012 a 2016."
+      }
     },
     {
       "source": "education",
       "school": "MIT Professional Education",
       "tier": "primary",
-      "logo": "mit"
+      "logo": "mit",
+      "line": {
+        "en": "Postgraduate program, 2023.",
+        "pt-BR": "Programa de pós-graduação, 2023."
+      }
     },
     {
       "source": "education",
       "school": "IFSC — Instituto Federal de Santa Catarina",
       "tier": "secondary",
-      "logo": "ifsc"
+      "logo": "ifsc",
+      "line": {
+        "en": "Technical school in Santa Catarina.",
+        "pt-BR": "Escola técnica em Santa Catarina."
+      }
     },
     {
       "source": "education",
       "school": "Centro Universitário Municipal de São José",
       "tier": "secondary",
-      "logo": "usj"
+      "logo": "usj",
+      "line": {
+        "en": "University degree in systems analysis.",
+        "pt-BR": "Graduação em análise de sistemas."
+      }
     },
     {
       "source": "education",
       "school": "Dale Carnegie Training",
       "tier": "secondary",
-      "logo": "dale"
+      "logo": "dale",
+      "line": {
+        "en": "Leadership course, 2025 to 2026.",
+        "pt-BR": "Curso de liderança, 2025 a 2026."
+      }
     },
     {
       "source": "company",
       "id": "ace",
       "tier": "secondary",
-      "logo": "ace"
+      "logo": "ace",
+      "line": {
+        "en": "English program in Malta.",
+        "pt-BR": "Programa de inglês em Malta."
+      }
     },
     {
       "source": "custom",
@@ -176,8 +204,8 @@
       "name": "NetSeg",
       "url": "https://www.youtube.com/watch?v=yrm7_OIMaY8",
       "line": {
-        "en": "Interview with Igor Piovezan of Segware at ISC Brasil 2024.",
-        "pt-BR": "Entrevista com Igor Piovezan, da Segware, na ISC Brasil 2024."
+        "en": "Videocast at ISC Brasil 2024.",
+        "pt-BR": "Videocast na ISC Brasil 2024."
       },
       "logo": "netseg"
     }
