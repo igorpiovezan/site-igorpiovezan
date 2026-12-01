@@ -11,9 +11,9 @@
   --forest: #0e1c19;
   --cream: #f6f1e7;
   --max: 72rem;
-  --card-pad: 1.15rem;
-  --card-radius: 0.5rem;
-  --card-gap: 0.85rem;
+  --card-pad: 0.75rem;
+  --card-radius: 0.45rem;
+  --card-gap: 0.55rem;
   --card-border: 1px solid var(--line);
   --card-shadow: 0 10px 28px rgba(16, 33, 30, 0.05);
   --serif: "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
@@ -315,7 +315,11 @@ h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.4rem); }
 
 .portrait.is-slot .portrait-frame { aspect-ratio: 16 / 10; }
 
-.portrait.is-photo .portrait-frame { aspect-ratio: 3 / 4; }
+.portrait.is-photo .portrait-frame {
+  aspect-ratio: 3 / 4;
+  width: min(100%, var(--frame-max, 100%));
+  margin-inline: auto;
+}
 
 .portrait-img {
   width: 100%;
@@ -384,7 +388,7 @@ h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.4rem); }
   line-height: 1.3;
 }
 
-main section { padding: 4.4rem 0; }
+main section { padding: 3.1rem 0; }
 
 main section + section { border-top: 1px solid var(--line); }
 
@@ -452,27 +456,14 @@ summary {
 .card-grid,
 .seal-row,
 .tech-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
   gap: var(--card-gap);
-  margin-top: 1.5rem;
+  margin-top: 1.15rem;
 }
 
-.film > *,
-.photo-grid > *,
-.plate-grid > *,
-.pillar-grid > *,
-.work-grid > *,
-.card-grid > *,
-.seal-row > *,
-.tech-grid > * {
-  flex: 0 1 calc((100% - 2 * var(--card-gap)) / 3);
-  min-width: min(100%, 16.5rem);
-  max-width: 100%;
-  box-sizing: border-box;
-}
+.tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .still {
   display: grid;
@@ -485,6 +476,7 @@ summary {
 .still-media {
   position: relative;
   display: block;
+  width: min(100%, var(--frame-max, 100%));
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #10211e;
@@ -595,8 +587,8 @@ summary {
 
 .tech-card-wide,
 .tech-card.has-catalog {
-  flex: 1 1 100%;
-  min-width: 100%;
+  grid-column: 1 / -1;
+  min-width: 0;
 }
 
 .tech-card .index,
@@ -604,14 +596,14 @@ summary {
 .tech-card > p { grid-column: 1; }
 
 .tech-card .index {
-  margin: 0 0 1.1rem;
+  margin: 0 0 0.45rem;
   letter-spacing: 0.16em;
   font-size: 0.78rem;
 }
 
 .tech-card h3 {
   margin: 0;
-  font-size: clamp(1.7rem, 2.6vw, 2.45rem);
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
   color: var(--cream);
 }
 
@@ -699,9 +691,10 @@ summary {
 }
 
 .logo-pair .logo {
-  height: 2rem;
   width: auto;
-  max-width: 4.5rem;
+  height: auto;
+  max-width: min(4.5rem, var(--media-max-w, 4.5rem));
+  max-height: min(2rem, var(--media-max-h, 2rem));
 }
 
 .course-list {
@@ -740,9 +733,10 @@ summary {
 
 .logo {
   display: block;
-  height: 2.35rem;
   width: auto;
-  max-width: 11rem;
+  height: auto;
+  max-width: min(9rem, var(--media-max-w, 9rem), 100%);
+  max-height: min(2rem, var(--media-max-h, 2rem));
   object-fit: contain;
 }
 
@@ -778,15 +772,17 @@ summary {
 
 .mark-field .logo,
 .tech-marks .logo {
-  height: 2.7rem;
-  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-width: min(100%, var(--media-max-w, 100%));
+  max-height: min(2rem, var(--media-max-h, 2rem));
 }
 
 .mark-field { margin-top: 1.35rem; }
 
 .tech-marks {
   grid-column: 1 / -1;
-  grid-template-columns: repeat(auto-fill, minmax(6.75rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
   align-items: stretch;
   margin-top: 1.15rem;
 }
@@ -810,10 +806,10 @@ summary {
 }
 
 .tech-marks .logo {
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
+  width: auto;
+  height: auto;
+  max-width: min(100%, var(--media-max-w, 100%));
+  max-height: min(100%, var(--media-max-h, 100%));
   min-height: 0;
   object-fit: contain;
   object-position: center;
@@ -835,8 +831,10 @@ summary {
 .tech-card-wide.has-marks { grid-template-columns: 1fr; }
 
 .tech-art .logo {
-  height: 5.6rem;
-  max-width: 12rem;
+  width: auto;
+  height: auto;
+  max-width: min(8rem, var(--media-max-w, 8rem));
+  max-height: min(3.2rem, var(--media-max-h, 3.2rem));
 }
 
 .tech-art .logo-chip {
@@ -849,7 +847,12 @@ summary {
   padding: 0.75rem 0.9rem;
 }
 
-.plate .logo { height: 3.5rem; max-width: 100%; }
+.plate .logo {
+  width: auto;
+  height: auto;
+  max-width: min(100%, var(--media-max-w, 100%));
+  max-height: min(2.2rem, var(--media-max-h, 2.2rem));
+}
 
 .stack-group { margin-top: 2.2rem; }
 
@@ -863,7 +866,7 @@ summary {
 }
 
 #technologies .stack-logos {
-  grid-template-columns: repeat(auto-fill, minmax(6.75rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
   align-items: stretch;
 }
 
@@ -887,10 +890,10 @@ summary {
 
 #technologies .stack-logos .logo,
 #technologies .stack-logos .logo-pair {
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
+  width: auto;
+  height: auto;
+  max-width: min(100%, var(--media-max-w, 100%));
+  max-height: min(100%, var(--media-max-h, 100%));
   min-height: 0;
   object-fit: contain;
   object-position: center;
@@ -905,8 +908,9 @@ summary {
 
 #technologies .stack-logos .logo-pair .logo {
   width: auto;
-  max-width: 46%;
-  height: 70%;
+  height: auto;
+  max-width: min(46%, var(--media-max-w, 46%));
+  max-height: min(70%, var(--media-max-h, 70%));
 }
 
 #technologies .stack-logos .mark-name {
@@ -930,10 +934,10 @@ summary {
 }
 
 .stack-logos .logo {
-  height: auto;
-  max-height: 2.15rem;
   width: auto;
-  max-width: 100%;
+  height: auto;
+  max-width: min(100%, var(--media-max-w, 100%));
+  max-height: min(2rem, var(--media-max-h, 2rem));
 }
 
 .stack-logos .mark-name {
@@ -984,6 +988,8 @@ html.has-motion .replay { display: inline-flex; }
 .photo-frame {
   position: relative;
   display: block;
+  width: min(100%, var(--frame-max, 100%));
+  margin-inline: auto;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: #10211e;
@@ -1005,9 +1011,10 @@ html.has-motion .replay { display: inline-flex; }
 .badge-art {
   display: block;
   width: auto;
-  max-width: 11rem;
-  max-height: 2.6rem;
-  margin: 0 0 0.75rem;
+  height: auto;
+  max-width: min(8rem, var(--media-max-w, 8rem));
+  max-height: min(2.2rem, var(--media-max-h, 2.2rem));
+  margin: 0 0 0.55rem;
   background: #fff;
 }
 
@@ -1022,8 +1029,7 @@ figure.photo { margin: 0; }
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  height: 100%;
+  gap: 0.4rem;
   min-height: 0;
 }
 
@@ -1050,7 +1056,7 @@ figure.photo { margin: 0; }
 
 .work-card h3 {
   margin: 0;
-  font-size: 1.45rem;
+  font-size: 1.2rem;
   color: var(--cream);
 }
 
@@ -1248,10 +1254,18 @@ figure.photo { margin: 0; }
 }
 
 @media (max-width: 980px) {
+  .film,
+  .photo-grid,
+  .plate-grid,
+  .pillar-grid,
+  .work-grid,
+  .card-grid,
+  .seal-row,
+  .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tech-card,
-  .tech-card-wide {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .tech-card-wide { grid-template-columns: minmax(0, 1fr); }
+  .tech-card.has-catalog,
+  .tech-card-wide { grid-column: 1 / -1; }
 }
 
 @media (max-width: 800px) {
@@ -1267,8 +1281,21 @@ figure.photo { margin: 0; }
   .role,
   .media-row { grid-template-columns: 1fr; }
   .video-facade.has-still { flex-direction: column; }
-  .video-facade.has-still .still-media { width: 100%; }
+  .video-facade.has-still .still-media { width: min(100%, var(--frame-max, 100%)); }
   .proof { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 700px) {
+  .film,
+  .photo-grid,
+  .plate-grid,
+  .pillar-grid,
+  .work-grid,
+  .card-grid,
+  .seal-row,
+  .tech-grid { grid-template-columns: 1fr; }
+  .tech-card.has-catalog,
+  .tech-card-wide { grid-column: 1 / -1; }
 }
 
 .tech-card.has-marks,
@@ -1598,20 +1625,70 @@ figure.photo { margin: 0; }
   .press-card,
   .cover { z-index: 0; }
 
-  .plate:hover,
-  .plate:focus-within,
-  .pillar:hover,
-  .pillar:focus-within,
-  .tech-card:hover,
-  .tech-card:focus-within,
-  .work-card:hover,
-  .work-card:focus-within,
-  .press-card:hover,
-  .press-card:focus-within,
-  .cover:hover,
-  .cover:focus-within {
+  html.reveal-ready .pillar.is-magnified,
+  html.reveal-ready .plate.is-magnified,
+  html.reveal-ready .tech-card.is-magnified,
+  html.reveal-ready .work-card.is-magnified,
+  html.reveal-ready .press-card.is-magnified,
+  html.reveal-ready .cover.is-magnified,
+  html.reveal-ready .still.is-magnified,
+  html.reveal-ready .photo.is-magnified,
+  html.reveal-ready .seal.is-magnified,
+  html.reveal-ready .honor.is-magnified,
+  html.reveal-ready .school.is-magnified,
+  html.reveal-ready .cert.is-magnified,
+  html.reveal-ready .note.is-magnified,
+  html.reveal-ready .talk.is-magnified,
+  html.reveal-ready .quote.is-magnified,
+  html.reveal-ready .role.is-magnified,
+  html.reveal-ready .pub.is-magnified,
+  html.has-pointer .pillar:hover,
+  html.has-pointer .pillar:focus-within,
+  html.has-pointer .plate:hover,
+  html.has-pointer .plate:focus-within,
+  html.has-pointer .tech-card:hover,
+  html.has-pointer .tech-card:focus-within,
+  html.has-pointer .work-card:hover,
+  html.has-pointer .work-card:focus-within,
+  html.has-pointer .press-card:hover,
+  html.has-pointer .press-card:focus-within,
+  html.has-pointer .cover:hover,
+  html.has-pointer .cover:focus-within,
+  html.has-pointer .still:hover,
+  html.has-pointer .still:focus-within,
+  html.has-pointer .photo:hover,
+  html.has-pointer .photo:focus-within,
+  html.has-pointer .seal:hover,
+  html.has-pointer .seal:focus-within,
+  html.has-pointer .honor:hover,
+  html.has-pointer .honor:focus-within,
+  html.has-pointer .school:hover,
+  html.has-pointer .school:focus-within,
+  html.has-pointer .cert:hover,
+  html.has-pointer .cert:focus-within,
+  html.has-pointer .note:hover,
+  html.has-pointer .note:focus-within,
+  html.has-pointer .talk:hover,
+  html.has-pointer .talk:focus-within,
+  html.has-pointer .quote:hover,
+  html.has-pointer .quote:focus-within,
+  html.has-pointer .role:hover,
+  html.has-pointer .role:focus-within,
+  html.has-pointer .pub:hover,
+  html.has-pointer .pub:focus-within {
+    position: relative;
+    z-index: 3;
     border-color: rgba(226, 181, 106, 0.8);
-    transform: translateY(-3px);
+    transform: scale(1.06);
+    box-shadow: 0 14px 30px rgba(16, 33, 30, 0.16);
+    transition-duration: 0.55s;
+  }
+
+  html.has-pointer .tech-card.has-catalog:hover,
+  html.has-pointer .tech-card.has-catalog:focus-within,
+  html.reveal-ready .tech-card.has-catalog.is-magnified {
+    transform: none;
+    box-shadow: none;
   }
 
   html.has-pointer .plate,

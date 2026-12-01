@@ -135,6 +135,59 @@ def write_hashed(src: Path, dest_dir: Path) -> str:
     return f"/assets/{name}"
 
 
+def sharp_asset(src: Path, dest_dir: Path, width: int, height: int) -> dict:
+    """Point srcset at the original as a 2x source and cap layout at half size."""
+    href = write_hashed(src, dest_dir)
+    if src.suffix.lower() == ".svg" or width < 2 or height < 2:
+        return {"src": href, "src2": "", "w": width, "h": height}
+    return {
+        "src": href,
+        "src2": href,
+        "w": max(1, width // 2),
+        "h": max(1, height // 2),
+    }
+
+
+def frame_max(width: int, height: int, ratio_w: int, ratio_h: int) -> int:
+    """Largest frame width whose 2x pixels still fit inside the source."""
+    by_width = width
+    by_height = height * ratio_w // ratio_h
+    return max(1, min(by_width, by_height))
+
+
+def img_tag(
+    asset: dict,
+    alt: str = "",
+    class_name: str = "",
+    lazy: bool = True,
+    priority: bool = False,
+    focus: str = "",
+) -> str:
+    source = asset["src2"] if priority and asset.get("src2") else asset["src"]
+    parts = []
+    if class_name:
+        parts.append(f'class="{class_name}"')
+    parts.append(f'src="{e(source)}"')
+    style = []
+    if asset.get("src2"):
+        parts.append(f'srcset="{e(asset["src2"])} 2x"')
+        style.append(f'--media-max-w: {asset["w"]}px')
+        style.append(f'--media-max-h: {asset["h"]}px')
+    if focus:
+        style.append(f"object-position: {e(focus)}")
+    if style:
+        parts.append(f'style="{"; ".join(style)}"')
+    parts.append(f'width="{asset["w"]}"')
+    parts.append(f'height="{asset["h"]}"')
+    parts.append(f'alt="{e(alt)}"')
+    if priority:
+        parts.append('fetchpriority="high"')
+    elif lazy:
+        parts.append('loading="lazy"')
+    parts.append('decoding="async"')
+    return f'<img {" ".join(parts)}>'
+
+
 def load_cvs(dest_dir: Path) -> list[dict]:
     found = []
     missing = []
@@ -577,11 +630,7 @@ def still_by_url(assets, url: str):
 
 
 def still_img(still, lazy: bool = True) -> str:
-    loading = ' loading="lazy"' if lazy else ""
-    return (
-        f'<img src="{e(still["src"])}" width="{still["w"]}" height="{still["h"]}" alt=""'
-        f'{loading} decoding="async">'
-    )
+    return img_tag(still, alt="", lazy=lazy)
 
 
 def seal_label(title: str, issuer: str) -> str:
@@ -643,7 +692,7 @@ def logo_chip(assets, logo_id: str, labeled: bool = False, label: str = "", alt:
     kind = " is-inline" if inline else ""
     return (
         f'<span class="logo-chip{tone}{kind}">'
-        f'<img class="logo" src="{e(logo["src"])}" width="{logo["w"]}" height="{logo["h"]}" alt="{e(alt)}" loading="lazy" decoding="async">'
+        f'{img_tag(logo, alt=alt, class_name="logo")}'
         f"{name}</span>"
     )
 
@@ -947,9 +996,7 @@ def stack_chip(assets, item: dict) -> str:
         logo = (assets.get("logos") or {}).get(logo_id)
         if not logo:
             raise SystemExit(f"missing logo file for {logo_id}")
-        images.append(
-            f'<img class="logo" src="{e(logo["src"])}" width="{logo["w"]}" height="{logo["h"]}" alt="" loading="lazy" decoding="async">'
-        )
+        images.append(img_tag(logo, alt="", class_name="logo"))
     return (
         '<span class="logo-chip">'
         f'<span class="logo-pair">{"".join(images)}</span>'
@@ -1054,17 +1101,14 @@ def render_hero(bundle, lang, assets) -> str:
     profile = bundle["profile"]
     ready = bool(assets.get("portrait"))
     if ready:
-        src = assets["portrait"]
-        width = assets["portrait_w"]
-        height = assets["portrait_h"]
+        picture = assets["portrait_img"]
         alt = text(assets.get("portrait_alt") or profile["name"], lang)
         caption = ui(bundle, lang, "portraitReadyCaption")
         frame = "portrait is-photo"
         kicker = ""
+        frame_style = f' style="--frame-max: {frame_max(picture["w"], picture["h"], 3, 4)}px"'
     else:
-        src = assets["hero"]
-        width = assets["hero_w"]
-        height = assets["hero_h"]
+        picture = assets["hero_img"]
         alt = (
             "Nameplate reading Igor Agenor Piovezan, CTO at Segware"
             if lang == "en"
@@ -1073,6 +1117,7 @@ def render_hero(bundle, lang, assets) -> str:
         caption = ui(bundle, lang, "portraitCaption")
         frame = "portrait is-slot"
         kicker = f'<span class="slot-kicker">{e(ui(bundle, lang, "portraitReserved"))}</span>'
+        frame_style = ""
     stats = "".join(
         f'<li><strong>{e(item["value"])}</strong><span>{e(text(item["label"], lang))}</span></li>'
         for item in profile["impact"]
@@ -1081,8 +1126,8 @@ def render_hero(bundle, lang, assets) -> str:
     return (
         '<section class="hero"><div class="wrap hero-layout">'
         f'<figure class="{frame}">'
-        '<div class="portrait-frame">'
-        f'<img class="portrait-img" src="{e(src)}" width="{width}" height="{height}" alt="{e(alt)}" fetchpriority="high">'
+        f'<div class="portrait-frame"{frame_style}>'
+        f'{img_tag(picture, alt=alt, class_name="portrait-img", lazy=False, priority=True)}'
         "</div>"
         f"<figcaption>{kicker}{e(caption)}</figcaption>"
         "</figure>"
@@ -1120,7 +1165,7 @@ def render_igor(bundle, lang, assets) -> str:
         watch = logo_chip(assets, "youtube", inline=True, alt="") + e(ui(bundle, lang, "watchYouTube"))
         cards.append(
             f'<a class="still reveal" href="{e(item["url"])}" rel="noopener noreferrer">'
-            '<span class="still-media">'
+            f'<span class="still-media" style="--frame-max: {frame_max(still["w"], still["h"], 16, 9)}px">'
             f'{still_img(still)}'
             '<span class="play" aria-hidden="true"></span>'
             "</span><span class=\"still-copy\">"
@@ -1142,15 +1187,14 @@ def render_igor(bundle, lang, assets) -> str:
 
 
 def render_photo(photo, lang: str) -> str:
-    focus = f' style="object-position: {e(photo["focus"])}"' if photo.get("focus") else ""
     source = photo.get("source") or ""
     linked = source.startswith("http://") or source.startswith("https://")
     alt = "" if linked else text(photo.get("alt") or {}, lang)
-    image = (
-        f'<img src="{e(photo["src"])}" width="{photo["w"]}" height="{photo["h"]}" alt="{e(alt)}" '
-        f'loading="lazy" decoding="async"{focus}>'
+    image = img_tag(photo, alt=alt, focus=photo.get("focus") or "")
+    frame = (
+        f'<span class="photo-frame" style="--frame-max: {frame_max(photo["w"], photo["h"], 4, 5)}px">'
+        f"{image}</span>"
     )
-    frame = f'<span class="photo-frame">{image}</span>'
     caption = e(text(photo["caption"], lang))
     if linked:
         return (
@@ -1530,7 +1574,7 @@ def render_footprint(bundle, lang: str, assets) -> str:
         still = still_by_url(assets, item["url"])
         if still:
             media = (
-                '<span class="still-media">'
+                f'<span class="still-media" style="--frame-max: {frame_max(still["w"], still["h"], 16, 9)}px">'
                 f'{still_img(still)}'
                 '<span class="play" aria-hidden="true"></span>'
                 "</span>"
@@ -1558,10 +1602,7 @@ def render_footprint(bundle, lang: str, assets) -> str:
         badge = badge_for(assets, item["url"])
         badge_art = ""
         if badge:
-            badge_art = (
-                f'<img class="badge-art" src="{e(badge["src"])}" width="{badge["w"]}" height="{badge["h"]}" '
-                'alt="" loading="lazy" decoding="async">'
-            )
+            badge_art = img_tag(badge, alt="", class_name="badge-art")
         mark = org_marks(assets, ISSUER_LOGOS[item["issuer"]]) + badge_art
         credentials.append(
             '<article class="seal">'
@@ -1956,8 +1997,10 @@ def build(env: str, out: Path) -> None:
     assets_dir = out / "assets"
     assets_dir.mkdir(parents=True)
     media = json.loads((ASSETS / "media.json").read_text(encoding="utf-8"))
+    hero_img = sharp_asset(ASSETS / media["hero"]["file"], assets_dir, media["hero"]["width"], media["hero"]["height"])
     assets = {
-        "hero": write_hashed(ASSETS / media["hero"]["file"], assets_dir),
+        "hero": hero_img.get("src2") or hero_img["src"],
+        "hero_img": hero_img,
         "hero_w": media["hero"]["width"],
         "hero_h": media["hero"]["height"],
         "og": write_hashed(ASSETS / media["og"]["file"], assets_dir),
@@ -1977,42 +2020,36 @@ def build(env: str, out: Path) -> None:
     }
     assets["cvs"] = load_cvs(assets_dir)
     for still in media.get("stills") or []:
-        assets["stills"][still["id"]] = {
-            "src": write_hashed(ASSETS / still["file"], assets_dir),
-            "w": still["width"],
-            "h": still["height"],
-        }
+        pair = sharp_asset(ASSETS / still["file"], assets_dir, still["width"], still["height"])
+        assets["stills"][still["id"]] = pair
     portrait = media.get("portrait") or None
     if isinstance(portrait, dict) and portrait.get("file"):
-        assets["portrait"] = write_hashed(ASSETS / portrait["file"], assets_dir)
+        pair = sharp_asset(ASSETS / portrait["file"], assets_dir, portrait["width"], portrait["height"])
+        assets["portrait"] = pair.get("src2") or pair["src"]
+        assets["portrait_img"] = pair
         assets["portrait_w"] = portrait["width"]
         assets["portrait_h"] = portrait["height"]
         assets["portrait_alt"] = portrait.get("alt") or {}
     for photo in media.get("photos") or []:
-        assets["photos"].append({
-            "src": write_hashed(ASSETS / photo["file"], assets_dir),
-            "w": photo["width"],
-            "h": photo["height"],
+        pair = sharp_asset(ASSETS / photo["file"], assets_dir, photo["width"], photo["height"])
+        pair.update({
             "source": photo["source"],
             "caption": photo["caption"],
             "alt": photo.get("alt") or {},
             "focus": photo.get("focus") or "",
         })
+        assets["photos"].append(pair)
     for logo in media.get("logos") or []:
-        assets["logos"][logo["id"]] = {
-            "src": write_hashed(ASSETS / logo["file"], assets_dir),
-            "w": logo["width"],
-            "h": logo["height"],
+        pair = sharp_asset(ASSETS / logo["file"], assets_dir, logo["width"], logo["height"])
+        pair.update({
             "chip": logo.get("chip") or "light",
             "name": logo.get("name") or "",
-        }
-    for badge in media.get("badges") or []:
-        assets["badges"].append({
-            "src": write_hashed(ASSETS / badge["file"], assets_dir),
-            "w": badge["width"],
-            "h": badge["height"],
-            "match": badge.get("match") or "",
         })
+        assets["logos"][logo["id"]] = pair
+    for badge in media.get("badges") or []:
+        pair = sharp_asset(ASSETS / badge["file"], assets_dir, badge["width"], badge["height"])
+        pair["match"] = badge.get("match") or ""
+        assets["badges"].append(pair)
     shutil.copyfile(ASSETS / "favicon.ico", out / "favicon.ico")
     shutil.copyfile(ASSETS / "apple-touch-icon.png", out / "apple-touch-icon.png")
     bundle["_assets"] = assets
