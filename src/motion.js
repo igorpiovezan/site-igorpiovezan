@@ -4,17 +4,22 @@
 (function () {
   var reduce = false;
   var fine = false;
+  var hover = false;
   try {
     reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     fine = window.matchMedia("(any-pointer: fine)").matches || window.matchMedia("(any-hover: hover)").matches;
+    hover = window.matchMedia("(hover: hover)").matches;
   } catch (err) {
     reduce = false;
     fine = false;
+    hover = false;
   }
+  if (hover) document.documentElement.classList.add("has-pointer");
   if (reduce) return;
 
   var hero = document.querySelector(".hero");
   setupReveal();
+  setupMagnify();
   if (hero) {
     setupSky(hero);
     setupReplay(hero);
@@ -93,6 +98,81 @@
     }
 
     document.documentElement.classList.add("reveal-ready");
+  }
+
+  function setupMagnify() {
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var grids = document.querySelectorAll(
+      ".pillar-grid, .plate-grid, .film, .photo-grid, .work-grid, .card-grid, .seal-row, .tech-grid"
+    );
+    if (!grids.length) return;
+
+    function cardsIn(grid) {
+      var list = [];
+      for (var i = 0; i < grid.children.length; i++) {
+        var card = grid.children[i];
+        if (!card || !card.classList) continue;
+        if (card.classList.contains("has-catalog")) continue;
+        list.push(card);
+      }
+      return list;
+    }
+
+    function play(grid) {
+      var cards = cardsIn(grid);
+      if (!cards.length) return;
+      var index = 0;
+      var paused = false;
+      var timer = 0;
+
+      function clear() {
+        for (var i = 0; i < cards.length; i++) cards[i].classList.remove("is-magnified");
+      }
+
+      function step() {
+        if (paused) return;
+        clear();
+        if (index >= cards.length) return;
+        cards[index].classList.add("is-magnified");
+        index += 1;
+        timer = window.setTimeout(step, 680);
+      }
+
+      function pause() {
+        paused = true;
+        window.clearTimeout(timer);
+        clear();
+      }
+
+      function resume() {
+        if (!paused || index >= cards.length) return;
+        paused = false;
+        step();
+      }
+
+      grid.addEventListener("pointerenter", pause);
+      grid.addEventListener("pointerleave", resume);
+      grid.addEventListener("focusin", pause);
+      grid.addEventListener("focusout", function (event) {
+        if (!grid.contains(event.relatedTarget)) resume();
+      });
+      step();
+    }
+
+    var seen = typeof WeakSet === "function" ? new WeakSet() : null;
+    var observer = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (!entries[i].isIntersecting) continue;
+        var grid = entries[i].target;
+        if (seen) {
+          if (seen.has(grid)) continue;
+          seen.add(grid);
+        }
+        observer.unobserve(grid);
+        play(grid);
+      }
+    }, { rootMargin: "0px", threshold: 0 });
+    for (var g = 0; g < grids.length; g++) observer.observe(grids[g]);
   }
 
   function setupDepth() {
@@ -531,7 +611,6 @@
 
   function setupPointer(host) {
     var root = document.documentElement;
-    root.classList.add("has-pointer");
     var cursor = document.createElement("div");
     cursor.className = "cursor";
     cursor.setAttribute("aria-hidden", "true");
