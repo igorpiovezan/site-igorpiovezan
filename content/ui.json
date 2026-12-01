@@ -96,16 +96,16 @@
     "pt-BR": "Fotografias"
   },
   "photoLead": {
-    "en": "The first was taken for speaker display at AWS Summit São Paulo. The others are public photographs, and each of those links to the page it came from.",
-    "pt-BR": "A primeira foi tirada para exibição do speaker no AWS Summit São Paulo. As outras são fotografias públicas, e cada uma aponta para a página de origem."
+    "en": "Public photographs. Each one links to the page it came from.",
+    "pt-BR": "Fotografias públicas. Cada uma aponta para a página de origem."
   },
   "igorTitle": {
     "en": "In public",
     "pt-BR": "Em público"
   },
   "igorLead": {
-    "en": "The portrait at the top was taken for speaker display at AWS Summit São Paulo. Below are public talk stills, then the other photographs, including the MongoDB case study.",
-    "pt-BR": "O retrato do topo foi tirado para exibição do speaker no AWS Summit São Paulo. Abaixo, os quadros das palestras públicas e as outras fotografias, inclusive o caso da MongoDB."
+    "en": "Public talk stills, then the other photographs, including the MongoDB case study.",
+    "pt-BR": "Os quadros das palestras públicas e as outras fotografias, inclusive o caso da MongoDB."
   },
   "technologiesTitle": {
     "en": "Technologies",
