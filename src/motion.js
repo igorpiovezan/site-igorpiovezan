@@ -4,22 +4,17 @@
 (function () {
   var reduce = false;
   var fine = false;
-  var hover = false;
   try {
     reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     fine = window.matchMedia("(any-pointer: fine)").matches || window.matchMedia("(any-hover: hover)").matches;
-    hover = window.matchMedia("(hover: hover)").matches;
   } catch (err) {
     reduce = false;
     fine = false;
-    hover = false;
   }
-  if (hover) document.documentElement.classList.add("has-pointer");
   if (reduce) return;
 
   var hero = document.querySelector(".hero");
   setupReveal();
-  setupMagnify();
   if (hero) {
     setupSky(hero);
     setupReplay(hero);
@@ -98,100 +93,6 @@
     }
 
     document.documentElement.classList.add("reveal-ready");
-  }
-
-  function setupMagnify() {
-    if (reduce || !("IntersectionObserver" in window)) return;
-    var grids = document.querySelectorAll(
-      ".pillar-grid, .plate-grid, .film, .photo-grid, .work-grid, .card-grid, .seal-row, .tech-grid, .tech-marks, .stack-logos, .mark-field, .org-marks"
-    );
-    if (!grids.length) return;
-
-    function cardsIn(grid) {
-      var list = [];
-      for (var i = 0; i < grid.children.length; i++) {
-        var card = grid.children[i];
-        if (!card || !card.classList) continue;
-        if (card.classList.contains("has-catalog")) continue;
-        if (grid.classList.contains("org-marks") && card.classList.contains("is-inline")) continue;
-        list.push(card);
-      }
-      return list;
-    }
-
-    function attach(grid) {
-      var cards = cardsIn(grid);
-      if (!cards.length) return null;
-      var index = 0;
-      var paused = false;
-      var visible = false;
-      var timer = 0;
-
-      function clear() {
-        for (var i = 0; i < cards.length; i++) cards[i].classList.remove("is-magnified");
-      }
-
-      function stop() {
-        window.clearTimeout(timer);
-        timer = 0;
-      }
-
-      function step() {
-        if (!visible || paused) return;
-        clear();
-        if (index >= cards.length) index = 0;
-        cards[index].classList.add("is-magnified");
-        index += 1;
-        timer = window.setTimeout(step, 400);
-      }
-
-      function pause() {
-        paused = true;
-        stop();
-        clear();
-      }
-
-      function resume() {
-        if (!paused) return;
-        paused = false;
-        if (visible) step();
-      }
-
-      grid.addEventListener("pointerenter", pause);
-      grid.addEventListener("pointerleave", resume);
-      grid.addEventListener("focusin", pause);
-      grid.addEventListener("focusout", function (event) {
-        if (!grid.contains(event.relatedTarget)) resume();
-      });
-
-      return {
-        show: function () {
-          visible = true;
-          if (!paused && !timer) step();
-        },
-        hide: function () {
-          visible = false;
-          stop();
-          clear();
-        }
-      };
-    }
-
-    var players = typeof WeakMap === "function" ? new WeakMap() : null;
-    var observer = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) {
-        var grid = entries[i].target;
-        var player = players ? players.get(grid) : null;
-        if (!player) {
-          player = attach(grid);
-          if (!player) continue;
-          if (players) players.set(grid, player);
-        }
-        if (entries[i].isIntersecting) player.show();
-        else player.hide();
-      }
-    }, { rootMargin: "0px", threshold: 0 });
-    for (var g = 0; g < grids.length; g++) observer.observe(grids[g]);
   }
 
   function setupDepth() {
@@ -630,6 +531,7 @@
 
   function setupPointer(host) {
     var root = document.documentElement;
+    root.classList.add("has-pointer");
     var cursor = document.createElement("div");
     cursor.className = "cursor";
     cursor.setAttribute("aria-hidden", "true");

@@ -1332,39 +1332,26 @@ def render_technologies(bundle, lang, assets) -> str:
         marks = item.get("marks") or []
         catalog = groups.get(item["id"]) if item["id"] in MERGED_STACK_GROUPS else None
         catalog_names = {canon_name(entry["name"]) for entry in (catalog or {}).get("items") or []}
-        leading = []
-        if catalog and not marks and item.get("logo"):
-            label = text(item["name"], lang)
-            key = canon_name(label)
-            if key and key not in seen:
-                chip = logo_chip(assets, item["logo"], labeled=True, label=label)
-                if chip:
-                    seen.add(key)
-                    leading.append(chip)
+        visible_marks = []
         for mark in marks:
             key = canon_name(mark_visible_name(assets, mark))
             if not key or key in seen or key in catalog_names:
                 continue
-            if isinstance(mark, dict):
-                chip = logo_chip(assets, mark.get("logo") or "", labeled=True, label=mark.get("name") or "")
-            else:
-                chip = logo_chip(assets, mark, labeled=True)
-            if not chip:
-                continue
-            seen.add(key)
-            leading.append(chip)
-        art = ""
-        extra = ""
-        if catalog:
-            extra = stack_group_body(assets, catalog, seen, leading)
-            wide += " has-catalog"
-        elif leading:
-            extra = f'<div class="tech-marks">{"".join(leading)}</div>'
+            visible_marks.append(mark)
+        row = mark_row(assets, visible_marks, "tech-marks", seen) if visible_marks else ""
+        if row:
+            art = ""
+            extra = row
             wide += " has-marks"
         elif item.get("logo"):
             art = f'<div class="tech-art tech-mark">{logo_chip(assets, item["logo"])}</div>'
+            extra = ""
         else:
             art = f'<div class="tech-art">{GLYPHS[item["id"]]}</div>'
+            extra = ""
+        if catalog:
+            extra += stack_group_body(assets, catalog, seen)
+            wide += " has-catalog"
         cards.append(
             f'<article class="tech-card reveal{wide}">'
             f"{art}"
