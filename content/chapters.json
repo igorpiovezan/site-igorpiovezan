@@ -50,7 +50,10 @@
         "prometheus",
         "googlecloud",
         "azure",
-        "nginx"
+        "nginx",
+        {"logo": "ovh", "name": "OVH"},
+        {"logo": "ibm", "name": "IBM Cloud"},
+        {"logo": "oci", "name": "OCI"}
       ]
     },
     {
