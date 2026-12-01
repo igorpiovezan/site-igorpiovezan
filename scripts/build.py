@@ -135,6 +135,75 @@ def write_hashed(src: Path, dest_dir: Path) -> str:
     return f"/assets/{name}"
 
 
+def _hex_luma_sat(value: str) -> tuple[float, float] | None:
+    raw = value.strip().lower()
+    if raw.startswith("#"):
+        hex_color = raw[1:]
+        if len(hex_color) == 3:
+            hex_color = "".join(ch * 2 for ch in hex_color)
+        if len(hex_color) < 6:
+            return None
+        red = int(hex_color[0:2], 16)
+        green = int(hex_color[2:4], 16)
+        blue = int(hex_color[4:6], 16)
+    else:
+        return None
+    peak = max(red, green, blue)
+    floor = min(red, green, blue)
+    sat = 0 if peak == 0 else (peak - floor) / peak
+    luma = (red + green + blue) / 3 / 255
+    return luma, sat
+
+
+def logo_is_mono(path: Path) -> bool:
+    """True when a mark is a dark monochrome drawing rather than a colored brand."""
+    if path.suffix.lower() == ".svg":
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        paints = re.findall(
+            r"(?:fill|stroke)\s*[:=]\s*['\"]?(#[0-9a-fA-F]{3,8})",
+            text,
+        )
+        dark = False
+        for paint in paints:
+            parsed = _hex_luma_sat(paint)
+            if not parsed:
+                continue
+            luma, sat = parsed
+            if luma > 0.92:
+                continue
+            if sat > 0.22 and luma > 0.12:
+                return False
+            if luma < 0.55:
+                dark = True
+        return True if not paints else dark
+    try:
+        from PIL import Image
+    except ImportError:
+        return False
+    image = Image.open(path).convert("RGBA")
+    image.thumbnail((40, 40))
+    colored = 0
+    dark = 0
+    seen = 0
+    for red, green, blue, alpha in image.get_flattened_data():
+        if alpha < 32:
+            continue
+        if red > 235 and green > 235 and blue > 235:
+            continue
+        seen += 1
+        peak = max(red, green, blue)
+        floor = min(red, green, blue)
+        sat = 0 if peak == 0 else (peak - floor) / peak
+        luma = (red + green + blue) / 3 / 255
+        if sat > 0.22 and luma > 0.12:
+            colored += 1
+        elif luma < 0.5:
+            dark += 1
+    if seen == 0 or colored > seen * 0.08:
+        return False
+    return dark > seen * 0.45
+
+
 def sharp_asset(src: Path, dest_dir: Path, width: int, height: int) -> dict:
     """Point srcset at the original as a 2x source and cap layout at half size."""
     href = write_hashed(src, dest_dir)
@@ -694,6 +763,8 @@ def logo_chip(assets, logo_id: str, labeled: bool = False, label: str = "", alt:
     kind = " is-inline" if inline else ""
     if str(logo_id).startswith("icon-"):
         kind += " is-icon"
+    if logo.get("mono"):
+        kind += " is-mono"
     return (
         f'<span class="logo-chip{tone}{kind}">'
         f'{img_tag(logo, alt=alt, class_name="logo")}'
@@ -783,11 +854,11 @@ STACK_LOGOS = {
     "Active Directory": "microsoft",
     "iptables": "netfilter",
     "OWASP Top Ten": "owasp",
-    "xAI (Grok)": "xai",
-    "xAI (Grok, Grok Bot, Grok Build)": "xai",
-    "Kiro": "kiro",
-    "Kiro Crew": "kiro",
-    "Kiro CLI": "kiro",
+        "xAI (Grok, Grok Bot, Grok Build)": "xai",
+        "Kiro": "kiro",
+        "Kiro Crew": "kiro",
+        "Kiro CLI": "kiro",
+        "Kiro Bot": "kiro",
     "Opus": "anthropic",
     "Luna": "openai",
     "Terra": "openai",
@@ -1071,8 +1142,8 @@ def mark_visible_name(assets, item) -> str:
     return (logo or {}).get("name") or str(item or "")
 
 
-def stack_group_body(assets, group: dict, seen: set) -> str:
-    logos = []
+def stack_group_body(assets, group: dict, seen: set, leading: list | None = None) -> str:
+    logos = list(leading or [])
     texts = []
     for item in group["items"]:
         key = canon_name(item["name"])
@@ -1222,7 +1293,20 @@ def render_photo(photo, lang: str) -> str:
     source = photo.get("source") or ""
     linked = source.startswith("http://") or source.startswith("https://")
     alt = "" if linked else text(photo.get("alt") or {}, lang)
-    image = img_tag(photo, alt=alt, focus=photo.get("focus") or "")
+    shown = photo
+    if photo.get("fallback"):
+        shown = dict(photo)
+        shown["src"] = photo["fallback"]
+        shown["src2"] = ""
+    image = img_tag(shown, alt=alt, focus=photo.get("focus") or "")
+    sources = ""
+    if photo.get("avif"):
+        sources += f'<source srcset="{e(photo["avif"])}" type="image/avif">'
+    webp = photo.get("src2") or photo.get("src")
+    if webp and photo.get("fallback"):
+        sources += f'<source srcset="{e(webp)}" type="image/webp">'
+    if sources:
+        image = f"<picture>{sources}{image}</picture>"
     frame = (
         f'<span class="photo-frame" style="--frame-max: {frame_max(photo["w"], photo["h"], 4, 5)}px">'
         f"{image}</span>"
@@ -1248,21 +1332,39 @@ def render_technologies(bundle, lang, assets) -> str:
         marks = item.get("marks") or []
         catalog = groups.get(item["id"]) if item["id"] in MERGED_STACK_GROUPS else None
         catalog_names = {canon_name(entry["name"]) for entry in (catalog or {}).get("items") or []}
-        if marks:
-            art = ""
-            visible_marks = [
-                mark for mark in marks
-                if canon_name(mark_visible_name(assets, mark)) not in catalog_names
-            ]
-            extra = mark_row(assets, visible_marks, "tech-marks", seen)
-            wide += " has-marks"
-        else:
-            mark = logo_chip(assets, item.get("logo") or "")
-            art = f'<div class="tech-art tech-mark">{mark}</div>' if mark else f'<div class="tech-art">{GLYPHS[item["id"]]}</div>'
-            extra = ""
+        leading = []
+        if catalog and not marks and item.get("logo"):
+            label = text(item["name"], lang)
+            key = canon_name(label)
+            if key and key not in seen:
+                chip = logo_chip(assets, item["logo"], labeled=True, label=label)
+                if chip:
+                    seen.add(key)
+                    leading.append(chip)
+        for mark in marks:
+            key = canon_name(mark_visible_name(assets, mark))
+            if not key or key in seen or key in catalog_names:
+                continue
+            if isinstance(mark, dict):
+                chip = logo_chip(assets, mark.get("logo") or "", labeled=True, label=mark.get("name") or "")
+            else:
+                chip = logo_chip(assets, mark, labeled=True)
+            if not chip:
+                continue
+            seen.add(key)
+            leading.append(chip)
+        art = ""
+        extra = ""
         if catalog:
-            extra += stack_group_body(assets, catalog, seen)
+            extra = stack_group_body(assets, catalog, seen, leading)
             wide += " has-catalog"
+        elif leading:
+            extra = f'<div class="tech-marks">{"".join(leading)}</div>'
+            wide += " has-marks"
+        elif item.get("logo"):
+            art = f'<div class="tech-art tech-mark">{logo_chip(assets, item["logo"])}</div>'
+        else:
+            art = f'<div class="tech-art">{GLYPHS[item["id"]]}</div>'
         cards.append(
             f'<article class="tech-card reveal{wide}">'
             f"{art}"
@@ -2067,6 +2169,10 @@ def build(env: str, out: Path) -> None:
         assets["portrait_alt"] = portrait.get("alt") or {}
     for photo in media.get("photos") or []:
         pair = sharp_asset(ASSETS / photo["file"], assets_dir, photo["width"], photo["height"])
+        if photo.get("avif"):
+            pair["avif"] = write_hashed(ASSETS / photo["avif"], assets_dir)
+        if photo.get("fallback"):
+            pair["fallback"] = write_hashed(ASSETS / photo["fallback"], assets_dir)
         pair.update({
             "source": photo["source"],
             "caption": photo["caption"],
@@ -2079,6 +2185,7 @@ def build(env: str, out: Path) -> None:
         pair.update({
             "chip": logo.get("chip") or "light",
             "name": logo.get("name") or "",
+            "mono": logo_is_mono(ASSETS / logo["file"]),
         })
         assets["logos"][logo["id"]] = pair
     for badge in media.get("badges") or []:

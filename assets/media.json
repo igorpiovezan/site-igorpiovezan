@@ -90,9 +90,12 @@
       }
     },
     {
-      "file": "photos/linkedin_2026-09-18_7506691148569268224_img00.webp",
-      "width": 720,
-      "height": 1280,
+      "file": "photos/segware-25-live.webp",
+      "avif": "photos/segware-25-live.avif",
+      "fallback": "photos/segware-25-live.jpg",
+      "width": 640,
+      "height": 800,
+      "frame": "00:00:22.400",
       "source": "https://www.linkedin.com/feed/update/urn:li:activity:7506691148569268224/",
       "caption": {
         "en": "Segware, live on 25 years of electronic security, 2026.",

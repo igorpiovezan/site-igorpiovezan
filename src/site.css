@@ -796,13 +796,7 @@ summary {
   box-sizing: border-box;
 }
 
-@container logorow (min-width: 18rem) {
-  .mark-field > .logo-chip,
-  .tech-marks > .logo-chip,
-  .stack-logos > .logo-chip { --logo-cols: 3; }
-}
-
-@container logorow (min-width: 22rem) {
+@container logorow (min-width: 19rem) {
   .mark-field > .logo-chip,
   .tech-marks > .logo-chip,
   .stack-logos > .logo-chip { --logo-cols: 4; }
@@ -880,6 +874,19 @@ summary {
   height: 1.7rem;
   max-width: 1.7rem;
   max-height: 1.7rem;
+}
+
+#technologies .logo-chip.is-mono {
+  background: #10211e;
+  border-color: rgba(246, 241, 231, 0.28);
+}
+
+#technologies .logo-chip.is-mono .mark-name {
+  color: #f6f1e7;
+}
+
+#technologies .logo-chip.is-mono .logo {
+  filter: invert(1);
 }
 
 .tech-marks .mark-name {
@@ -1581,7 +1588,7 @@ figure.photo { margin: 0; }
   html.reveal-ready .reveal {
     opacity: 1;
     transform: none;
-    transition: opacity 0.9s var(--glide), transform 2.6s var(--glide);
+    transition: opacity 0.9s var(--glide), transform 0.32s var(--glide);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
@@ -1639,7 +1646,7 @@ figure.photo { margin: 0; }
   .press-card,
   .cover,
   .logo-chip {
-    transition: border-color 1.5s var(--glide), background-color 1.5s var(--glide), transform 2.6s var(--glide);
+    transition: border-color 1.5s var(--glide), background-color 1.5s var(--glide), transform 0.28s var(--glide);
   }
 
   .tech-card,
@@ -1805,7 +1812,7 @@ figure.photo { margin: 0; }
 
   .logo-chip,
   .badge-art {
-    transition: transform 0.45s var(--glide);
+    transition: transform 0.28s var(--glide);
   }
 
   html.has-pointer .logo-chip:hover,

@@ -119,36 +119,42 @@
       return list;
     }
 
-    function play(grid) {
+    function attach(grid) {
       var cards = cardsIn(grid);
-      if (!cards.length) return;
+      if (!cards.length) return null;
       var index = 0;
       var paused = false;
+      var visible = false;
       var timer = 0;
 
       function clear() {
         for (var i = 0; i < cards.length; i++) cards[i].classList.remove("is-magnified");
       }
 
+      function stop() {
+        window.clearTimeout(timer);
+        timer = 0;
+      }
+
       function step() {
-        if (paused) return;
+        if (!visible || paused) return;
         clear();
-        if (index >= cards.length) return;
+        if (index >= cards.length) index = 0;
         cards[index].classList.add("is-magnified");
         index += 1;
-        timer = window.setTimeout(step, 680);
+        timer = window.setTimeout(step, 400);
       }
 
       function pause() {
         paused = true;
-        window.clearTimeout(timer);
+        stop();
         clear();
       }
 
       function resume() {
-        if (!paused || index >= cards.length) return;
+        if (!paused) return;
         paused = false;
-        step();
+        if (visible) step();
       }
 
       grid.addEventListener("pointerenter", pause);
@@ -157,20 +163,32 @@
       grid.addEventListener("focusout", function (event) {
         if (!grid.contains(event.relatedTarget)) resume();
       });
-      step();
+
+      return {
+        show: function () {
+          visible = true;
+          if (!paused && !timer) step();
+        },
+        hide: function () {
+          visible = false;
+          stop();
+          clear();
+        }
+      };
     }
 
-    var seen = typeof WeakSet === "function" ? new WeakSet() : null;
+    var players = typeof WeakMap === "function" ? new WeakMap() : null;
     var observer = new IntersectionObserver(function (entries) {
       for (var i = 0; i < entries.length; i++) {
-        if (!entries[i].isIntersecting) continue;
         var grid = entries[i].target;
-        if (seen) {
-          if (seen.has(grid)) continue;
-          seen.add(grid);
+        var player = players ? players.get(grid) : null;
+        if (!player) {
+          player = attach(grid);
+          if (!player) continue;
+          if (players) players.set(grid, player);
         }
-        observer.unobserve(grid);
-        play(grid);
+        if (entries[i].isIntersecting) player.show();
+        else player.hide();
       }
     }, { rootMargin: "0px", threshold: 0 });
     for (var g = 0; g < grids.length; g++) observer.observe(grids[g]);

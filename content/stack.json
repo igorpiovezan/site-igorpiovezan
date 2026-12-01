@@ -1110,9 +1110,6 @@
         "logo": "anthropic"
       },
       {
-        "name": "xAI (Grok)"
-      },
-      {
         "name": "xAI (Grok, Grok Bot, Grok Build)"
       },
       {
@@ -1125,6 +1122,10 @@
       },
       {
         "name": "Kiro CLI",
+        "logo": "kiro"
+      },
+      {
+        "name": "Kiro Bot",
         "logo": "kiro"
       },
       {
