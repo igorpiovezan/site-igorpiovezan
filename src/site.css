@@ -678,9 +678,9 @@ summary {
 .seal .logo,
 .timeline .logo {
   height: auto;
-  max-height: 2.6rem;
   width: auto;
-  max-width: 11rem;
+  max-width: min(11rem, var(--media-max-w, 11rem));
+  max-height: min(2.6rem, var(--media-max-h, 2.6rem));
 }
 
 .logo-pair {

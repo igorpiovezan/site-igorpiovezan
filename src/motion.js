@@ -4,13 +4,17 @@
 (function () {
   var reduce = false;
   var fine = false;
+  var hover = false;
   try {
     reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     fine = window.matchMedia("(any-pointer: fine)").matches || window.matchMedia("(any-hover: hover)").matches;
+    hover = window.matchMedia("(hover: hover)").matches;
   } catch (err) {
     reduce = false;
     fine = false;
+    hover = false;
   }
+  if (hover) document.documentElement.classList.add("has-pointer");
   if (reduce) return;
 
   var hero = document.querySelector(".hero");
@@ -607,7 +611,6 @@
 
   function setupPointer(host) {
     var root = document.documentElement;
-    root.classList.add("has-pointer");
     var cursor = document.createElement("div");
     cursor.className = "cursor";
     cursor.setAttribute("aria-hidden", "true");
