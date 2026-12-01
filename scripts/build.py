@@ -1053,10 +1053,30 @@ MERGED_STACK_GROUPS = {
 }
 
 
-def stack_group_body(assets, group: dict) -> str:
+def canon_name(name: str) -> str:
+    key = " ".join((name or "").casefold().split())
+    if key.startswith("anthropic"):
+        return "anthropic"
+    if key in {"google cloud", "gcp"}:
+        return "gcp"
+    return key
+
+
+def mark_visible_name(assets, item) -> str:
+    if isinstance(item, dict):
+        return item.get("name") or ""
+    logo = (assets.get("logos") or {}).get(item or "")
+    return (logo or {}).get("name") or str(item or "")
+
+
+def stack_group_body(assets, group: dict, seen: set) -> str:
     logos = []
     texts = []
     for item in group["items"]:
+        key = canon_name(item["name"])
+        if key in seen:
+            continue
+        seen.add(key)
         chip = stack_chip(assets, item)
         if chip:
             logos.append(chip)
@@ -1067,26 +1087,34 @@ def stack_group_body(assets, group: dict) -> str:
     return logo_html + text_html
 
 
-def render_stack_catalog(bundle, lang, assets) -> str:
+def render_stack_catalog(bundle, lang, assets, seen: set) -> str:
     groups = []
     for group in bundle["stack"]:
         if group["id"] in MERGED_STACK_GROUPS:
             continue
-        body = stack_group_body(assets, group)
+        body = stack_group_body(assets, group, seen)
+        if not body:
+            continue
         groups.append(
             f'<div class="stack-group"><h3>{e(text(group["title"], lang))}</h3>{body}</div>'
         )
     return "".join(groups)
 
 
-def mark_row(assets, ids, class_name: str) -> str:
+def mark_row(assets, ids, class_name: str, seen: set) -> str:
     chips = []
     for item in ids or []:
+        key = canon_name(mark_visible_name(assets, item))
+        if not key or key in seen:
+            continue
         if isinstance(item, dict):
-            chips.append(logo_chip(assets, item.get("logo") or "", labeled=True, label=item.get("name") or ""))
+            chip = logo_chip(assets, item.get("logo") or "", labeled=True, label=item.get("name") or "")
         else:
-            chips.append(logo_chip(assets, item, labeled=True))
-    chips = [chip for chip in chips if chip]
+            chip = logo_chip(assets, item, labeled=True)
+        if not chip:
+            continue
+        seen.add(key)
+        chips.append(chip)
     if not chips:
         return ""
     return f'<div class="{class_name}">{"".join(chips)}</div>'
@@ -1211,21 +1239,27 @@ def render_photo(photo, lang: str) -> str:
 
 def render_technologies(bundle, lang, assets) -> str:
     groups = {group["id"]: group for group in bundle["stack"]}
+    seen = set()
     cards = []
     for index, item in enumerate(bundle["chapters"]["technologies"], start=1):
         wide = " tech-card-wide" if index == 1 else ""
         marks = item.get("marks") or []
+        catalog = groups.get(item["id"]) if item["id"] in MERGED_STACK_GROUPS else None
+        catalog_names = {canon_name(entry["name"]) for entry in (catalog or {}).get("items") or []}
         if marks:
             art = ""
-            extra = mark_row(assets, marks, "tech-marks")
+            visible_marks = [
+                mark for mark in marks
+                if canon_name(mark_visible_name(assets, mark)) not in catalog_names
+            ]
+            extra = mark_row(assets, visible_marks, "tech-marks", seen)
             wide += " has-marks"
         else:
             mark = logo_chip(assets, item.get("logo") or "")
             art = f'<div class="tech-art tech-mark">{mark}</div>' if mark else f'<div class="tech-art">{GLYPHS[item["id"]]}</div>'
             extra = ""
-        catalog = groups.get(item["id"]) if item["id"] in MERGED_STACK_GROUPS else None
         if catalog:
-            extra += stack_group_body(assets, catalog)
+            extra += stack_group_body(assets, catalog, seen)
             wide += " has-catalog"
         cards.append(
             f'<article class="tech-card reveal{wide}">'
@@ -1241,7 +1275,7 @@ def render_technologies(bundle, lang, assets) -> str:
         f'{h2(CHAPTER["technologies"], ui(bundle, lang, "technologiesTitle"))}'
         f'<p class="lede reveal">{e(ui(bundle, lang, "technologiesLead"))}</p>'
         f'<div class="tech-grid">{"".join(cards)}</div>'
-        f"{render_stack_catalog(bundle, lang, assets)}"
+        f"{render_stack_catalog(bundle, lang, assets, seen)}"
         "</div></section>"
     )
 
@@ -1441,7 +1475,6 @@ def render_home(bundle, lang, assets) -> str:
             "</li>"
         )
     courses = f'<ul class="course-list">{"".join(course_rows)}</ul>'
-    featured_skills = chips(profile["featuredSkills"])
     all_skills = chips(profile["skills"])
     languages = "<ul>" + "".join(
         f'<li>{e(text(item["name"], lang))} · {e(text(item["level"], lang))}</li>'
@@ -1466,9 +1499,7 @@ def render_home(bundle, lang, assets) -> str:
         + f'<h3>{e(ui(bundle, lang, "coursesTitle"))}</h3>'
         + courses
         + f'<h3>{e(ui(bundle, lang, "skillsTitle"))}</h3>'
-        f'<p class="eyebrow">{e(ui(bundle, lang, "featuredSkills"))}</p>'
-        + featured_skills
-        + f'<details><summary>{e(ui(bundle, lang, "allSkills"))}</summary>{all_skills}</details>'
+        + all_skills
         + f'<h3>{e(ui(bundle, lang, "languagesTitle"))}</h3>'
         + languages
         + recommendation

@@ -417,20 +417,24 @@ h3 { font-size: 1.35rem; margin: 0 0 0.35rem; }
 .when { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
 .chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  padding: 0.75rem 0 0;
-  margin: 0;
+  display: block;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  line-height: 1.65;
   list-style: none;
+  text-wrap: pretty;
 }
 
 .chips li {
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.2rem 0.65rem;
-  font-size: 0.9rem;
-  background: var(--card);
+  display: inline;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 0.95rem;
+}
+
+.chips li:not(:last-child)::after {
+  content: ", ";
 }
 
 details { margin-top: 0.75rem; }
@@ -579,8 +583,8 @@ summary {
   position: relative;
   overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(6.5rem, 0.72fr);
-  column-gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
   align-items: start;
   align-content: start;
 }
@@ -610,12 +614,14 @@ summary {
 .tech-card > p { margin: 0.7rem 0 0; }
 
 .tech-art {
-  grid-column: 2;
-  grid-row: 1 / span 4;
-  align-self: end;
-  width: 100%;
+  grid-column: 1;
+  grid-row: auto;
+  justify-self: center;
+  align-self: center;
+  width: min(7.5rem, 42%);
+  margin: 0.15rem auto 0.35rem;
   color: #e2b56a;
-  opacity: 0.8;
+  opacity: 0.9;
   pointer-events: none;
 }
 
@@ -623,8 +629,8 @@ summary {
 
 .tech-art.tech-mark {
   display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: center;
 }
 
 .logo-chip {
@@ -783,11 +789,17 @@ summary {
 .mark-field > .logo-chip,
 .tech-marks > .logo-chip,
 .stack-logos > .logo-chip {
-  --logo-cols: 3;
+  --logo-cols: 2;
   flex: 0 0 calc((100% - (var(--logo-cols) - 1) * var(--logo-gap)) / var(--logo-cols));
   width: calc((100% - (var(--logo-cols) - 1) * var(--logo-gap)) / var(--logo-cols));
   max-width: calc((100% - (var(--logo-cols) - 1) * var(--logo-gap)) / var(--logo-cols));
   box-sizing: border-box;
+}
+
+@container logorow (min-width: 18rem) {
+  .mark-field > .logo-chip,
+  .tech-marks > .logo-chip,
+  .stack-logos > .logo-chip { --logo-cols: 3; }
 }
 
 @container logorow (min-width: 22rem) {
@@ -1272,6 +1284,12 @@ figure.photo { margin: 0; }
   .tech-card-wide { grid-template-columns: minmax(0, 1fr); }
   .tech-card.has-catalog,
   .tech-card-wide { grid-column: 1 / -1; }
+}
+
+@media (max-width: 360px) {
+  .wrap { width: min(var(--max), calc(100% - 1.25rem)); }
+  main section { padding: 2.4rem 0; }
+  h2 { font-size: 1.65rem; }
 }
 
 @media (max-width: 800px) {
