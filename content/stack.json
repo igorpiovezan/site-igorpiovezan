@@ -780,7 +780,8 @@
         "logo": "azure"
       },
       {
-        "name": "OCI"
+        "name": "OCI",
+        "logo": "oci"
       },
       {
         "name": "IBM Cloud",

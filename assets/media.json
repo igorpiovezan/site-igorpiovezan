@@ -1788,11 +1788,11 @@
     },
     {
       "id": "ovh",
-      "name": "ovh",
-      "file": "logos/marks/ovh.svg",
-      "width": 24,
-      "height": 24,
-      "source": "https://cdn.jsdelivr.net/npm/simple-icons@16.37.0/icons/ovh.svg",
+      "name": "OVH",
+      "file": "logos/ovhcloud.svg",
+      "width": 298,
+      "height": 47,
+      "source": "https://commons.wikimedia.org/wiki/File:Logo_OVH.svg",
       "chip": "light"
     },
     {
@@ -1964,6 +1964,15 @@
       "width": 1180,
       "height": 320,
       "source": "https://commons.wikimedia.org/wiki/File:OpenAI_Logo.svg",
+      "chip": "light"
+    },
+    {
+      "id": "oci",
+      "name": "OCI",
+      "file": "logos/oci.png",
+      "width": 1200,
+      "height": 687,
+      "source": "https://commons.wikimedia.org/wiki/File:Oracle-cloud-infrastructure.png",
       "chip": "light"
     },
     {

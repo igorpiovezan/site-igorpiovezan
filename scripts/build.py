@@ -690,6 +690,8 @@ def logo_chip(assets, logo_id: str, labeled: bool = False, label: str = "", alt:
         alt = "" if labeled or inline else visible
     name = f'<span class="mark-name">{e(visible)}</span>' if labeled and visible else ""
     kind = " is-inline" if inline else ""
+    if str(logo_id).startswith("icon-"):
+        kind += " is-icon"
     return (
         f'<span class="logo-chip{tone}{kind}">'
         f'{img_tag(logo, alt=alt, class_name="logo")}'
@@ -765,7 +767,7 @@ STACK_LOGOS = {
     "Memcached": "memcached",
     "PrestoDB": "presto",
     "Datomic": "datomic",
-    "OCI": "oracle",
+    "OCI": "oci",
     "Squid": "squid",
     "HHVM": "hhvm",
     "Hyper-V": "microsoft",
