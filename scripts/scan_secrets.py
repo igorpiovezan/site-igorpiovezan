@@ -31,10 +31,13 @@ def tracked_files() -> list[Path]:
     return files
 
 
-# The résumé PDFs hold the contact block. The site publishes only that email.
+# The résumé PDFs and the LinkedIn source export hold the contact block.
+# Igor approved publishing that phone and email.
 CV_CONTACT_OK = {
     "assets/cv/igor-piovezan-linkedin-en.pdf",
     "assets/cv/igor-piovezan-linkedin-pt-br.pdf",
+    ".agent-input/igor-piovezan-linkedin-en.pdf",
+    ".agent-input/linkedin-profile-en-2026-11-22.txt",
 }
 PUBLISHED_EMAIL_FILES = {"content/site.json"}
 
