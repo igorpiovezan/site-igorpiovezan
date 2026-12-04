@@ -150,15 +150,6 @@
       var preview = grids[0];
       var items = tilesOf(preview);
       if (!items.length || !gridReady(items[0])) return;
-      if (open) {
-        grids[grids.length - 1].appendChild(button);
-        button.hidden = false;
-        button.setAttribute("aria-expanded", "true");
-        button.setAttribute("aria-label", lessLabel);
-        button.querySelector(".tile-more-label").textContent = lessLabel;
-        if (openState) openState.set(host, true);
-        return;
-      }
       var fits = true;
       var target = 0;
       var targetCols = 1;
@@ -185,27 +176,28 @@
         cols = 2;
       }
       var keep = Math.min(items.length, Math.max(1, cols - 1));
-      for (var g = 0; g < grids.length; g++) {
-        if (g === target) continue;
-        var earlier = tilesOf(grids[g]);
-        if (g > target) {
-          grids[g].hidden = true;
-          continue;
-        }
-        var room = capacity(grids[g]);
-        for (var e = 0; e < earlier.length; e++) earlier[e].hidden = e >= room;
-      }
-      for (var b = 0; b < items.length; b++) items[b].hidden = b >= keep;
       var anchor = items[keep] || null;
       if (anchor) preview.insertBefore(button, anchor);
       else preview.appendChild(button);
       var rowTop = items[0].getBoundingClientRect().top;
       if (button.getBoundingClientRect().top > rowTop + 4 && keep > 1) {
         keep -= 1;
-        for (var c = 0; c < items.length; c++) items[c].hidden = c >= keep;
         var next = items[keep] || null;
         if (next) preview.insertBefore(button, next);
         else preview.appendChild(button);
+      }
+      if (!open) {
+        for (var b = 0; b < items.length; b++) items[b].hidden = b >= keep;
+        for (var g = 0; g < grids.length; g++) {
+          if (g === target) continue;
+          if (g > target) {
+            grids[g].hidden = true;
+            continue;
+          }
+          var earlier = tilesOf(grids[g]);
+          var room = capacity(grids[g]);
+          for (var e = 0; e < earlier.length; e++) earlier[e].hidden = e >= room;
+        }
       }
       var shown = keep;
       for (var s = 0; s < target; s++) {
@@ -225,10 +217,10 @@
         return;
       }
       button.hidden = false;
-      button.setAttribute("aria-expanded", "false");
-      button.setAttribute("aria-label", phrase(host, total));
-      button.querySelector(".tile-more-label").textContent = "+" + hiddenCount;
-      if (openState) openState.set(host, false);
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      button.setAttribute("aria-label", open ? lessLabel : phrase(host, total));
+      button.querySelector(".tile-more-label").textContent = open ? lessLabel : ("+" + hiddenCount);
+      if (openState) openState.set(host, open);
     }
 
     function scan(scope) {
