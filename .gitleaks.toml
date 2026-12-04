@@ -16,6 +16,9 @@ regex = '''(?:\+\d{11,15}|\(\d{2}\)\s*\d{4,5}[\s.-]?\d{4})'''
 keywords = ["+", "("]
 
 [allowlist]
-description = "Igor approved the public email and WhatsApp on the site, and the contact block in the résumé PDFs."
+description = "Igor approved the public email and WhatsApp on the site, the contact block in the résumé PDFs, and the public AWS Cloud Practitioner credential id in the source notes."
 paths = ['''assets/cv/igor-piovezan-linkedin-(?:en|pt-br)\.pdf''']
-regexes = ['''igoragenor@gmail\.com''']
+regexes = [
+  '''igoragenor@gmail\.com''',
+  '''ae030534fc764c35a03eda244a344798''',
+]

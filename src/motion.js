@@ -11,6 +11,7 @@
     reduce = false;
     fine = false;
   }
+  setupTileFolds(reduce);
   if (reduce) return;
 
   var hero = document.querySelector(".hero");
@@ -21,6 +22,228 @@
   }
   setupDepth();
   if (fine) setupPointer(hero);
+
+  function setupTileFolds() {
+    var root = document.documentElement;
+    var techLabel = root.getAttribute("data-show-tech") || "Show all {n} technologies";
+    var logoLabel = root.getAttribute("data-show-logos") || "Show all {n} logos";
+    var lessLabel = root.getAttribute("data-show-less") || "Show less";
+    var selector = ".stack-logos, .tech-marks, .mark-field, .org-marks";
+    var found = document.querySelectorAll(selector);
+    if (!found.length) return;
+    var serial = 0;
+    var buttons = typeof WeakMap === "function" ? new WeakMap() : null;
+    var openState = typeof WeakMap === "function" ? new WeakMap() : null;
+
+    function hostOf(grid) {
+      return grid.closest(".tech-card") || grid.closest(".stack-group") || grid;
+    }
+
+    function tilesOf(grid) {
+      var list = [];
+      for (var i = 0; i < grid.children.length; i++) {
+        var child = grid.children[i];
+        if (!child.classList || !child.classList.contains("tile-more")) list.push(child);
+      }
+      return list;
+    }
+
+    function rowCount(nodes) {
+      var top = 0;
+      var count = 0;
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].hidden) continue;
+        var box = nodes[i].getBoundingClientRect();
+        if (box.height < 1) continue;
+        if (!count) top = box.top;
+        if (box.top > top + 4) break;
+        count += 1;
+      }
+      return count;
+    }
+
+    function gridReady(node) {
+      return node.getBoundingClientRect().height > 1;
+    }
+
+    function capacity(grid) {
+      var style = getComputedStyle(grid);
+      var gap = parseFloat(style.columnGap);
+      if (!gap) gap = parseFloat(style.gap) || 0;
+      var width = grid.clientWidth;
+      var min = 108;
+      if (grid.classList.contains("mark-field")) min = 134;
+      else if (grid.classList.contains("org-marks")) {
+        var sample = tilesOf(grid)[0];
+        min = sample ? Math.max(72, Math.min(sample.getBoundingClientRect().width, 180)) : 120;
+      } else if (grid.classList.contains("stack-logos") && !grid.closest("#technologies")) min = 118;
+      if (width < min) return 1;
+      return Math.max(1, Math.floor((width + gap) / (min + gap)));
+    }
+
+    function icon() {
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 16 16");
+      svg.setAttribute("width", "16");
+      svg.setAttribute("height", "16");
+      svg.setAttribute("aria-hidden", "true");
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M3.5 6.5 8 11l4.5-4.5");
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", "currentColor");
+      path.setAttribute("stroke-width", "1.75");
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      svg.appendChild(path);
+      return svg;
+    }
+
+    function buttonFor(host) {
+      var button = buttons ? buttons.get(host) : host._tileButton;
+      if (button) return button;
+      if (!host.id) {
+        serial += 1;
+        host.id = host.id || ("tile-group-" + serial);
+      }
+      button = document.createElement("button");
+      button.type = "button";
+      button.className = "tile-more";
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-controls", host.id);
+      button.appendChild(icon());
+      var text = document.createElement("span");
+      text.className = "tile-more-label";
+      button.appendChild(text);
+      button.addEventListener("click", function () {
+        var open = button.getAttribute("aria-expanded") === "true";
+        layout(host, !open);
+      });
+      if (buttons) buttons.set(host, button);
+      else host._tileButton = button;
+      return button;
+    }
+
+    function phrase(host, total) {
+      var grid = host.matches && host.matches(selector) ? host : host.querySelector(selector);
+      var logos = grid && grid.classList.contains("org-marks");
+      var template = logos ? logoLabel : techLabel;
+      return template.replace("{n}", String(total));
+    }
+
+    function layout(host, open) {
+      var grids = [];
+      if (host.matches && host.matches(selector)) grids = [host];
+      else {
+        var nested = host.querySelectorAll(selector);
+        for (var g = 0; g < nested.length; g++) grids.push(nested[g]);
+      }
+      if (!grids.length) return;
+      var button = buttonFor(host);
+      var total = 0;
+      for (var i = 0; i < grids.length; i++) {
+        var tiles = tilesOf(grids[i]);
+        total += tiles.length;
+        grids[i].hidden = false;
+        grids[i].classList.remove("is-narrow");
+        for (var t = 0; t < tiles.length; t++) tiles[t].hidden = false;
+      }
+      var preview = grids[0];
+      var items = tilesOf(preview);
+      if (!items.length || !gridReady(items[0])) return;
+      var fits = true;
+      var target = 0;
+      var targetCols = 1;
+      for (var n = 0; n < grids.length; n++) {
+        var count = tilesOf(grids[n]).length;
+        var room = capacity(grids[n]);
+        if (count > room) {
+          fits = false;
+          target = n;
+          targetCols = room;
+        }
+      }
+      if (fits && grids.length === 1) {
+        button.remove();
+        if (openState) openState.set(host, false);
+        return;
+      }
+      if (fits) target = grids.length - 1;
+      preview = grids[target];
+      items = tilesOf(preview);
+      var cols = targetCols || capacity(preview);
+      if (cols < 2) {
+        preview.classList.add("is-narrow");
+        cols = 2;
+      }
+      var keep = Math.min(items.length, Math.max(1, cols - 1));
+      var anchor = items[keep] || null;
+      if (anchor) preview.insertBefore(button, anchor);
+      else preview.appendChild(button);
+      var rowTop = items[0].getBoundingClientRect().top;
+      if (button.getBoundingClientRect().top > rowTop + 4 && keep > 1) {
+        keep -= 1;
+        var next = items[keep] || null;
+        if (next) preview.insertBefore(button, next);
+        else preview.appendChild(button);
+      }
+      if (!open) {
+        for (var b = 0; b < items.length; b++) items[b].hidden = b >= keep;
+        for (var g = 0; g < grids.length; g++) {
+          if (g === target) continue;
+          if (g > target) {
+            grids[g].hidden = true;
+            continue;
+          }
+          var earlier = tilesOf(grids[g]);
+          var room = capacity(grids[g]);
+          for (var e = 0; e < earlier.length; e++) earlier[e].hidden = e >= room;
+        }
+      }
+      var shown = keep;
+      for (var s = 0; s < target; s++) {
+        var before = tilesOf(grids[s]);
+        for (var v = 0; v < before.length; v++) if (!before[v].hidden) shown += 1;
+      }
+      var hiddenCount = total - shown;
+      if (hiddenCount < 1) {
+        button.remove();
+        for (var r = 0; r < grids.length; r++) {
+          grids[r].hidden = false;
+          grids[r].classList.remove("is-narrow");
+          var restore = tilesOf(grids[r]);
+          for (var u = 0; u < restore.length; u++) restore[u].hidden = false;
+        }
+        if (openState) openState.set(host, false);
+        return;
+      }
+      button.hidden = false;
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      button.setAttribute("aria-label", open ? lessLabel : phrase(host, total));
+      button.querySelector(".tile-more-label").textContent = open ? lessLabel : ("+" + hiddenCount);
+      if (openState) openState.set(host, open);
+    }
+
+    function scan(scope) {
+      var list = (scope || document).querySelectorAll(selector);
+      var seen = typeof WeakSet === "function" ? new WeakSet() : [];
+      for (var i = 0; i < list.length; i++) {
+        var host = hostOf(list[i]);
+        if (seen instanceof WeakSet) {
+          if (seen.has(host)) continue;
+          seen.add(host);
+        }
+        var open = openState ? openState.get(host) === true : false;
+        layout(host, open);
+      }
+    }
+
+    scan(document);
+    var pending = 0;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(pending);
+      pending = window.setTimeout(function () { scan(document); }, 120);
+    });
+  }
 
   function setupReveal() {
     var nodes = document.querySelectorAll(".reveal");

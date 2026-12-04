@@ -909,6 +909,96 @@ summary {
 
 .stack-rest { margin-top: 0.75rem; }
 
+.stack-logos[hidden],
+.tech-marks[hidden],
+.mark-field[hidden],
+.org-marks[hidden],
+.logo-chip[hidden],
+.tile-more[hidden] { display: none !important; }
+
+.stack-logos.is-narrow,
+.tech-marks.is-narrow,
+.mark-field.is-narrow,
+#technologies .stack-logos.is-narrow {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tile-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0.35rem;
+  box-sizing: border-box;
+  border: 1px solid #e2b56a;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #10211e;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.stack-logos > .tile-more,
+.mark-field > .tile-more { min-height: 6.2rem; }
+
+#technologies .stack-logos > .tile-more,
+.tech-marks > .tile-more {
+  aspect-ratio: 1;
+  min-height: 0;
+}
+
+.mark-field > .tile-more { min-height: 6.6rem; }
+
+.org-marks.is-narrow {
+  flex-wrap: nowrap;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.org-marks.is-narrow > .logo-chip {
+  min-width: 0;
+  flex: 1 1 0;
+  max-width: calc(100% - 4.75rem);
+}
+
+.org-marks.is-narrow > .logo-chip .logo { max-width: 100%; }
+
+.org-marks > .tile-more {
+  width: auto;
+  min-width: 4.25rem;
+  height: auto;
+  min-height: 2.75rem;
+  align-self: center;
+  flex: 0 0 auto;
+  padding: 0.35rem 0.55rem;
+}
+
+.tile-more-label { max-width: 100%; overflow-wrap: anywhere; }
+
+.tile-more svg { flex: 0 0 auto; transition: transform 0.2s ease; }
+
+.tile-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.tile-more:hover,
+.tile-more:focus-visible {
+  background: #e2b56a;
+  border-color: #e2b56a;
+  color: #10211e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-more svg { transition: none; }
+}
+
 .still-copy .logo-chip,
 .school .logo-chip,
 .honor .logo-chip { margin: 0 0 0.5rem; }
