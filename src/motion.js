@@ -23,34 +23,62 @@
   setupDepth();
   if (fine) setupPointer(hero);
 
-  function setupTileFolds(reduceMotion) {
+  function setupTileFolds() {
     var root = document.documentElement;
     var techLabel = root.getAttribute("data-show-tech") || "Show all {n} technologies";
     var logoLabel = root.getAttribute("data-show-logos") || "Show all {n} logos";
     var lessLabel = root.getAttribute("data-show-less") || "Show less";
-    var grids = document.querySelectorAll(".stack-logos, .tech-marks, .mark-field, .org-marks");
-    if (!grids.length) return;
+    var selector = ".stack-logos, .tech-marks, .mark-field, .org-marks";
+    var found = document.querySelectorAll(selector);
+    if (!found.length) return;
     var serial = 0;
+    var buttons = typeof WeakMap === "function" ? new WeakMap() : null;
+    var openState = typeof WeakMap === "function" ? new WeakMap() : null;
 
-    function rowHeight(grid) {
-      var kids = grid.children;
-      if (!kids.length) return 0;
-      var first = kids[0].getBoundingClientRect();
-      if (!first.height) return 0;
-      var bottom = first.bottom;
-      for (var i = 1; i < kids.length; i++) {
-        var box = kids[i].getBoundingClientRect();
-        if (box.top > first.top + 4) break;
-        if (box.bottom > bottom) bottom = box.bottom;
-      }
-      return Math.ceil(bottom - first.top);
+    function hostOf(grid) {
+      return grid.closest(".tech-card") || grid.closest(".stack-group") || grid;
     }
 
-    function labelFor(grid, open) {
-      if (open) return lessLabel;
-      var count = grid.children.length;
-      var template = grid.classList.contains("org-marks") ? logoLabel : techLabel;
-      return template.replace("{n}", String(count));
+    function tilesOf(grid) {
+      var list = [];
+      for (var i = 0; i < grid.children.length; i++) {
+        var child = grid.children[i];
+        if (!child.classList || !child.classList.contains("tile-more")) list.push(child);
+      }
+      return list;
+    }
+
+    function rowCount(nodes) {
+      var top = 0;
+      var count = 0;
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].hidden) continue;
+        var box = nodes[i].getBoundingClientRect();
+        if (box.height < 1) continue;
+        if (!count) top = box.top;
+        if (box.top > top + 4) break;
+        count += 1;
+      }
+      return count;
+    }
+
+    function gridReady(node) {
+      return node.getBoundingClientRect().height > 1;
+    }
+
+    function capacity(grid) {
+      var style = getComputedStyle(grid);
+      var gap = parseFloat(style.columnGap);
+      if (!gap) gap = parseFloat(style.gap) || 0;
+      var width = grid.clientWidth;
+      var min = 108;
+      if (grid.classList.contains("mark-field")) min = 134;
+      else if (grid.classList.contains("org-marks")) {
+        var sample = tilesOf(grid)[0];
+        min = sample ? Math.max(72, Math.min(sample.getBoundingClientRect().width, 180)) : 120;
+      } else if (grid.classList.contains("stack-logos") && !grid.closest("#technologies")) min = 118;
+      if (width < min) return 1;
+      return Math.max(1, Math.floor((width + gap) / (min + gap)));
     }
 
     function icon() {
@@ -70,82 +98,154 @@
       return svg;
     }
 
-    function setOpen(grid, button, open) {
-      var row = rowHeight(grid);
-      button.setAttribute("aria-expanded", open ? "true" : "false");
-      button.firstChild.textContent = labelFor(grid, open);
-      if (reduceMotion) {
-        grid.classList.toggle("is-open", open);
-        grid.classList.toggle("is-settled", open);
-        grid.style.maxHeight = open ? "none" : row + "px";
-        return;
-      }
-      if (open) {
-        grid.classList.add("is-open");
-        grid.classList.remove("is-settled");
-        grid.style.maxHeight = grid.scrollHeight + "px";
-        var finish = function (event) {
-          if (event.target !== grid || event.propertyName !== "max-height") return;
-          grid.removeEventListener("transitionend", finish);
-          if (!grid.classList.contains("is-open")) return;
-          grid.classList.add("is-settled");
-          grid.style.maxHeight = "none";
-        };
-        grid.addEventListener("transitionend", finish);
-        return;
-      }
-      grid.classList.remove("is-settled");
-      grid.style.maxHeight = grid.scrollHeight + "px";
-      void grid.offsetHeight;
-      grid.classList.remove("is-open");
-      grid.style.maxHeight = row + "px";
-    }
-
-    function bind(grid) {
-      var row = rowHeight(grid);
-      if (row < 1) return;
-      var button = grid.nextElementSibling;
-      var ready = button && button.classList && button.classList.contains("tile-more");
-      if (grid.scrollHeight <= row + 8) {
-        if (ready) button.remove();
-        grid.classList.remove("tile-fold", "is-folded", "is-open");
-        grid.style.maxHeight = "";
-        return;
-      }
-      if (!grid.id) {
+    function buttonFor(host) {
+      var button = buttons ? buttons.get(host) : host._tileButton;
+      if (button) return button;
+      if (!host.id) {
         serial += 1;
-        grid.id = "tile-grid-" + serial;
+        host.id = host.id || ("tile-group-" + serial);
       }
-      grid.classList.add("tile-fold", "is-folded");
-      if (!grid.classList.contains("is-open")) grid.style.maxHeight = row + "px";
-      if (ready) return;
       button = document.createElement("button");
       button.type = "button";
       button.className = "tile-more";
       button.setAttribute("aria-expanded", "false");
-      button.setAttribute("aria-controls", grid.id);
-      var text = document.createElement("span");
-      text.textContent = labelFor(grid, false);
-      button.appendChild(text);
+      button.setAttribute("aria-controls", host.id);
       button.appendChild(icon());
+      var text = document.createElement("span");
+      text.className = "tile-more-label";
+      button.appendChild(text);
       button.addEventListener("click", function () {
-        setOpen(grid, button, !grid.classList.contains("is-open"));
+        var open = button.getAttribute("aria-expanded") === "true";
+        layout(host, !open);
       });
-      grid.insertAdjacentElement("afterend", button);
+      if (buttons) buttons.set(host, button);
+      else host._tileButton = button;
+      return button;
+    }
+
+    function phrase(host, total) {
+      var grid = host.matches && host.matches(selector) ? host : host.querySelector(selector);
+      var logos = grid && grid.classList.contains("org-marks");
+      var template = logos ? logoLabel : techLabel;
+      return template.replace("{n}", String(total));
+    }
+
+    function layout(host, open) {
+      var grids = [];
+      if (host.matches && host.matches(selector)) grids = [host];
+      else {
+        var nested = host.querySelectorAll(selector);
+        for (var g = 0; g < nested.length; g++) grids.push(nested[g]);
+      }
+      if (!grids.length) return;
+      var button = buttonFor(host);
+      var total = 0;
+      for (var i = 0; i < grids.length; i++) {
+        var tiles = tilesOf(grids[i]);
+        total += tiles.length;
+        grids[i].hidden = false;
+        grids[i].classList.remove("is-narrow");
+        for (var t = 0; t < tiles.length; t++) tiles[t].hidden = false;
+      }
+      var preview = grids[0];
+      var items = tilesOf(preview);
+      if (!items.length || !gridReady(items[0])) return;
+      if (open) {
+        grids[grids.length - 1].appendChild(button);
+        button.hidden = false;
+        button.setAttribute("aria-expanded", "true");
+        button.setAttribute("aria-label", lessLabel);
+        button.querySelector(".tile-more-label").textContent = lessLabel;
+        if (openState) openState.set(host, true);
+        return;
+      }
+      var fits = true;
+      var target = 0;
+      var targetCols = 1;
+      for (var n = 0; n < grids.length; n++) {
+        var count = tilesOf(grids[n]).length;
+        var room = capacity(grids[n]);
+        if (count > room) {
+          fits = false;
+          target = n;
+          targetCols = room;
+        }
+      }
+      if (fits && grids.length === 1) {
+        button.remove();
+        if (openState) openState.set(host, false);
+        return;
+      }
+      if (fits) target = grids.length - 1;
+      preview = grids[target];
+      items = tilesOf(preview);
+      var cols = targetCols || capacity(preview);
+      if (cols < 2) {
+        preview.classList.add("is-narrow");
+        cols = 2;
+      }
+      var keep = Math.min(items.length, Math.max(1, cols - 1));
+      for (var g = 0; g < grids.length; g++) {
+        if (g === target) continue;
+        var earlier = tilesOf(grids[g]);
+        if (g > target) {
+          grids[g].hidden = true;
+          continue;
+        }
+        var room = capacity(grids[g]);
+        for (var e = 0; e < earlier.length; e++) earlier[e].hidden = e >= room;
+      }
+      for (var b = 0; b < items.length; b++) items[b].hidden = b >= keep;
+      var anchor = items[keep] || null;
+      if (anchor) preview.insertBefore(button, anchor);
+      else preview.appendChild(button);
+      var rowTop = items[0].getBoundingClientRect().top;
+      if (button.getBoundingClientRect().top > rowTop + 4 && keep > 1) {
+        keep -= 1;
+        for (var c = 0; c < items.length; c++) items[c].hidden = c >= keep;
+        var next = items[keep] || null;
+        if (next) preview.insertBefore(button, next);
+        else preview.appendChild(button);
+      }
+      var shown = keep;
+      for (var s = 0; s < target; s++) {
+        var before = tilesOf(grids[s]);
+        for (var v = 0; v < before.length; v++) if (!before[v].hidden) shown += 1;
+      }
+      var hiddenCount = total - shown;
+      if (hiddenCount < 1) {
+        button.remove();
+        for (var r = 0; r < grids.length; r++) {
+          grids[r].hidden = false;
+          grids[r].classList.remove("is-narrow");
+          var restore = tilesOf(grids[r]);
+          for (var u = 0; u < restore.length; u++) restore[u].hidden = false;
+        }
+        if (openState) openState.set(host, false);
+        return;
+      }
+      button.hidden = false;
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-label", phrase(host, total));
+      button.querySelector(".tile-more-label").textContent = "+" + hiddenCount;
+      if (openState) openState.set(host, false);
     }
 
     function scan(scope) {
-      var list = (scope || document).querySelectorAll(".stack-logos, .tech-marks, .mark-field, .org-marks");
-      for (var i = 0; i < list.length; i++) bind(list[i]);
+      var list = (scope || document).querySelectorAll(selector);
+      var seen = typeof WeakSet === "function" ? new WeakSet() : [];
+      for (var i = 0; i < list.length; i++) {
+        var host = hostOf(list[i]);
+        if (seen instanceof WeakSet) {
+          if (seen.has(host)) continue;
+          seen.add(host);
+        }
+        var open = openState ? openState.get(host) === true : false;
+        layout(host, open);
+      }
     }
 
     scan(document);
-    var details = document.querySelectorAll("details");
-    for (var d = 0; d < details.length; d++) {
-      details[d].addEventListener("toggle", function (event) {
-        if (event.currentTarget.open) scan(event.currentTarget);
-      });
-    }
     var pending = 0;
     window.addEventListener("resize", function () {
       window.clearTimeout(pending);

@@ -655,11 +655,6 @@ def stack_block(bundle, assets, lang, items) -> str:
     if texts:
         body += f'<ul class="chips">{"".join(texts)}</ul>'
     label = ui(bundle, lang, "technologies")
-    if len(items) > 14:
-        return (
-            f'<details class="stack"><summary>{e(ui(bundle, lang, "showStack"))} ({len(items)})</summary>'
-            f"{body}</details>"
-        )
     return f'<p class="eyebrow">{e(label)}</p>{body}'
 
 
