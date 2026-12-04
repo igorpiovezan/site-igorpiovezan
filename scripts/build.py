@@ -503,7 +503,10 @@ def head(bundle, *, lang, title, description, path, robots, css, ga, assets) -> 
     structured = json_ld(bundle, lang, page_url, title, description, og_image, portrait_url)
     return (
         "<!DOCTYPE html>\n"
-        f'<html lang="{e(locale["html"])}">\n<head>\n'
+        f'<html lang="{e(locale["html"])}"'
+        f' data-show-tech="{e(ui(bundle, lang, "showAllTechnologies"))}"'
+        f' data-show-logos="{e(ui(bundle, lang, "showAllLogos"))}"'
+        f' data-show-less="{e(ui(bundle, lang, "showLess"))}">\n<head>\n'
         + "\n".join(metas)
         + "\n"
         + "\n".join(links)

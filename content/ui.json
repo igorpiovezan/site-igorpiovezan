@@ -179,6 +179,18 @@
     "en": "Show the stack",
     "pt-BR": "Mostrar a stack"
   },
+  "showAllTechnologies": {
+    "en": "Show all {n} technologies",
+    "pt-BR": "Mostrar todas as {n} tecnologias"
+  },
+  "showAllLogos": {
+    "en": "Show all {n} logos",
+    "pt-BR": "Mostrar todos os {n} logos"
+  },
+  "showLess": {
+    "en": "Show less",
+    "pt-BR": "Mostrar menos"
+  },
   "workTitle": {
     "en": "Selected work",
     "pt-BR": "Trabalho selecionado"

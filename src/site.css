@@ -909,6 +909,69 @@ summary {
 
 .stack-rest { margin-top: 0.75rem; }
 
+.tile-fold {
+  transition: max-height 0.28s ease;
+}
+
+.tile-fold.is-folded { overflow: hidden; }
+
+.tile-fold.is-folded.is-settled { overflow: visible; }
+
+.tile-fold.is-folded:not(.is-open) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 0.9rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 0.9rem), transparent);
+}
+
+.tech-card > .tile-more { grid-column: 1 / -1; justify-self: start; }
+
+.tile-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  margin: 0.85rem 0 0;
+  padding: 0.4rem 0.95rem;
+  min-height: 44px;
+  border: 1px solid #10211e;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: #10211e;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tile-more svg { flex: 0 0 auto; transition: transform 0.28s ease; }
+
+.tile-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.tile-more:hover,
+.tile-more:focus-visible {
+  background: #10211e;
+  color: #f6f1e7;
+  border-color: #10211e;
+}
+
+.band .tile-more {
+  color: #f6f1e7;
+  border-color: #e2b56a;
+}
+
+.band .tile-more:hover,
+.band .tile-more:focus-visible {
+  background: #e2b56a;
+  color: #10211e;
+  border-color: #e2b56a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-fold,
+  .tile-more svg { transition: none; }
+}
+
 .still-copy .logo-chip,
 .school .logo-chip,
 .honor .logo-chip { margin: 0 0 0.5rem; }

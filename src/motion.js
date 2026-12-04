@@ -11,6 +11,7 @@
     reduce = false;
     fine = false;
   }
+  setupTileFolds(reduce);
   if (reduce) return;
 
   var hero = document.querySelector(".hero");
@@ -21,6 +22,136 @@
   }
   setupDepth();
   if (fine) setupPointer(hero);
+
+  function setupTileFolds(reduceMotion) {
+    var root = document.documentElement;
+    var techLabel = root.getAttribute("data-show-tech") || "Show all {n} technologies";
+    var logoLabel = root.getAttribute("data-show-logos") || "Show all {n} logos";
+    var lessLabel = root.getAttribute("data-show-less") || "Show less";
+    var grids = document.querySelectorAll(".stack-logos, .tech-marks, .mark-field, .org-marks");
+    if (!grids.length) return;
+    var serial = 0;
+
+    function rowHeight(grid) {
+      var kids = grid.children;
+      if (!kids.length) return 0;
+      var first = kids[0].getBoundingClientRect();
+      if (!first.height) return 0;
+      var bottom = first.bottom;
+      for (var i = 1; i < kids.length; i++) {
+        var box = kids[i].getBoundingClientRect();
+        if (box.top > first.top + 4) break;
+        if (box.bottom > bottom) bottom = box.bottom;
+      }
+      return Math.ceil(bottom - first.top);
+    }
+
+    function labelFor(grid, open) {
+      if (open) return lessLabel;
+      var count = grid.children.length;
+      var template = grid.classList.contains("org-marks") ? logoLabel : techLabel;
+      return template.replace("{n}", String(count));
+    }
+
+    function icon() {
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 16 16");
+      svg.setAttribute("width", "16");
+      svg.setAttribute("height", "16");
+      svg.setAttribute("aria-hidden", "true");
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M3.5 6.5 8 11l4.5-4.5");
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", "currentColor");
+      path.setAttribute("stroke-width", "1.75");
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      svg.appendChild(path);
+      return svg;
+    }
+
+    function setOpen(grid, button, open) {
+      var row = rowHeight(grid);
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      button.firstChild.textContent = labelFor(grid, open);
+      if (reduceMotion) {
+        grid.classList.toggle("is-open", open);
+        grid.classList.toggle("is-settled", open);
+        grid.style.maxHeight = open ? "none" : row + "px";
+        return;
+      }
+      if (open) {
+        grid.classList.add("is-open");
+        grid.classList.remove("is-settled");
+        grid.style.maxHeight = grid.scrollHeight + "px";
+        var finish = function (event) {
+          if (event.target !== grid || event.propertyName !== "max-height") return;
+          grid.removeEventListener("transitionend", finish);
+          if (!grid.classList.contains("is-open")) return;
+          grid.classList.add("is-settled");
+          grid.style.maxHeight = "none";
+        };
+        grid.addEventListener("transitionend", finish);
+        return;
+      }
+      grid.classList.remove("is-settled");
+      grid.style.maxHeight = grid.scrollHeight + "px";
+      void grid.offsetHeight;
+      grid.classList.remove("is-open");
+      grid.style.maxHeight = row + "px";
+    }
+
+    function bind(grid) {
+      var row = rowHeight(grid);
+      if (row < 1) return;
+      var button = grid.nextElementSibling;
+      var ready = button && button.classList && button.classList.contains("tile-more");
+      if (grid.scrollHeight <= row + 8) {
+        if (ready) button.remove();
+        grid.classList.remove("tile-fold", "is-folded", "is-open");
+        grid.style.maxHeight = "";
+        return;
+      }
+      if (!grid.id) {
+        serial += 1;
+        grid.id = "tile-grid-" + serial;
+      }
+      grid.classList.add("tile-fold", "is-folded");
+      if (!grid.classList.contains("is-open")) grid.style.maxHeight = row + "px";
+      if (ready) return;
+      button = document.createElement("button");
+      button.type = "button";
+      button.className = "tile-more";
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-controls", grid.id);
+      var text = document.createElement("span");
+      text.textContent = labelFor(grid, false);
+      button.appendChild(text);
+      button.appendChild(icon());
+      button.addEventListener("click", function () {
+        setOpen(grid, button, !grid.classList.contains("is-open"));
+      });
+      grid.insertAdjacentElement("afterend", button);
+    }
+
+    function scan(scope) {
+      var list = (scope || document).querySelectorAll(".stack-logos, .tech-marks, .mark-field, .org-marks");
+      for (var i = 0; i < list.length; i++) bind(list[i]);
+    }
+
+    scan(document);
+    var details = document.querySelectorAll("details");
+    for (var d = 0; d < details.length; d++) {
+      details[d].addEventListener("toggle", function (event) {
+        if (event.currentTarget.open) scan(event.currentTarget);
+      });
+    }
+    var pending = 0;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(pending);
+      pending = window.setTimeout(function () { scan(document); }, 120);
+    });
+  }
 
   function setupReveal() {
     var nodes = document.querySelectorAll(".reveal");
