@@ -1,18 +1,6 @@
 {
   "technologies": [
     {
-      "id": "aws",
-      "name": {
-        "en": "AWS",
-        "pt-BR": "AWS"
-      },
-      "line": {
-        "en": "Six times at re:Invent. Speaker at AWS Summit São Paulo. AWS Certified Cloud Practitioner. AWS Certified Database – Specialty. Amazon Bedrock and Amazon Nova Sonic in the production cases.",
-        "pt-BR": "Seis vezes no re:Invent. Palestrante no AWS Summit São Paulo. AWS Certified Cloud Practitioner. AWS Certified Database – Specialty. Amazon Bedrock e Amazon Nova Sonic nos casos em produção."
-      },
-      "logo": "aws"
-    },
-    {
       "id": "ai",
       "name": {
         "en": "AI and agents",
@@ -24,13 +12,35 @@
       },
       "logo": "bedrock",
       "marks": [
-        "anthropic",
         "cursor",
-        "bedrock",
-        {"logo": "kiro", "name": "Kiro"},
-        {"logo": "kiro", "name": "Kiro Crew"},
-        {"logo": "kiro", "name": "Kiro CLI"}
+        "anthropic",
+        {
+          "logo": "kiro",
+          "name": "Kiro"
+        },
+        {
+          "logo": "kiro",
+          "name": "Kiro Crew"
+        },
+        {
+          "logo": "kiro",
+          "name": "Kiro CLI"
+        },
+        "bedrock"
       ]
+    },
+    {
+      "id": "aws",
+      "name": {
+        "en": "AWS",
+        "pt-BR": "AWS"
+      },
+      "line": {
+        "en": "Six times at re:Invent. Speaker at AWS Summit São Paulo. AWS Certified Cloud Practitioner. AWS Certified Database – Specialty. Amazon Bedrock and Amazon Nova Sonic in the production cases.",
+        "pt-BR": "Seis vezes no re:Invent. Palestrante no AWS Summit São Paulo. AWS Certified Cloud Practitioner. AWS Certified Database – Specialty. Amazon Bedrock e Amazon Nova Sonic nos casos em produção."
+      },
+      "logo": "aws",
+      "marks": []
     },
     {
       "id": "cloud",
@@ -43,31 +53,26 @@
         "pt-BR": "Mais de 15 anos em tecnologia, de desenvolvedor full-stack a CTO. FinOps no mesmo painel. Custo é métrica de engenharia."
       },
       "marks": [
-        "docker",
-        "kubernetes",
-        "terraform",
+        {
+          "logo": "ovh",
+          "name": "OVH"
+        },
         "grafana",
+        "kubernetes",
+        "docker",
+        "terraform",
         "prometheus",
-        "googlecloud",
-        "azure",
         "nginx",
-        {"logo": "ovh", "name": "OVH"},
-        {"logo": "ibm", "name": "IBM Cloud"},
-        {"logo": "oci", "name": "OCI"}
-      ]
-    },
-    {
-      "id": "iot",
-      "name": {
-        "en": "IoT",
-        "pt-BR": "IoT"
-      },
-      "line": {
-        "en": "More than 2 million devices across security, smart home, and multimedia. Cloud video with bidirectional audio, alarm monitoring, and access control on the same platforms.",
-        "pt-BR": "Mais de 2 milhões de dispositivos de segurança, casa inteligente e multimídia. Vídeo em nuvem com áudio bidirecional, monitoramento de alarmes e controle de acesso nas mesmas plataformas."
-      },
-      "marks": [
-        {"logo": "mqtt", "name": "MQTT"}
+        "azure",
+        {
+          "logo": "oci",
+          "name": "OCI"
+        },
+        {
+          "logo": "ibm",
+          "name": "IBM Cloud"
+        },
+        "googlecloud"
       ]
     },
     {
@@ -87,6 +92,23 @@
         "postgresql",
         "redis",
         "apachespark"
+      ]
+    },
+    {
+      "id": "iot",
+      "name": {
+        "en": "IoT",
+        "pt-BR": "IoT"
+      },
+      "line": {
+        "en": "More than 2 million devices across security, smart home, and multimedia. Cloud video with bidirectional audio, alarm monitoring, and access control on the same platforms.",
+        "pt-BR": "Mais de 2 milhões de dispositivos de segurança, casa inteligente e multimídia. Vídeo em nuvem com áudio bidirecional, monitoramento de alarmes e controle de acesso nas mesmas plataformas."
+      },
+      "marks": [
+        {
+          "logo": "mqtt",
+          "name": "MQTT"
+        }
       ]
     }
   ],

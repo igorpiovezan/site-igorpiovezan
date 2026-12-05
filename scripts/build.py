@@ -735,8 +735,8 @@ def resolve_stage(bundle, stage, lang: str) -> dict:
 
 def validate_chapters(chapters: dict) -> None:
     techs = chapters.get("technologies") or []
-    if [item.get("id") for item in techs] != ["aws", "ai", "cloud", "iot", "data"]:
-        raise SystemExit("technology chapters must stay AWS, AI, cloud, IoT, data")
+    if [item.get("id") for item in techs] != ["ai", "aws", "cloud", "data", "iot"]:
+        raise SystemExit("technology chapters must stay AI, AWS, cloud, data, IoT")
     for item in techs:
         if item["id"] not in GLYPHS:
             raise SystemExit(f"missing glyph for {item['id']}")
@@ -1624,8 +1624,8 @@ def render_home(bundle, lang, assets) -> str:
             f"<p>{e(ui(bundle, lang, body))}</p>"
             "</article>"
             for key, body in (
-                ("pillarPeople", "pillarPeopleBody"),
                 ("pillarTechnology", "pillarTechnologyBody"),
+                ("pillarPeople", "pillarPeopleBody"),
                 ("pillarProjects", "pillarProjectsBody"),
             )
         )

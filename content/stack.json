@@ -1,11 +1,885 @@
 [
   {
+    "id": "ai",
+    "title": {
+      "en": "Artificial intelligence",
+      "pt-BR": "Inteligência artificial"
+    },
+    "items": [
+      {
+        "name": "Artificial Intelligence (AI)"
+      },
+      {
+        "name": "AI first"
+      },
+      {
+        "name": "Spec-driven development"
+      },
+      {
+        "name": "Opus"
+      },
+      {
+        "name": "Luna"
+      },
+      {
+        "name": "Terra"
+      },
+      {
+        "name": "Sol"
+      },
+      {
+        "name": "Fable"
+      },
+      {
+        "name": "Nova Micro"
+      },
+      {
+        "name": "xAI (Grok, Grok Bot, Grok Build)"
+      },
+      {
+        "name": "Cursor",
+        "logo": "cursor"
+      },
+      {
+        "name": "Cursor Teams and Enterprise",
+        "logo": "cursor"
+      },
+      {
+        "name": "OpenAI (ChatGPT, Codex, API)",
+        "logo": "openai"
+      },
+      {
+        "name": "Anthropic (Claude, Claude Code, API)",
+        "logo": "anthropic"
+      },
+      {
+        "name": "Kiro",
+        "logo": "kiro"
+      },
+      {
+        "name": "Kiro Bot",
+        "logo": "kiro"
+      },
+      {
+        "name": "Kiro Crew",
+        "logo": "kiro"
+      },
+      {
+        "name": "Kiro CLI",
+        "logo": "kiro"
+      },
+      {
+        "name": "Nova Sonic 2",
+        "logo": "aws-nova"
+      },
+      {
+        "name": "Context engineering"
+      },
+      {
+        "name": "Prompt engineering"
+      },
+      {
+        "name": "Knowledge engineering"
+      },
+      {
+        "name": "Model Context Protocol",
+        "logo": "modelcontextprotocol"
+      },
+      {
+        "name": "Guardrails"
+      },
+      {
+        "name": "AI ethics"
+      },
+      {
+        "name": "Bias mitigation"
+      },
+      {
+        "name": "Predictive analysis"
+      },
+      {
+        "name": "Supervised learning"
+      },
+      {
+        "name": "SageMaker",
+        "logo": "aws-sagemaker"
+      },
+      {
+        "name": "Inferentia"
+      },
+      {
+        "name": "SageMaker Studio",
+        "logo": "aws-sagemaker"
+      },
+      {
+        "name": "PyTorch on AWS",
+        "logo": "pytorch"
+      },
+      {
+        "name": "Rekognition",
+        "logo": "aws-rekognition"
+      },
+      {
+        "name": "Amazon Nova Sonic",
+        "logo": "aws-nova"
+      },
+      {
+        "name": "Small language and video models"
+      },
+      {
+        "name": "Multi-model code review"
+      },
+      {
+        "name": "Agentic workflows"
+      },
+      {
+        "name": "Machine Learning"
+      },
+      {
+        "name": "Deep Learning"
+      },
+      {
+        "name": "Large Language Models"
+      },
+      {
+        "name": "MLOps"
+      },
+      {
+        "name": "Computer Vision"
+      },
+      {
+        "name": "Natural Language Processing"
+      },
+      {
+        "name": "Agentic AI"
+      },
+      {
+        "name": "Multi-Agent Systems"
+      }
+    ]
+  },
+  {
+    "id": "practice",
+    "title": {
+      "en": "Practices and the rest of the record",
+      "pt-BR": "Práticas e o resto do registro"
+    },
+    "items": [
+      {
+        "name": "Technology Management"
+      },
+      {
+        "name": "AWS",
+        "logo": "aws"
+      },
+      {
+        "name": "Microservices"
+      },
+      {
+        "name": "Services and microservices"
+      },
+      {
+        "name": "Software Development"
+      },
+      {
+        "name": "Problem Solving"
+      },
+      {
+        "name": "Software Architecture"
+      },
+      {
+        "name": "Financial Operations"
+      },
+      {
+        "name": "Leadership"
+      },
+      {
+        "name": "Engineering Leadership"
+      },
+      {
+        "name": "Technical Vision"
+      },
+      {
+        "name": "High Throughput"
+      },
+      {
+        "name": "Financial Analysis"
+      },
+      {
+        "name": "Node.js",
+        "logo": "nodedotjs"
+      },
+      {
+        "name": "People Management"
+      },
+      {
+        "name": "Product Management"
+      },
+      {
+        "name": "Overclocking"
+      },
+      {
+        "name": "TDD"
+      },
+      {
+        "name": "FinOps"
+      },
+      {
+        "name": "Project Management"
+      },
+      {
+        "name": "Monitoring"
+      },
+      {
+        "name": "VoIP"
+      },
+      {
+        "name": "Telecommunications"
+      },
+      {
+        "name": "Negotiation"
+      },
+      {
+        "name": "Contract Negotiation"
+      },
+      {
+        "name": "SDLC"
+      },
+      {
+        "name": "Observability"
+      },
+      {
+        "name": "Automation"
+      },
+      {
+        "name": "Decision Making"
+      },
+      {
+        "name": "Critical Thinking"
+      },
+      {
+        "name": "Technical Leadership"
+      },
+      {
+        "name": "Budget Management"
+      },
+      {
+        "name": "Team Building"
+      },
+      {
+        "name": "OKR"
+      },
+      {
+        "name": "KPI"
+      },
+      {
+        "name": "Scrum",
+        "logo": "scrumalliance"
+      },
+      {
+        "name": "Kanban"
+      },
+      {
+        "name": "Change management"
+      },
+      {
+        "name": "Strategic Planning"
+      },
+      {
+        "name": "Talent Development"
+      },
+      {
+        "name": "Solution architecture"
+      },
+      {
+        "name": "IT governance"
+      },
+      {
+        "name": "Site Reliability Engineering"
+      },
+      {
+        "name": "VPN"
+      },
+      {
+        "name": "Backup"
+      },
+      {
+        "name": "Multithreading"
+      },
+      {
+        "name": "Parallel computing"
+      },
+      {
+        "name": "Memory management"
+      },
+      {
+        "name": "Non-blocking asynchronous architectures"
+      },
+      {
+        "name": "Horizontal scalability"
+      },
+      {
+        "name": "Multi-region architecture"
+      },
+      {
+        "name": "SaaS"
+      },
+      {
+        "name": "TCP"
+      },
+      {
+        "name": "UDP"
+      },
+      {
+        "name": "Jest",
+        "logo": "jest"
+      },
+      {
+        "name": "Mocha",
+        "logo": "mocha"
+      },
+      {
+        "name": "JUnit",
+        "logo": "junit5"
+      },
+      {
+        "name": "Cypress",
+        "logo": "cypress"
+      },
+      {
+        "name": "VP9"
+      },
+      {
+        "name": "AV1"
+      },
+      {
+        "name": "HLS"
+      },
+      {
+        "name": "Sonar",
+        "logo": "sonar"
+      },
+      {
+        "name": "Design patterns"
+      },
+      {
+        "name": "PHPUnit"
+      },
+      {
+        "name": "Git",
+        "logo": "git"
+      },
+      {
+        "name": "OpenCart"
+      },
+      {
+        "name": "Adobe Photoshop",
+        "logo": "photoshop"
+      },
+      {
+        "name": "CorelDRAW",
+        "logo": "coreldraw"
+      },
+      {
+        "name": "Distributed state"
+      },
+      {
+        "name": "Reactive programming"
+      },
+      {
+        "name": "Functional programming"
+      },
+      {
+        "name": "Monoliths"
+      },
+      {
+        "name": "Unit, integration, and end-to-end tests"
+      },
+      {
+        "name": "Load tests"
+      },
+      {
+        "name": "H.264"
+      },
+      {
+        "name": "H.265"
+      },
+      {
+        "name": "Responsive design"
+      },
+      {
+        "name": "Engineering Management"
+      },
+      {
+        "name": "Mentoring"
+      },
+      {
+        "name": "Stakeholder Management"
+      },
+      {
+        "name": "Executive Communication"
+      },
+      {
+        "name": "Roadmapping"
+      },
+      {
+        "name": "Cost Optimization"
+      },
+      {
+        "name": "Cloud Financial Management"
+      },
+      {
+        "name": "Vendor Management"
+      },
+      {
+        "name": "System Architecture"
+      },
+      {
+        "name": "Enterprise Architecture"
+      },
+      {
+        "name": "Cloud Architecture"
+      },
+      {
+        "name": "System Design"
+      },
+      {
+        "name": "Distributed Systems"
+      },
+      {
+        "name": "Event-Driven Architecture"
+      },
+      {
+        "name": "Platform Engineering"
+      },
+      {
+        "name": "SRE"
+      },
+      {
+        "name": "Infrastructure as Code"
+      },
+      {
+        "name": "Incident Response"
+      },
+      {
+        "name": "High Availability"
+      },
+      {
+        "name": "Full-Stack Development"
+      },
+      {
+        "name": "Backend Development"
+      },
+      {
+        "name": "API Design"
+      },
+      {
+        "name": "Video Streaming"
+      },
+      {
+        "name": "PropTech"
+      },
+      {
+        "name": "Smart Buildings"
+      },
+      {
+        "name": "Computer Networks"
+      }
+    ]
+  },
+  {
+    "id": "security",
+    "title": {
+      "en": "Security and privacy",
+      "pt-BR": "Segurança e privacidade"
+    },
+    "items": [
+      {
+        "name": "Cloud Security"
+      },
+      {
+        "name": "Firewalls"
+      },
+      {
+        "name": "Access Control"
+      },
+      {
+        "name": "Data Protection"
+      },
+      {
+        "name": "LGPD"
+      },
+      {
+        "name": "GDPR"
+      },
+      {
+        "name": "Data mapping"
+      },
+      {
+        "name": "Privacy policy"
+      },
+      {
+        "name": "Compliance"
+      },
+      {
+        "name": "SAST"
+      },
+      {
+        "name": "Application Security"
+      },
+      {
+        "name": "DAST"
+      },
+      {
+        "name": "SIEM"
+      },
+      {
+        "name": "WAF",
+        "logo": "aws-waf"
+      },
+      {
+        "name": "IDS/IPS"
+      },
+      {
+        "name": "IAM",
+        "logo": "aws-iam"
+      },
+      {
+        "name": "Identity and Access Management"
+      },
+      {
+        "name": "RBAC"
+      },
+      {
+        "name": "EDR"
+      },
+      {
+        "name": "XDR"
+      },
+      {
+        "name": "MDR"
+      },
+      {
+        "name": "DLP"
+      },
+      {
+        "name": "SOAR"
+      },
+      {
+        "name": "Data privacy protocols"
+      },
+      {
+        "name": "Information Security"
+      },
+      {
+        "name": "Detective",
+        "logo": "aws-detective"
+      },
+      {
+        "name": "Certificate Manager",
+        "logo": "aws-acm"
+      },
+      {
+        "name": "Artifact",
+        "logo": "aws-artifact"
+      },
+      {
+        "name": "Shield",
+        "logo": "aws-shield"
+      },
+      {
+        "name": "Cognito",
+        "logo": "aws-cognito"
+      },
+      {
+        "name": "Security Hub",
+        "logo": "aws-security-hub"
+      },
+      {
+        "name": "KMS",
+        "logo": "aws-kms"
+      },
+      {
+        "name": "GuardDuty",
+        "logo": "aws-guardduty"
+      },
+      {
+        "name": "Inspector",
+        "logo": "aws-inspector"
+      },
+      {
+        "name": "Macie",
+        "logo": "aws-macie"
+      },
+      {
+        "name": "OWASP Top Ten"
+      },
+      {
+        "name": "Active Directory"
+      },
+      {
+        "name": "pfSense",
+        "logo": "pfsense"
+      },
+      {
+        "name": "iptables"
+      },
+      {
+        "name": "OpenVPN",
+        "logo": "openvpn"
+      },
+      {
+        "name": "Personal data disposal"
+      },
+      {
+        "name": "Terms of use"
+      },
+      {
+        "name": "Vulnerability assessment and penetration testing"
+      },
+      {
+        "name": "Network Firewall",
+        "logo": "aws-network-firewall"
+      },
+      {
+        "name": "Cybersecurity"
+      },
+      {
+        "name": "Security Architecture"
+      },
+      {
+        "name": "Electronic Security"
+      }
+    ]
+  },
+  {
+    "id": "platforms",
+    "title": {
+      "en": "Platforms, delivery, and infrastructure",
+      "pt-BR": "Plataformas, entrega e infraestrutura"
+    },
+    "items": [
+      {
+        "name": "Apache",
+        "logo": "apache"
+      },
+      {
+        "name": "Windows Server",
+        "logo": "windowsserver"
+      },
+      {
+        "name": "Cloud Computing"
+      },
+      {
+        "name": "OVH",
+        "logo": "ovh"
+      },
+      {
+        "name": "Microsoft Excel",
+        "logo": "excel"
+      },
+      {
+        "name": "Puppet",
+        "logo": "puppet"
+      },
+      {
+        "name": "Ansible",
+        "logo": "ansible"
+      },
+      {
+        "name": "Jenkins",
+        "logo": "jenkins"
+      },
+      {
+        "name": "Grafana",
+        "logo": "grafana"
+      },
+      {
+        "name": "DevOps"
+      },
+      {
+        "name": "CI/CD"
+      },
+      {
+        "name": "Kubernetes",
+        "logo": "kubernetes"
+      },
+      {
+        "name": "Docker Swarm",
+        "logo": "docker"
+      },
+      {
+        "name": "Docker",
+        "logo": "docker"
+      },
+      {
+        "name": "Terraform",
+        "logo": "terraform"
+      },
+      {
+        "name": "Prometheus",
+        "logo": "prometheus"
+      },
+      {
+        "name": "Linux",
+        "logo": "linux"
+      },
+      {
+        "name": "GCP",
+        "logo": "googlecloud"
+      },
+      {
+        "name": "Azure",
+        "logo": "azure"
+      },
+      {
+        "name": "OCI",
+        "logo": "oci"
+      },
+      {
+        "name": "IBM Cloud",
+        "logo": "ibm"
+      },
+      {
+        "name": "Managed Grafana",
+        "logo": "grafana"
+      },
+      {
+        "name": "Blue/green"
+      },
+      {
+        "name": "HAProxy",
+        "logo": "haproxy"
+      },
+      {
+        "name": "Squid"
+      },
+      {
+        "name": "Docker Compose",
+        "logo": "docker"
+      },
+      {
+        "name": "ffmpeg",
+        "logo": "ffmpeg"
+      },
+      {
+        "name": "HHVM"
+      },
+      {
+        "name": "VMware",
+        "logo": "vmware"
+      },
+      {
+        "name": "Hyper-V"
+      },
+      {
+        "name": "Vagrant",
+        "logo": "vagrant"
+      },
+      {
+        "name": "Windows",
+        "logo": "windows"
+      },
+      {
+        "name": "IIS"
+      },
+      {
+        "name": "Samba"
+      },
+      {
+        "name": "SNMP"
+      },
+      {
+        "name": "Spiceworks"
+      },
+      {
+        "name": "Cacti"
+      },
+      {
+        "name": "SMB"
+      },
+      {
+        "name": "NFS"
+      },
+      {
+        "name": "Asterisk",
+        "logo": "asterisk"
+      },
+      {
+        "name": "SNEP"
+      },
+      {
+        "name": "Elastix"
+      },
+      {
+        "name": "BIND9"
+      },
+      {
+        "name": "Postfix"
+      },
+      {
+        "name": "Roundcube"
+      },
+      {
+        "name": "Networking"
+      },
+      {
+        "name": "Canary releases"
+      },
+      {
+        "name": "Rancher",
+        "logo": "rancher"
+      },
+      {
+        "name": "Containers"
+      },
+      {
+        "name": "Multi-Cloud"
+      },
+      {
+        "name": "PaaS"
+      }
+    ]
+  },
+  {
     "id": "languages",
     "title": {
       "en": "Languages",
       "pt-BR": "Linguagens"
     },
     "items": [
+      {
+        "name": "Go",
+        "logo": "go"
+      },
+      {
+        "name": "C",
+        "logo": "c"
+      },
+      {
+        "name": "Java",
+        "logo": "openjdk"
+      },
+      {
+        "name": "Scala",
+        "logo": "scala"
+      },
+      {
+        "name": "C#",
+        "logo": "dotnet"
+      },
+      {
+        "name": "C++",
+        "logo": "cplusplus"
+      },
+      {
+        "name": "Python",
+        "logo": "python"
+      },
+      {
+        "name": "PHP",
+        "logo": "php"
+      },
       {
         "name": "Rust",
         "logo": "rust"
@@ -14,48 +888,20 @@
         "name": "WebAssembly"
       },
       {
-        "name": "Java",
-        "logo": "openjdk"
-      },
-      {
-        "name": "Python",
-        "logo": "python"
-      },
-      {
         "name": "Shell",
         "logo": "gnubash"
-      },
-      {
-        "name": "Scala",
-        "logo": "scala"
       },
       {
         "name": "TypeScript",
         "logo": "typescript"
       },
       {
-        "name": "PHP",
-        "logo": "php"
-      },
-      {
         "name": "Ruby",
         "logo": "ruby"
       },
       {
-        "name": "C++",
-        "logo": "cplusplus"
-      },
-      {
-        "name": "Go",
-        "logo": "go"
-      },
-      {
         "name": "Kotlin",
         "logo": "kotlin"
-      },
-      {
-        "name": "C#",
-        "logo": "dotnet"
       },
       {
         "name": "Java EE",
@@ -64,10 +910,6 @@
       {
         "name": "Bash",
         "logo": "gnubash"
-      },
-      {
-        "name": "C",
-        "logo": "c"
       }
     ]
   },
@@ -81,6 +923,41 @@
       {
         "name": "JavaScript",
         "logo": "javascript"
+      },
+      {
+        "name": "Expo",
+        "logo": "expo"
+      },
+      {
+        "name": "Spring Boot",
+        "logo": "springboot"
+      },
+      {
+        "name": "Redux.js",
+        "logo": "redux"
+      },
+      {
+        "name": "GraphQL",
+        "logo": "graphql"
+      },
+      {
+        "name": "Spring Framework",
+        "logo": "spring"
+      },
+      {
+        "name": "React",
+        "logo": "react"
+      },
+      {
+        "name": "React Native",
+        "logo": "react"
+      },
+      {
+        "name": "Angular",
+        "logo": "angular"
+      },
+      {
+        "name": "AngularJS"
       },
       {
         "name": "Nginx",
@@ -97,48 +974,8 @@
         "name": "WebSocket"
       },
       {
-        "name": "React",
-        "logo": "react"
-      },
-      {
-        "name": "Angular",
-        "logo": "angular"
-      },
-      {
         "name": "Ionic",
         "logo": "ionic"
-      },
-      {
-        "name": "React Native",
-        "logo": "react"
-      },
-      {
-        "name": "Android",
-        "logo": "android"
-      },
-      {
-        "name": "Google Play",
-        "logo": "googleplay"
-      },
-      {
-        "name": "Xcode",
-        "logo": "xcode"
-      },
-      {
-        "name": "iOS",
-        "logo": "ios"
-      },
-      {
-        "name": "App Store",
-        "logo": "appstore"
-      },
-      {
-        "name": "Spring Framework",
-        "logo": "spring"
-      },
-      {
-        "name": "Spring Boot",
-        "logo": "springboot"
       },
       {
         "name": "Spring Data",
@@ -149,24 +986,20 @@
         "logo": "spring"
       },
       {
-        "name": "Spring Batch",
-        "logo": "spring"
-      },
-      {
         "name": "Spring Session",
         "logo": "spring"
       },
       {
-        "name": "Spring AMQP",
-        "logo": "spring"
-      },
-      {
-        "name": "Spring Shell",
+        "name": "Spring Batch",
         "logo": "spring"
       },
       {
         "name": "Spring for Apache Kafka",
         "logo": "apachekafka"
+      },
+      {
+        "name": "Spring Shell",
+        "logo": "spring"
       },
       {
         "name": "Thymeleaf"
@@ -180,11 +1013,10 @@
         "logo": "express"
       },
       {
-        "name": "GraphQL",
-        "logo": "graphql"
+        "name": "Drogon"
       },
       {
-        "name": "Drogon"
+        "name": "Apigility"
       },
       {
         "name": "Apache Tomcat",
@@ -228,9 +1060,6 @@
         "logo": "bootstrap"
       },
       {
-        "name": "AngularJS"
-      },
-      {
         "name": "Polymer"
       },
       {
@@ -240,10 +1069,6 @@
       {
         "name": "Composer",
         "logo": "composer"
-      },
-      {
-        "name": "Zend Framework 2",
-        "logo": "zend"
       },
       {
         "name": "CakePHP",
@@ -266,9 +1091,6 @@
         "logo": "codeigniter"
       },
       {
-        "name": "Apigility"
-      },
-      {
         "name": "REST"
       },
       {
@@ -289,12 +1111,32 @@
         "logo": "apachecordova"
       },
       {
-        "name": "Redux.js",
-        "logo": "redux"
+        "name": "Android",
+        "logo": "android"
       },
       {
-        "name": "Expo",
-        "logo": "expo"
+        "name": "Google Play",
+        "logo": "googleplay"
+      },
+      {
+        "name": "Xcode",
+        "logo": "xcode"
+      },
+      {
+        "name": "iOS",
+        "logo": "ios"
+      },
+      {
+        "name": "App Store",
+        "logo": "appstore"
+      },
+      {
+        "name": "Spring AMQP",
+        "logo": "spring"
+      },
+      {
+        "name": "Zend Framework 2",
+        "logo": "zend"
       }
     ]
   },
@@ -306,32 +1148,62 @@
     },
     "items": [
       {
-        "name": "Apache Samza"
-      },
-      {
-        "name": "M3"
-      },
-      {
-        "name": "Microsoft SQL Server"
-      },
-      {
-        "name": "Hadoop",
+        "name": "MapReduce",
         "logo": "apachehadoop"
       },
       {
-        "name": "Spark",
-        "logo": "apachespark"
+        "name": "Big data"
       },
       {
         "name": "Hive",
         "logo": "apachehive"
       },
       {
-        "name": "InfluxDB",
-        "logo": "influxdb"
+        "name": "MongoDB",
+        "logo": "mongodb"
+      },
+      {
+        "name": "SQL"
+      },
+      {
+        "name": "MySQL",
+        "logo": "mysql"
+      },
+      {
+        "name": "PostgreSQL",
+        "logo": "postgresql"
+      },
+      {
+        "name": "Microsoft SQL Server"
+      },
+      {
+        "name": "SQL Server"
+      },
+      {
+        "name": "Redis",
+        "logo": "redis"
+      },
+      {
+        "name": "Data Lakes"
+      },
+      {
+        "name": "Apache Spark",
+        "logo": "apachespark"
+      },
+      {
+        "name": "Hadoop",
+        "logo": "apachehadoop"
+      },
+      {
+        "name": "Elasticsearch",
+        "logo": "elasticsearch"
       },
       {
         "name": "Athena",
+        "logo": "aws-athena"
+      },
+      {
+        "name": "Amazon Athena",
         "logo": "aws-athena"
       },
       {
@@ -360,10 +1232,6 @@
       {
         "name": "MSK",
         "logo": "aws-msk"
-      },
-      {
-        "name": "MQ",
-        "logo": "aws-mq"
       },
       {
         "name": "DynamoDB",
@@ -402,11 +1270,16 @@
         "logo": "aws-glacier"
       },
       {
-        "name": "S3",
-        "logo": "aws-s3"
+        "name": "Spark",
+        "logo": "apachespark"
       },
       {
-        "name": "Big data"
+        "name": "Spark Streaming",
+        "logo": "apachespark"
+      },
+      {
+        "name": "InfluxDB",
+        "logo": "influxdb"
       },
       {
         "name": "Columnar storage (Parquet, ORC)"
@@ -421,26 +1294,11 @@
         "name": "Data analytics"
       },
       {
-        "name": "Apache Spark",
-        "logo": "apachespark"
-      },
-      {
         "name": "Apache Hive",
         "logo": "apachehive"
       },
       {
         "name": "Power BI"
-      },
-      {
-        "name": "MySQL",
-        "logo": "mysql"
-      },
-      {
-        "name": "PostgreSQL",
-        "logo": "postgresql"
-      },
-      {
-        "name": "SQL Server"
       },
       {
         "name": "Oracle",
@@ -451,30 +1309,11 @@
         "logo": "sqlite"
       },
       {
-        "name": "H2"
-      },
-      {
         "name": "Amazon Aurora",
         "logo": "aws-aurora"
       },
       {
-        "name": "MongoDB",
-        "logo": "mongodb"
-      },
-      {
-        "name": "Elasticsearch",
-        "logo": "elasticsearch"
-      },
-      {
-        "name": "Redis",
-        "logo": "redis"
-      },
-      {
         "name": "Memcached"
-      },
-      {
-        "name": "Amazon Athena",
-        "logo": "aws-athena"
       },
       {
         "name": "PrestoDB"
@@ -493,18 +1332,21 @@
         "name": "PL/SQL"
       },
       {
-        "name": "SQL"
+        "name": "Apache Samza"
       },
       {
-        "name": "MapReduce",
-        "logo": "apachehadoop"
+        "name": "M3"
       },
       {
-        "name": "Data Lakes"
+        "name": "MQ",
+        "logo": "aws-mq"
       },
       {
-        "name": "Spark Streaming",
-        "logo": "apachespark"
+        "name": "S3",
+        "logo": "aws-s3"
+      },
+      {
+        "name": "H2"
       }
     ]
   },
@@ -544,10 +1386,6 @@
         "logo": "aws-cost-explorer"
       },
       {
-        "name": "Cost and Usage Report",
-        "logo": "aws-cur"
-      },
-      {
         "name": "Budgets",
         "logo": "aws-budgets"
       },
@@ -560,16 +1398,12 @@
         "logo": "aws-autoscaling"
       },
       {
-        "name": "Elastic Beanstalk",
-        "logo": "aws-beanstalk"
+        "name": "EC2",
+        "logo": "aws-ec2"
       },
       {
         "name": "Lambda",
         "logo": "aws-lambda"
-      },
-      {
-        "name": "EC2",
-        "logo": "aws-ec2"
       },
       {
         "name": "EC2 Spot Instances",
@@ -600,10 +1434,6 @@
         "logo": "aws-ecs"
       },
       {
-        "name": "MemoryDB for Redis",
-        "logo": "aws-memorydb"
-      },
-      {
         "name": "CodeDeploy",
         "logo": "aws-codedeploy"
       },
@@ -624,10 +1454,6 @@
         "logo": "aws-codeartifact"
       },
       {
-        "name": "Amazon Corretto",
-        "logo": "aws-corretto"
-      },
-      {
         "name": "CloudShell",
         "logo": "aws-cloudshell"
       },
@@ -646,10 +1472,6 @@
       {
         "name": "IoT",
         "logo": "aws-iot"
-      },
-      {
-        "name": "MQTT",
-        "logo": "mqtt"
       },
       {
         "name": "DevOps Guru",
@@ -720,854 +1542,32 @@
         "logo": "aws-vpc"
       },
       {
+        "name": "EBS",
+        "logo": "aws-ebs"
+      },
+      {
         "name": "EFS",
         "logo": "aws-efs"
       },
       {
-        "name": "EBS",
-        "logo": "aws-ebs"
-      }
-    ]
-  },
-  {
-    "id": "platforms",
-    "title": {
-      "en": "Platforms, delivery, and infrastructure",
-      "pt-BR": "Plataformas, entrega e infraestrutura"
-    },
-    "items": [
-      {
-        "name": "Docker Swarm",
-        "logo": "docker"
-      },
-      {
-        "name": "Terraform",
-        "logo": "terraform"
-      },
-      {
-        "name": "Ansible",
-        "logo": "ansible"
-      },
-      {
-        "name": "Puppet",
-        "logo": "puppet"
-      },
-      {
-        "name": "Jenkins",
-        "logo": "jenkins"
-      },
-      {
-        "name": "CI/CD"
-      },
-      {
-        "name": "Grafana",
-        "logo": "grafana"
-      },
-      {
-        "name": "Prometheus",
-        "logo": "prometheus"
-      },
-      {
-        "name": "OVH",
-        "logo": "ovh"
-      },
-      {
-        "name": "GCP",
-        "logo": "googlecloud"
-      },
-      {
-        "name": "Azure",
-        "logo": "azure"
-      },
-      {
-        "name": "OCI",
-        "logo": "oci"
-      },
-      {
-        "name": "IBM Cloud",
-        "logo": "ibm"
-      },
-      {
-        "name": "Managed Grafana",
-        "logo": "grafana"
-      },
-      {
-        "name": "Blue/green"
-      },
-      {
-        "name": "Canary releases"
-      },
-      {
-        "name": "HAProxy",
-        "logo": "haproxy"
-      },
-      {
-        "name": "Squid"
-      },
-      {
-        "name": "Docker",
-        "logo": "docker"
-      },
-      {
-        "name": "Docker Compose",
-        "logo": "docker"
-      },
-      {
-        "name": "Kubernetes",
-        "logo": "kubernetes"
-      },
-      {
-        "name": "ffmpeg",
-        "logo": "ffmpeg"
-      },
-      {
-        "name": "HHVM"
-      },
-      {
-        "name": "DevOps"
-      },
-      {
-        "name": "VMware",
-        "logo": "vmware"
-      },
-      {
-        "name": "Hyper-V"
-      },
-      {
-        "name": "Vagrant",
-        "logo": "vagrant"
-      },
-      {
-        "name": "Apache",
-        "logo": "apache"
-      },
-      {
-        "name": "IIS"
-      },
-      {
-        "name": "Samba"
-      },
-      {
-        "name": "SNMP"
-      },
-      {
-        "name": "Spiceworks"
-      },
-      {
-        "name": "Cacti"
-      },
-      {
-        "name": "SMB"
-      },
-      {
-        "name": "NFS"
-      },
-      {
-        "name": "Asterisk",
-        "logo": "asterisk"
-      },
-      {
-        "name": "SNEP"
-      },
-      {
-        "name": "Elastix"
-      },
-      {
-        "name": "Windows Server",
-        "logo": "windowsserver"
-      },
-      {
-        "name": "BIND9"
-      },
-      {
-        "name": "Postfix"
-      },
-      {
-        "name": "Roundcube"
-      },
-      {
-        "name": "Windows",
-        "logo": "windows"
-      },
-      {
-        "name": "Linux",
-        "logo": "linux"
-      },
-      {
-        "name": "Rancher",
-        "logo": "rancher"
-      },
-      {
-        "name": "Containers"
-      },
-      {
-        "name": "Cloud Computing"
-      },
-      {
-        "name": "Multi-Cloud"
-      },
-      {
-        "name": "PaaS"
-      },
-      {
-        "name": "Microsoft Excel",
-        "logo": "excel"
-      },
-      {
-        "name": "Networking"
-      }
-    ]
-  },
-  {
-    "id": "security",
-    "title": {
-      "en": "Security and privacy",
-      "pt-BR": "Segurança e privacidade"
-    },
-    "items": [
-      {
-        "name": "LGPD"
-      },
-      {
-        "name": "GDPR"
-      },
-      {
-        "name": "Data mapping"
-      },
-      {
-        "name": "Personal data disposal"
-      },
-      {
-        "name": "Privacy policy"
-      },
-      {
-        "name": "Terms of use"
-      },
-      {
-        "name": "SAST"
-      },
-      {
-        "name": "DAST"
-      },
-      {
-        "name": "SIEM"
-      },
-      {
-        "name": "WAF",
-        "logo": "aws-waf"
-      },
-      {
-        "name": "IDS/IPS"
-      },
-      {
-        "name": "IAM",
-        "logo": "aws-iam"
-      },
-      {
-        "name": "RBAC"
-      },
-      {
-        "name": "EDR"
-      },
-      {
-        "name": "XDR"
-      },
-      {
-        "name": "MDR"
-      },
-      {
-        "name": "DLP"
-      },
-      {
-        "name": "Vulnerability assessment and penetration testing"
-      },
-      {
-        "name": "SOAR"
-      },
-      {
-        "name": "Data privacy protocols"
-      },
-      {
-        "name": "Detective",
-        "logo": "aws-detective"
-      },
-      {
-        "name": "Certificate Manager",
-        "logo": "aws-acm"
-      },
-      {
-        "name": "Artifact",
-        "logo": "aws-artifact"
-      },
-      {
-        "name": "Network Firewall",
-        "logo": "aws-network-firewall"
-      },
-      {
-        "name": "Shield",
-        "logo": "aws-shield"
-      },
-      {
-        "name": "Cognito",
-        "logo": "aws-cognito"
-      },
-      {
-        "name": "Security Hub",
-        "logo": "aws-security-hub"
-      },
-      {
-        "name": "KMS",
-        "logo": "aws-kms"
-      },
-      {
-        "name": "GuardDuty",
-        "logo": "aws-guardduty"
-      },
-      {
-        "name": "Inspector",
-        "logo": "aws-inspector"
-      },
-      {
-        "name": "Macie",
-        "logo": "aws-macie"
-      },
-      {
-        "name": "OWASP Top Ten"
-      },
-      {
-        "name": "Active Directory"
-      },
-      {
-        "name": "pfSense",
-        "logo": "pfsense"
-      },
-      {
-        "name": "iptables"
-      },
-      {
-        "name": "OpenVPN",
-        "logo": "openvpn"
-      },
-      {
-        "name": "Information Security"
-      },
-      {
-        "name": "Cybersecurity"
-      },
-      {
-        "name": "Cloud Security"
-      },
-      {
-        "name": "Application Security"
-      },
-      {
-        "name": "Security Architecture"
-      },
-      {
-        "name": "Data Protection"
-      },
-      {
-        "name": "Compliance"
-      },
-      {
-        "name": "Identity and Access Management"
-      },
-      {
-        "name": "Electronic Security"
-      },
-      {
-        "name": "Access Control"
-      },
-      {
-        "name": "Firewalls"
-      }
-    ]
-  },
-  {
-    "id": "ai",
-    "title": {
-      "en": "Artificial intelligence",
-      "pt-BR": "Inteligência artificial"
-    },
-    "items": [
-      {
-        "name": "Spec-driven development"
-      },
-      {
-        "name": "Cursor",
-        "logo": "cursor"
-      },
-      {
-        "name": "Cursor Teams and Enterprise",
-        "logo": "cursor"
-      },
-      {
-        "name": "OpenAI (ChatGPT, Codex, API)",
-        "logo": "openai"
-      },
-      {
-        "name": "Anthropic (Claude, Claude Code, API)",
-        "logo": "anthropic"
-      },
-      {
-        "name": "xAI (Grok, Grok Bot, Grok Build)"
-      },
-      {
-        "name": "Kiro",
-        "logo": "kiro"
-      },
-      {
-        "name": "Kiro Crew",
-        "logo": "kiro"
-      },
-      {
-        "name": "Kiro CLI",
-        "logo": "kiro"
-      },
-      {
-        "name": "Kiro Bot",
-        "logo": "kiro"
-      },
-      {
-        "name": "Opus"
-      },
-      {
-        "name": "Luna"
-      },
-      {
-        "name": "Terra"
-      },
-      {
-        "name": "Sol"
-      },
-      {
-        "name": "Fable"
-      },
-      {
-        "name": "Nova Micro"
-      },
-      {
-        "name": "Model Context Protocol",
-        "logo": "modelcontextprotocol"
-      },
-      {
-        "name": "Amazon Nova Sonic",
-        "logo": "aws-nova"
-      },
-      {
-        "name": "Nova Sonic 2",
-        "logo": "aws-nova"
-      },
-      {
-        "name": "Small language and video models"
-      },
-      {
-        "name": "Multi-model code review"
-      },
-      {
-        "name": "Agentic workflows"
-      },
-      {
-        "name": "AI first"
-      },
-      {
-        "name": "Context engineering"
-      },
-      {
-        "name": "Prompt engineering"
-      },
-      {
-        "name": "Guardrails"
-      },
-      {
-        "name": "AI ethics"
-      },
-      {
-        "name": "Bias mitigation"
-      },
-      {
-        "name": "Knowledge engineering"
-      },
-      {
-        "name": "Predictive analysis"
-      },
-      {
-        "name": "Supervised learning"
-      },
-      {
-        "name": "Artificial Intelligence (AI)"
-      },
-      {
-        "name": "SageMaker",
-        "logo": "aws-sagemaker"
-      },
-      {
-        "name": "Inferentia"
-      },
-      {
-        "name": "SageMaker Studio",
-        "logo": "aws-sagemaker"
-      },
-      {
-        "name": "PyTorch on AWS",
-        "logo": "pytorch"
-      },
-      {
-        "name": "Rekognition",
-        "logo": "aws-rekognition"
-      },
-      {
-        "name": "Machine Learning"
-      },
-      {
-        "name": "Deep Learning"
-      },
-      {
-        "name": "Large Language Models"
-      },
-      {
-        "name": "MLOps"
-      },
-      {
-        "name": "Computer Vision"
-      },
-      {
-        "name": "Natural Language Processing"
-      },
-      {
-        "name": "Agentic AI"
-      },
-      {
-        "name": "Multi-Agent Systems"
-      }
-    ]
-  },
-  {
-    "id": "practice",
-    "title": {
-      "en": "Practices and the rest of the record",
-      "pt-BR": "Práticas e o resto do registro"
-    },
-    "items": [
-      {
-        "name": "FinOps"
-      },
-      {
-        "name": "Scrum",
-        "logo": "scrumalliance"
-      },
-      {
-        "name": "Kanban"
-      },
-      {
-        "name": "OKR"
-      },
-      {
-        "name": "KPI"
-      },
-      {
-        "name": "Solution architecture"
-      },
-      {
-        "name": "IT governance"
-      },
-      {
-        "name": "Change management"
-      },
-      {
-        "name": "AWS",
-        "logo": "aws"
-      },
-      {
-        "name": "VPN"
-      },
-      {
-        "name": "Backup"
-      },
-      {
-        "name": "Multithreading"
-      },
-      {
-        "name": "Parallel computing"
-      },
-      {
-        "name": "Memory management"
-      },
-      {
-        "name": "Distributed state"
-      },
-      {
-        "name": "Non-blocking asynchronous architectures"
-      },
-      {
-        "name": "Reactive programming"
-      },
-      {
-        "name": "Functional programming"
-      },
-      {
-        "name": "Horizontal scalability"
-      },
-      {
-        "name": "Services and microservices"
-      },
-      {
-        "name": "Monoliths"
-      },
-      {
-        "name": "TDD"
-      },
-      {
-        "name": "Unit, integration, and end-to-end tests"
-      },
-      {
-        "name": "Load tests"
-      },
-      {
-        "name": "Multi-region architecture"
-      },
-      {
-        "name": "SaaS"
-      },
-      {
-        "name": "Node.js",
-        "logo": "nodedotjs"
-      },
-      {
-        "name": "TCP"
-      },
-      {
-        "name": "UDP"
-      },
-      {
-        "name": "Jest",
-        "logo": "jest"
-      },
-      {
-        "name": "Mocha",
-        "logo": "mocha"
-      },
-      {
-        "name": "JUnit",
-        "logo": "junit5"
-      },
-      {
-        "name": "Cypress",
-        "logo": "cypress"
-      },
-      {
-        "name": "H.264"
-      },
-      {
-        "name": "H.265"
-      },
-      {
-        "name": "VP9"
-      },
-      {
-        "name": "AV1"
-      },
-      {
-        "name": "HLS"
-      },
-      {
-        "name": "Sonar",
-        "logo": "sonar"
-      },
-      {
-        "name": "Design patterns"
-      },
-      {
-        "name": "Microservices"
-      },
-      {
-        "name": "PHPUnit"
-      },
-      {
-        "name": "Git",
-        "logo": "git"
-      },
-      {
-        "name": "OpenCart"
-      },
-      {
-        "name": "Responsive design"
-      },
-      {
-        "name": "Adobe Photoshop",
-        "logo": "photoshop"
-      },
-      {
-        "name": "CorelDRAW",
-        "logo": "coreldraw"
-      },
-      {
-        "name": "Technology Management"
-      },
-      {
-        "name": "Engineering Management"
-      },
-      {
-        "name": "Technical Leadership"
-      },
-      {
-        "name": "Engineering Leadership"
-      },
-      {
-        "name": "Strategic Planning"
-      },
-      {
-        "name": "Product Management"
-      },
-      {
-        "name": "Project Management"
-      },
-      {
-        "name": "People Management"
-      },
-      {
-        "name": "Team Building"
-      },
-      {
-        "name": "Mentoring"
-      },
-      {
-        "name": "Talent Development"
-      },
-      {
-        "name": "Stakeholder Management"
-      },
-      {
-        "name": "Executive Communication"
-      },
-      {
-        "name": "Decision Making"
-      },
-      {
-        "name": "Critical Thinking"
-      },
-      {
-        "name": "Problem Solving"
-      },
-      {
-        "name": "Negotiation"
-      },
-      {
-        "name": "Roadmapping"
-      },
-      {
-        "name": "Financial Operations"
-      },
-      {
-        "name": "Cost Optimization"
-      },
-      {
-        "name": "Cloud Financial Management"
-      },
-      {
-        "name": "Budget Management"
-      },
-      {
-        "name": "Vendor Management"
-      },
-      {
-        "name": "Contract Negotiation"
-      },
-      {
-        "name": "Leadership"
-      },
-      {
-        "name": "Technical Vision"
-      },
-      {
-        "name": "Financial Analysis"
-      },
-      {
-        "name": "High Throughput"
-      },
-      {
-        "name": "SDLC"
-      },
-      {
-        "name": "Software Architecture"
-      },
-      {
-        "name": "System Architecture"
-      },
-      {
-        "name": "Enterprise Architecture"
-      },
-      {
-        "name": "Cloud Architecture"
-      },
-      {
-        "name": "System Design"
-      },
-      {
-        "name": "Distributed Systems"
-      },
-      {
-        "name": "Event-Driven Architecture"
-      },
-      {
-        "name": "Platform Engineering"
-      },
-      {
-        "name": "Site Reliability Engineering"
-      },
-      {
-        "name": "SRE"
-      },
-      {
-        "name": "Infrastructure as Code"
-      },
-      {
-        "name": "Observability"
-      },
-      {
-        "name": "Monitoring"
-      },
-      {
-        "name": "Incident Response"
-      },
-      {
-        "name": "High Availability"
-      },
-      {
-        "name": "Software Development"
-      },
-      {
-        "name": "Full-Stack Development"
-      },
-      {
-        "name": "Backend Development"
-      },
-      {
-        "name": "API Design"
-      },
-      {
-        "name": "Automation"
-      },
-      {
-        "name": "Video Streaming"
-      },
-      {
-        "name": "VoIP"
-      },
-      {
-        "name": "PropTech"
+        "name": "Cost and Usage Report",
+        "logo": "aws-cur"
       },
       {
-        "name": "Smart Buildings"
+        "name": "Elastic Beanstalk",
+        "logo": "aws-beanstalk"
       },
       {
-        "name": "Telecommunications"
+        "name": "MemoryDB for Redis",
+        "logo": "aws-memorydb"
       },
       {
-        "name": "Computer Networks"
+        "name": "Amazon Corretto",
+        "logo": "aws-corretto"
       },
       {
-        "name": "Overclocking"
+        "name": "MQTT",
+        "logo": "mqtt"
       }
     ]
   }
