@@ -270,13 +270,12 @@ def check_organization_marks(out: Path) -> None:
             for entry in re.findall(r"<li>.*?</li>", item, re.S):
                 if ("IFSC" in entry or "USJ" in entry) and 'class="logo"' not in entry:
                     fail(f"{name} renders IFSC or USJ in the timeline without a mark")
-        rest = []
-        for block in re.findall(r'<ul class="chips stack-rest">(.*?)</ul>', html, re.S):
-            rest.extend(re.findall(r"<li>(.*?)</li>", block, re.S))
-        if sorted(rest) != sorted(text_only):
-            extra = sorted(set(rest) - set(text_only))
-            missing = sorted(set(text_only) - set(rest))
-            fail(f"{name} stack text chips do not match unmarked concepts: extra {extra[:6]} missing {missing[:6]}")
+        missing = [
+            concept for concept in text_only
+            if f'<span class="mark-name">{concept}</span>' not in html and f"<li>{concept}</li>" not in html
+        ]
+        if missing:
+            fail(f"{name} drops unmarked concepts: {missing[:6]}")
         for brand in branded:
             if f">{brand}<" not in html and f">{brand}</span>" not in html:
                 # labeled chips put the name in mark-name

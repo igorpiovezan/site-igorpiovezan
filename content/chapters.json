@@ -1,18 +1,6 @@
 {
   "technologies": [
     {
-      "id": "aws",
-      "name": {
-        "en": "AWS",
-        "pt-BR": "AWS"
-      },
-      "line": {
-        "en": "Six times at re:Invent. Speaker at AWS Summit São Paulo. AWS Certified Cloud Practitioner. AWS Certified Database – Specialty. Amazon Bedrock and Amazon Nova Sonic in the production cases.",
-        "pt-BR": "Seis vezes no re:Invent. Palestrante no AWS Summit São Paulo. AWS Certified Cloud Practitioner. AWS Certified Database – Specialty. Amazon Bedrock e Amazon Nova Sonic nos casos em produção."
-      },
-      "logo": "aws"
-    },
-    {
       "id": "ai",
       "name": {
         "en": "AI and agents",
@@ -22,53 +10,32 @@
         "en": "AI-native platforms for 100+ tech professionals. Agents connected to cloud, repositories, CI/CD, observability, ticketing, and internal systems. Multi-model review on pull requests.",
         "pt-BR": "Plataformas AI-native para mais de 100 profissionais de tecnologia. Agentes conectados a nuvem, repositórios, CI/CD, observabilidade, chamados e sistemas internos. Revisão multimodelo em pull requests."
       },
-      "logo": "bedrock",
-      "marks": [
-        "anthropic",
-        "cursor",
-        "bedrock",
-        {"logo": "kiro", "name": "Kiro"},
-        {"logo": "kiro", "name": "Kiro Crew"},
-        {"logo": "kiro", "name": "Kiro CLI"}
-      ]
+      "marks": []
+    },
+    {
+      "id": "aws",
+      "name": {
+        "en": "AWS",
+        "pt-BR": "AWS"
+      },
+      "line": {
+        "en": "Six times at re:Invent. Speaker at AWS Summit São Paulo. AWS Certified Cloud Practitioner. AWS Certified Database – Specialty. Amazon Bedrock and Amazon Nova Sonic in the production cases.",
+        "pt-BR": "Seis vezes no re:Invent. Palestrante no AWS Summit São Paulo. AWS Certified Cloud Practitioner. AWS Certified Database – Specialty. Amazon Bedrock e Amazon Nova Sonic nos casos em produção."
+      },
+      "marks": [],
+      "logo": "aws"
     },
     {
       "id": "cloud",
       "name": {
-        "en": "Cloud",
-        "pt-BR": "Nuvem"
+        "en": "Cloud and infrastructure",
+        "pt-BR": "Nuvem e infraestrutura"
       },
       "line": {
-        "en": "More than 15 years in technology, from full-stack developer to CTO. FinOps on the same scorecard. Cost is an engineering metric.",
-        "pt-BR": "Mais de 15 anos em tecnologia, de desenvolvedor full-stack a CTO. FinOps no mesmo painel. Custo é métrica de engenharia."
+        "en": "AWS, Azure, and GCP, with OVH and the delivery tools around them. FinOps stays on the same scorecard.",
+        "pt-BR": "AWS, Azure e GCP, com a OVH e as ferramentas de entrega ao redor. FinOps fica no mesmo painel."
       },
-      "marks": [
-        "docker",
-        "kubernetes",
-        "terraform",
-        "grafana",
-        "prometheus",
-        "googlecloud",
-        "azure",
-        "nginx",
-        {"logo": "ovh", "name": "OVH"},
-        {"logo": "ibm", "name": "IBM Cloud"},
-        {"logo": "oci", "name": "OCI"}
-      ]
-    },
-    {
-      "id": "iot",
-      "name": {
-        "en": "IoT",
-        "pt-BR": "IoT"
-      },
-      "line": {
-        "en": "More than 2 million devices across security, smart home, and multimedia. Cloud video with bidirectional audio, alarm monitoring, and access control on the same platforms.",
-        "pt-BR": "Mais de 2 milhões de dispositivos de segurança, casa inteligente e multimídia. Vídeo em nuvem com áudio bidirecional, monitoramento de alarmes e controle de acesso nas mesmas plataformas."
-      },
-      "marks": [
-        {"logo": "mqtt", "name": "MQTT"}
-      ]
+      "marks": []
     },
     {
       "id": "data",
@@ -80,14 +47,67 @@
         "en": "MongoDB Certified DBA. Atlas Data Federation for event data at scale. Predictive models trained on billions of events.",
         "pt-BR": "MongoDB Certified DBA. Atlas Data Federation para eventos em escala. Modelos preditivos treinados em bilhões de eventos."
       },
-      "logo": "mongodb",
-      "marks": [
-        "mongodb",
-        "mysql",
-        "postgresql",
-        "redis",
-        "apachespark"
-      ]
+      "marks": []
+    },
+    {
+      "id": "iot",
+      "name": {
+        "en": "IoT",
+        "pt-BR": "IoT"
+      },
+      "line": {
+        "en": "More than 2 million devices across security, smart home, and multimedia. AWS IoT on the same platforms as alarm monitoring and access control.",
+        "pt-BR": "Mais de 2 milhões de dispositivos de segurança, casa inteligente e multimídia. AWS IoT nas mesmas plataformas de monitoramento de alarmes e controle de acesso."
+      },
+      "marks": []
+    },
+    {
+      "id": "security",
+      "name": {
+        "en": "Security and privacy",
+        "pt-BR": "Segurança e privacidade"
+      },
+      "line": {
+        "en": "LGPD and GDPR, application security, and the AWS security services used in production.",
+        "pt-BR": "LGPD e GDPR, segurança de aplicação e os serviços de segurança da AWS usados em produção."
+      },
+      "marks": []
+    },
+    {
+      "id": "languages",
+      "name": {
+        "en": "Languages",
+        "pt-BR": "Linguagens"
+      },
+      "line": {
+        "en": "The languages on the résumé, from the ones used to ship products to the ones used to run them.",
+        "pt-BR": "As linguagens do currículo, das que entregam produto às que operam a plataforma."
+      },
+      "marks": []
+    },
+    {
+      "id": "web",
+      "name": {
+        "en": "Web and mobile",
+        "pt-BR": "Web e mobile"
+      },
+      "line": {
+        "en": "Web and mobile products, from React and Spring to the stores they ship in.",
+        "pt-BR": "Produtos web e mobile, de React e Spring às lojas em que são publicados."
+      },
+      "marks": []
+    },
+    {
+      "id": "practice",
+      "name": {
+        "en": "Leadership and practice",
+        "pt-BR": "Liderança e prática"
+      },
+      "line": {
+        "en": "How the work is led: architecture, delivery, people, and cost.",
+        "pt-BR": "Como o trabalho é liderado: arquitetura, entrega, pessoas e custo."
+      },
+      "marks": []
     }
   ],
   "stages": [
