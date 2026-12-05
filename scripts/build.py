@@ -633,29 +633,25 @@ def tagline_list(bundle, lang: str) -> str:
     return f'<ul class="tagline" aria-label="{e(label)}">{lis}</ul>'
 
 
+def plain_chip(name: str) -> str:
+    return f'<span class="logo-chip"><span class="mark-name">{e(name)}</span></span>'
+
+
 def stack_block(bundle, assets, lang, items) -> str:
+    """One chip per résumé entry, in LinkedIn order. Nothing is dropped because another role already showed it."""
     if not items:
         return ""
     catalog = {}
     for group in bundle["stack"]:
         for item in group["items"]:
             catalog.setdefault(item["name"], item)
-    logos = []
-    texts = []
+    chips = []
     for name in items:
-        item = catalog.get(name)
-        chip = stack_chip(assets, item) if item else ""
-        if chip:
-            logos.append(chip)
-        else:
-            texts.append(f"<li>{e(name)}</li>")
-    body = ""
-    if logos:
-        body += f'<div class="stack-logos">{"".join(logos)}</div>'
-    if texts:
-        body += f'<ul class="chips">{"".join(texts)}</ul>'
+        source = dict(catalog.get(name) or {"name": name})
+        source["name"] = name
+        chips.append(stack_chip(assets, source) or plain_chip(name))
     label = ui(bundle, lang, "technologies")
-    return f'<p class="eyebrow">{e(label)}</p>{body}'
+    return f'<p class="eyebrow">{e(label)}</p><div class="stack-logos">{"".join(chips)}</div>'
 
 
 CHAPTER = {
@@ -678,6 +674,10 @@ GLYPHS = {
     "cloud": """<svg viewBox="0 0 400 280" fill="none" aria-hidden="true"><rect x="150" y="48" width="196" height="46" rx="8" stroke="currentColor" stroke-width="1.25"/><rect x="118" y="112" width="220" height="46" rx="8" stroke="currentColor" stroke-width="1.25"/><rect x="176" y="176" width="168" height="46" rx="8" stroke="currentColor" stroke-width="1.25"/></svg>""",
     "iot": """<svg viewBox="0 0 400 280" fill="none" aria-hidden="true"><circle cx="250" cy="140" r="78" stroke="currentColor" stroke-width="1.25"/><circle cx="250" cy="140" r="44" stroke="currentColor" stroke-width="1.25"/><circle cx="250" cy="140" r="4" fill="currentColor"/><circle cx="250" cy="62" r="3.5" fill="currentColor"/><circle cx="318" cy="176" r="3.5" fill="currentColor"/><circle cx="186" cy="186" r="3.5" fill="currentColor"/><circle cx="196" cy="86" r="3" fill="currentColor"/></svg>""",
     "data": """<svg viewBox="0 0 400 280" fill="none" aria-hidden="true"><path d="M70 214h270" stroke="currentColor" stroke-width="1.25"/><path d="M96 214V156M132 214V124M168 214V88M204 214V132M240 214V64M276 214V108M312 214V148" stroke="currentColor" stroke-width="1.5"/></svg>""",
+    "security": """<svg viewBox="0 0 400 280" fill="none" aria-hidden="true"><path d="M200 48l92 36v62c0 58-40 96-92 112-52-16-92-54-92-112V84z" stroke="currentColor" stroke-width="1.25"/><path d="M200 108v64" stroke="currentColor" stroke-width="1.25"/></svg>""",
+    "languages": """<svg viewBox="0 0 400 280" fill="none" aria-hidden="true"><path d="M150 84l-46 112M196 196L150 84M118 150h64M250 84h86M250 140h70M250 196h86" stroke="currentColor" stroke-width="1.25"/></svg>""",
+    "web": """<svg viewBox="0 0 400 280" fill="none" aria-hidden="true"><rect x="78" y="64" width="168" height="120" stroke="currentColor" stroke-width="1.25"/><path d="M78 92h168" stroke="currentColor" stroke-width="1.25"/><rect x="262" y="88" width="64" height="112" rx="8" stroke="currentColor" stroke-width="1.25"/></svg>""",
+    "practice": """<svg viewBox="0 0 400 280" fill="none" aria-hidden="true"><circle cx="200" cy="108" r="22" stroke="currentColor" stroke-width="1.25"/><path d="M156 196c8-32 80-32 88 0" stroke="currentColor" stroke-width="1.25"/><circle cx="128" cy="124" r="14" stroke="currentColor" stroke-width="1.25"/><circle cx="272" cy="124" r="14" stroke="currentColor" stroke-width="1.25"/></svg>""",
 }
 
 
@@ -735,8 +735,9 @@ def resolve_stage(bundle, stage, lang: str) -> dict:
 
 def validate_chapters(chapters: dict) -> None:
     techs = chapters.get("technologies") or []
-    if [item.get("id") for item in techs] != ["ai", "aws", "cloud", "data", "iot"]:
-        raise SystemExit("technology chapters must stay AI, AWS, cloud, data, IoT")
+    expected = ["ai", "aws", "cloud", "data", "iot", "security", "languages", "web", "practice"]
+    if [item.get("id") for item in techs] != expected:
+        raise SystemExit("technology chapters must stay in the nine theme boxes")
     for item in techs:
         if item["id"] not in GLYPHS:
             raise SystemExit(f"missing glyph for {item['id']}")
@@ -863,6 +864,32 @@ STACK_LOGOS = {
     "Sol": "openai",
     "Fable": "anthropic",
     "Nova Micro": "aws-nova",
+    "Grok": "xai",
+    "Spark": "apachespark",
+    "Hive": "apachehive",
+    "Apache Hive": "apachehive",
+    "SageMaker": "aws-sagemaker",
+    "SageMaker Studio": "aws-sagemaker",
+    "PyTorch on AWS": "pytorch",
+    "Rekognition": "aws-rekognition",
+    "DevOps Guru for RDS": "aws-devops-guru",
+    "S3 Glacier Instant Retrieval": "aws-glacier",
+    "EBS Snapshot Archive": "aws-ebs",
+    "FSx": "aws",
+    "Management Console": "aws",
+    "Management Console Mobile": "aws",
+    "Zend Framework": "zend",
+    "jQuery Mobile": "jquery",
+    "jQuery UI": "jquery",
+    "PHP CLI": "php",
+    "HipHop": "hhvm",
+    "Windows Server DNS": "windowsserver",
+    "Aurora MySQL": "aws-aurora",
+    "Aurora Postgres": "aws-aurora",
+    "Aurora Postgres Babelfish": "aws-aurora",
+    "AWS Athena": "aws-athena",
+    "HLS": "icon-play",
+    "Apache Samza": "samza",
     "Drogon": "drogon",
     "Inferentia": "aws-neuron",
     "PHPUnit": "phpunit",
@@ -1105,23 +1132,26 @@ def extra_logo_ids(blob: str) -> list[str]:
 
 
 def validate_stack(bundle) -> None:
-    expected = []
-    for role in bundle["experience"]["roles"]:
-        expected.extend(role.get("technologies") or [])
-    shown = [item["name"] for group in bundle["stack"] for item in group["items"]]
-    if len(shown) != len(set(shown)):
-        raise SystemExit("technology catalog has duplicate names")
-    missing = sorted(set(expected) - set(shown))
-    if missing:
-        raise SystemExit(f"technology catalog is missing record items: {missing[:8]}")
+    """The same technology may appear in every group it belongs to. Role lists are separate."""
+    expected = ["ai", "aws", "cloud", "data", "iot", "security", "languages", "web", "practice"]
+    if [group["id"] for group in bundle["stack"]] != expected:
+        raise SystemExit("stack groups must follow the nine theme boxes")
+    for group in bundle["stack"]:
+        if not group["items"]:
+            raise SystemExit(f"empty technology group: {group['id']}")
 
 
-# Catalog groups that repeat a technology chapter. One heading keeps both.
+# Every theme box is a chapter card. Nothing is repeated as a second heading.
 MERGED_STACK_GROUPS = {
-    "aws": "aws",
     "ai": "ai",
+    "aws": "aws",
+    "cloud": "cloud",
     "data": "data",
     "iot": "iot",
+    "security": "security",
+    "languages": "languages",
+    "web": "web",
+    "practice": "practice",
 }
 
 
@@ -1143,8 +1173,7 @@ def mark_visible_name(assets, item) -> str:
 
 def stack_group_body(assets, group: dict, leading: list | None = None) -> str:
     """Dedupe only inside this group. The same name may also appear in another group."""
-    logos = list(leading or [])
-    texts = []
+    chips = list(leading or [])
     seen = set()
     for item in group["items"]:
         key = canon_name(item["name"])
@@ -1152,13 +1181,14 @@ def stack_group_body(assets, group: dict, leading: list | None = None) -> str:
             continue
         seen.add(key)
         chip = stack_chip(assets, item)
-        if chip:
-            logos.append(chip)
-        else:
-            texts.append(f"<li>{e(item['name'])}</li>")
-    logo_html = f'<div class="stack-logos">{"".join(logos)}</div>' if logos else ""
-    text_html = f'<ul class="chips stack-rest">{"".join(texts)}</ul>' if texts else ""
-    return logo_html + text_html
+        if group["id"] == "practice" and chip:
+            logo_id = (stack_logo_ids(item) or [""])[0]
+            if logo_id and not str(logo_id).startswith("icon-") and logo_id != "finops":
+                chip = ""
+        chips.append(chip or plain_chip(item["name"]))
+    if not chips:
+        return ""
+    return f'<div class="stack-logos">{"".join(chips)}</div>'
 
 
 def render_stack_catalog(bundle, lang, assets) -> str:
