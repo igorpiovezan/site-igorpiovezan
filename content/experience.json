@@ -337,7 +337,6 @@
         "Talent Development",
         "Technological innovation",
         "Risk management",
-        "Compliance",
         "Information Security",
         "Sustainability",
         "Digital transformation",
@@ -684,8 +683,7 @@
         "AWS Athena",
         "PrestoDB",
         "Apache Cassandra",
-        "Datomic",
-        "Prometheus"
+        "Datomic"
       ]
     },
     {
@@ -765,8 +763,6 @@
         "Polymer",
         "React",
         "CoffeeScript",
-        "Sass",
-        "Less",
         "PHP",
         "Java EE",
         "Object-oriented PHP",
@@ -791,7 +787,6 @@
         "OpenCart",
         "Responsive design",
         "Ionic",
-        "AngularJS",
         "Apache Cordova",
         "PHP CLI",
         "Database modeling",

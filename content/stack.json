@@ -7,10 +7,6 @@
     },
     "items": [
       {
-        "name": "Amazon Bedrock",
-        "logo": "bedrock"
-      },
-      {
         "name": "Large Language Models"
       },
       {
@@ -131,16 +127,7 @@
         "name": "Machine Learning"
       },
       {
-        "name": "Deep Learning"
-      },
-      {
-        "name": "MLOps"
-      },
-      {
         "name": "Computer Vision"
-      },
-      {
-        "name": "Natural Language Processing"
       },
       {
         "name": "Opus"
@@ -749,10 +736,6 @@
       },
       {
         "name": "Backup"
-      },
-      {
-        "name": "Microsoft Excel",
-        "logo": "excel"
       }
     ]
   },
@@ -955,10 +938,6 @@
     },
     "items": [
       {
-        "name": "MQTT",
-        "logo": "mqtt"
-      },
-      {
         "name": "AWS IoT",
         "logo": "aws-iot"
       }
@@ -1114,9 +1093,6 @@
       },
       {
         "name": "Information Security"
-      },
-      {
-        "name": "Cybersecurity"
       },
       {
         "name": "Application Security"
@@ -1541,9 +1517,6 @@
         "name": "Team Building"
       },
       {
-        "name": "Mentoring"
-      },
-      {
         "name": "Talent Development"
       },
       {
@@ -1592,13 +1565,7 @@
         "name": "Negotiation"
       },
       {
-        "name": "Contract Negotiation"
-      },
-      {
         "name": "Vendor Management"
-      },
-      {
-        "name": "Executive Communication"
       },
       {
         "name": "Technical Vision"
@@ -1634,9 +1601,6 @@
         "name": "Site Reliability Engineering"
       },
       {
-        "name": "SRE"
-      },
-      {
         "name": "Infrastructure as Code"
       },
       {
@@ -1649,13 +1613,7 @@
         "name": "Incident Response"
       },
       {
-        "name": "High Availability"
-      },
-      {
         "name": "Full-Stack Development"
-      },
-      {
-        "name": "Backend Development"
       },
       {
         "name": "API Design"
@@ -1694,16 +1652,7 @@
         "name": "Telecommunications"
       },
       {
-        "name": "PropTech"
-      },
-      {
-        "name": "Smart Buildings"
-      },
-      {
         "name": "Computer Networks"
-      },
-      {
-        "name": "Video Streaming"
       },
       {
         "name": "Overclocking"
@@ -1761,6 +1710,10 @@
       },
       {
         "name": "Responsive design"
+      },
+      {
+        "name": "Microsoft Excel",
+        "logo": "excel"
       }
     ]
   }

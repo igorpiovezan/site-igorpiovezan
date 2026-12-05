@@ -56,8 +56,8 @@
         "pt-BR": "IoT"
       },
       "line": {
-        "en": "More than 2 million devices across security, smart home, and multimedia. MQTT and AWS IoT on the same platforms as alarm monitoring and access control.",
-        "pt-BR": "Mais de 2 milhões de dispositivos de segurança, casa inteligente e multimídia. MQTT e AWS IoT nas mesmas plataformas de monitoramento de alarmes e controle de acesso."
+        "en": "More than 2 million devices across security, smart home, and multimedia. AWS IoT on the same platforms as alarm monitoring and access control.",
+        "pt-BR": "Mais de 2 milhões de dispositivos de segurança, casa inteligente e multimídia. AWS IoT nas mesmas plataformas de monitoramento de alarmes e controle de acesso."
       },
       "marks": []
     },
