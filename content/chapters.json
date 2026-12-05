@@ -11,23 +11,7 @@
         "pt-BR": "Plataformas AI-native para mais de 100 profissionais de tecnologia. Agentes conectados a nuvem, repositórios, CI/CD, observabilidade, chamados e sistemas internos. Revisão multimodelo em pull requests."
       },
       "logo": "bedrock",
-      "marks": [
-        "cursor",
-        "anthropic",
-        {
-          "logo": "kiro",
-          "name": "Kiro"
-        },
-        {
-          "logo": "kiro",
-          "name": "Kiro Crew"
-        },
-        {
-          "logo": "kiro",
-          "name": "Kiro CLI"
-        },
-        "bedrock"
-      ]
+      "marks": []
     },
     {
       "id": "aws",
@@ -54,16 +38,27 @@
       },
       "marks": [
         {
+          "logo": "aws",
+          "name": "AWS"
+        },
+        {
+          "logo": "azure",
+          "name": "Azure"
+        },
+        {
+          "logo": "googlecloud",
+          "name": "GCP"
+        },
+        {
           "logo": "ovh",
           "name": "OVH"
         },
-        "grafana",
         "kubernetes",
         "docker",
         "terraform",
+        "grafana",
         "prometheus",
         "nginx",
-        "azure",
         {
           "logo": "oci",
           "name": "OCI"
@@ -71,8 +66,7 @@
         {
           "logo": "ibm",
           "name": "IBM Cloud"
-        },
-        "googlecloud"
+        }
       ]
     },
     {
@@ -104,12 +98,7 @@
         "en": "More than 2 million devices across security, smart home, and multimedia. Cloud video with bidirectional audio, alarm monitoring, and access control on the same platforms.",
         "pt-BR": "Mais de 2 milhões de dispositivos de segurança, casa inteligente e multimídia. Vídeo em nuvem com áudio bidirecional, monitoramento de alarmes e controle de acesso nas mesmas plataformas."
       },
-      "marks": [
-        {
-          "logo": "mqtt",
-          "name": "MQTT"
-        }
-      ]
+      "marks": []
     }
   ],
   "stages": [

@@ -7,34 +7,42 @@
     },
     "items": [
       {
-        "name": "Artificial Intelligence (AI)"
+        "name": "Amazon Bedrock",
+        "logo": "bedrock"
       },
       {
-        "name": "AI first"
+        "name": "Large Language Models"
       },
       {
         "name": "Spec-driven development"
       },
       {
-        "name": "Opus"
+        "name": "Agentic AI"
       },
       {
-        "name": "Luna"
+        "name": "Multi-Agent Systems"
       },
       {
-        "name": "Terra"
-      },
-      {
-        "name": "Sol"
-      },
-      {
-        "name": "Fable"
-      },
-      {
-        "name": "Nova Micro"
+        "name": "Agentic workflows"
       },
       {
         "name": "xAI (Grok, Grok Bot, Grok Build)"
+      },
+      {
+        "name": "Kiro",
+        "logo": "kiro"
+      },
+      {
+        "name": "Kiro Crew",
+        "logo": "kiro"
+      },
+      {
+        "name": "Kiro CLI",
+        "logo": "kiro"
+      },
+      {
+        "name": "Kiro Bot",
+        "logo": "kiro"
       },
       {
         "name": "Cursor",
@@ -53,20 +61,14 @@
         "logo": "anthropic"
       },
       {
-        "name": "Kiro",
-        "logo": "kiro"
+        "name": "Model Context Protocol",
+        "logo": "modelcontextprotocol"
       },
       {
-        "name": "Kiro Bot",
-        "logo": "kiro"
+        "name": "Artificial Intelligence (AI)"
       },
       {
-        "name": "Kiro Crew",
-        "logo": "kiro"
-      },
-      {
-        "name": "Kiro CLI",
-        "logo": "kiro"
+        "name": "AI first"
       },
       {
         "name": "Nova Sonic 2",
@@ -80,10 +82,6 @@
       },
       {
         "name": "Knowledge engineering"
-      },
-      {
-        "name": "Model Context Protocol",
-        "logo": "modelcontextprotocol"
       },
       {
         "name": "Guardrails"
@@ -130,16 +128,10 @@
         "name": "Multi-model code review"
       },
       {
-        "name": "Agentic workflows"
-      },
-      {
         "name": "Machine Learning"
       },
       {
         "name": "Deep Learning"
-      },
-      {
-        "name": "Large Language Models"
       },
       {
         "name": "MLOps"
@@ -151,10 +143,22 @@
         "name": "Natural Language Processing"
       },
       {
-        "name": "Agentic AI"
+        "name": "Opus"
       },
       {
-        "name": "Multi-Agent Systems"
+        "name": "Luna"
+      },
+      {
+        "name": "Terra"
+      },
+      {
+        "name": "Sol"
+      },
+      {
+        "name": "Fable"
+      },
+      {
+        "name": "Nova Micro"
       }
     ]
   },
@@ -169,14 +173,7 @@
         "name": "Technology Management"
       },
       {
-        "name": "AWS",
-        "logo": "aws"
-      },
-      {
         "name": "Microservices"
-      },
-      {
-        "name": "Services and microservices"
       },
       {
         "name": "Software Development"
@@ -204,10 +201,6 @@
       },
       {
         "name": "Financial Analysis"
-      },
-      {
-        "name": "Node.js",
-        "logo": "nodedotjs"
       },
       {
         "name": "People Management"
@@ -273,8 +266,7 @@
         "name": "KPI"
       },
       {
-        "name": "Scrum",
-        "logo": "scrumalliance"
+        "name": "Scrum"
       },
       {
         "name": "Kanban"
@@ -298,12 +290,6 @@
         "name": "Site Reliability Engineering"
       },
       {
-        "name": "VPN"
-      },
-      {
-        "name": "Backup"
-      },
-      {
         "name": "Multithreading"
       },
       {
@@ -325,60 +311,7 @@
         "name": "SaaS"
       },
       {
-        "name": "TCP"
-      },
-      {
-        "name": "UDP"
-      },
-      {
-        "name": "Jest",
-        "logo": "jest"
-      },
-      {
-        "name": "Mocha",
-        "logo": "mocha"
-      },
-      {
-        "name": "JUnit",
-        "logo": "junit5"
-      },
-      {
-        "name": "Cypress",
-        "logo": "cypress"
-      },
-      {
-        "name": "VP9"
-      },
-      {
-        "name": "AV1"
-      },
-      {
-        "name": "HLS"
-      },
-      {
-        "name": "Sonar",
-        "logo": "sonar"
-      },
-      {
         "name": "Design patterns"
-      },
-      {
-        "name": "PHPUnit"
-      },
-      {
-        "name": "Git",
-        "logo": "git"
-      },
-      {
-        "name": "OpenCart"
-      },
-      {
-        "name": "Adobe Photoshop",
-        "logo": "photoshop"
-      },
-      {
-        "name": "CorelDRAW",
-        "logo": "coreldraw"
       },
       {
         "name": "Distributed state"
@@ -397,12 +330,6 @@
       },
       {
         "name": "Load tests"
-      },
-      {
-        "name": "H.264"
-      },
-      {
-        "name": "H.265"
       },
       {
         "name": "Responsive design"
@@ -484,6 +411,15 @@
       },
       {
         "name": "Computer Networks"
+      },
+      {
+        "name": "Cloud Computing"
+      },
+      {
+        "name": "DevOps"
+      },
+      {
+        "name": "CI/CD"
       }
     ]
   },
@@ -668,15 +604,8 @@
         "logo": "windowsserver"
       },
       {
-        "name": "Cloud Computing"
-      },
-      {
         "name": "OVH",
         "logo": "ovh"
-      },
-      {
-        "name": "Microsoft Excel",
-        "logo": "excel"
       },
       {
         "name": "Puppet",
@@ -693,12 +622,6 @@
       {
         "name": "Grafana",
         "logo": "grafana"
-      },
-      {
-        "name": "DevOps"
-      },
-      {
-        "name": "CI/CD"
       },
       {
         "name": "Kubernetes",
@@ -727,6 +650,10 @@
       {
         "name": "GCP",
         "logo": "googlecloud"
+      },
+      {
+        "name": "AWS",
+        "logo": "aws"
       },
       {
         "name": "Azure",
@@ -838,6 +765,16 @@
       },
       {
         "name": "PaaS"
+      },
+      {
+        "name": "VPN"
+      },
+      {
+        "name": "Backup"
+      },
+      {
+        "name": "Microsoft Excel",
+        "logo": "excel"
       }
     ]
   },
@@ -1137,6 +1074,69 @@
       {
         "name": "Zend Framework 2",
         "logo": "zend"
+      },
+      {
+        "name": "Node.js",
+        "logo": "nodedotjs"
+      },
+      {
+        "name": "TCP"
+      },
+      {
+        "name": "UDP"
+      },
+      {
+        "name": "Jest",
+        "logo": "jest"
+      },
+      {
+        "name": "Mocha",
+        "logo": "mocha"
+      },
+      {
+        "name": "JUnit",
+        "logo": "junit5"
+      },
+      {
+        "name": "Cypress",
+        "logo": "cypress"
+      },
+      {
+        "name": "VP9"
+      },
+      {
+        "name": "AV1"
+      },
+      {
+        "name": "HLS"
+      },
+      {
+        "name": "Sonar",
+        "logo": "sonar"
+      },
+      {
+        "name": "PHPUnit"
+      },
+      {
+        "name": "Git",
+        "logo": "git"
+      },
+      {
+        "name": "OpenCart"
+      },
+      {
+        "name": "Adobe Photoshop",
+        "logo": "photoshop"
+      },
+      {
+        "name": "CorelDRAW",
+        "logo": "coreldraw"
+      },
+      {
+        "name": "H.264"
+      },
+      {
+        "name": "H.265"
       }
     ]
   },
@@ -1177,9 +1177,6 @@
         "name": "Microsoft SQL Server"
       },
       {
-        "name": "SQL Server"
-      },
-      {
         "name": "Redis",
         "logo": "redis"
       },
@@ -1200,10 +1197,6 @@
       },
       {
         "name": "Athena",
-        "logo": "aws-athena"
-      },
-      {
-        "name": "Amazon Athena",
         "logo": "aws-athena"
       },
       {
@@ -1270,10 +1263,6 @@
         "logo": "aws-glacier"
       },
       {
-        "name": "Spark",
-        "logo": "apachespark"
-      },
-      {
         "name": "Spark Streaming",
         "logo": "apachespark"
       },
@@ -1294,10 +1283,6 @@
         "name": "Data analytics"
       },
       {
-        "name": "Apache Hive",
-        "logo": "apachehive"
-      },
-      {
         "name": "Power BI"
       },
       {
@@ -1307,10 +1292,6 @@
       {
         "name": "SQLite",
         "logo": "sqlite"
-      },
-      {
-        "name": "Amazon Aurora",
-        "logo": "aws-aurora"
       },
       {
         "name": "Memcached"
@@ -1564,10 +1545,23 @@
       {
         "name": "Amazon Corretto",
         "logo": "aws-corretto"
-      },
+      }
+    ]
+  },
+  {
+    "id": "iot",
+    "title": {
+      "en": "IoT",
+      "pt-BR": "IoT"
+    },
+    "items": [
       {
         "name": "MQTT",
         "logo": "mqtt"
+      },
+      {
+        "name": "AWS IoT",
+        "logo": "aws-iot"
       }
     ]
   }

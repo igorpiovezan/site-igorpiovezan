@@ -1121,6 +1121,7 @@ MERGED_STACK_GROUPS = {
     "aws": "aws",
     "ai": "ai",
     "data": "data",
+    "iot": "iot",
 }
 
 
@@ -1140,9 +1141,11 @@ def mark_visible_name(assets, item) -> str:
     return (logo or {}).get("name") or str(item or "")
 
 
-def stack_group_body(assets, group: dict, seen: set, leading: list | None = None) -> str:
+def stack_group_body(assets, group: dict, leading: list | None = None) -> str:
+    """Dedupe only inside this group. The same name may also appear in another group."""
     logos = list(leading or [])
     texts = []
+    seen = set()
     for item in group["items"]:
         key = canon_name(item["name"])
         if key in seen:
@@ -1158,12 +1161,12 @@ def stack_group_body(assets, group: dict, seen: set, leading: list | None = None
     return logo_html + text_html
 
 
-def render_stack_catalog(bundle, lang, assets, seen: set) -> str:
+def render_stack_catalog(bundle, lang, assets) -> str:
     groups = []
     for group in bundle["stack"]:
         if group["id"] in MERGED_STACK_GROUPS:
             continue
-        body = stack_group_body(assets, group, seen)
+        body = stack_group_body(assets, group)
         if not body:
             continue
         groups.append(
@@ -1172,8 +1175,9 @@ def render_stack_catalog(bundle, lang, assets, seen: set) -> str:
     return "".join(groups)
 
 
-def mark_row(assets, ids, class_name: str, seen: set) -> str:
+def mark_row(assets, ids, class_name: str) -> str:
     chips = []
+    seen = set()
     for item in ids or []:
         key = canon_name(mark_visible_name(assets, item))
         if not key or key in seen:
@@ -1323,7 +1327,6 @@ def render_photo(photo, lang: str) -> str:
 
 def render_technologies(bundle, lang, assets) -> str:
     groups = {group["id"]: group for group in bundle["stack"]}
-    seen = set()
     cards = []
     for index, item in enumerate(bundle["chapters"]["technologies"], start=1):
         wide = " tech-card-wide" if index == 1 else ""
@@ -1331,12 +1334,14 @@ def render_technologies(bundle, lang, assets) -> str:
         catalog = groups.get(item["id"]) if item["id"] in MERGED_STACK_GROUPS else None
         catalog_names = {canon_name(entry["name"]) for entry in (catalog or {}).get("items") or []}
         visible_marks = []
+        seen_here = set()
         for mark in marks:
             key = canon_name(mark_visible_name(assets, mark))
-            if not key or key in seen or key in catalog_names:
+            if not key or key in seen_here or key in catalog_names:
                 continue
+            seen_here.add(key)
             visible_marks.append(mark)
-        row = mark_row(assets, visible_marks, "tech-marks", seen) if visible_marks else ""
+        row = mark_row(assets, visible_marks, "tech-marks") if visible_marks else ""
         if row:
             art = ""
             extra = row
@@ -1348,7 +1353,7 @@ def render_technologies(bundle, lang, assets) -> str:
             art = f'<div class="tech-art">{GLYPHS[item["id"]]}</div>'
             extra = ""
         if catalog:
-            extra += stack_group_body(assets, catalog, seen)
+            extra += stack_group_body(assets, catalog)
             wide += " has-catalog"
         cards.append(
             f'<article class="tech-card reveal{wide}">'
@@ -1364,7 +1369,7 @@ def render_technologies(bundle, lang, assets) -> str:
         f'{h2(CHAPTER["technologies"], ui(bundle, lang, "technologiesTitle"))}'
         f'<p class="lede reveal">{e(ui(bundle, lang, "technologiesLead"))}</p>'
         f'<div class="tech-grid">{"".join(cards)}</div>'
-        f"{render_stack_catalog(bundle, lang, assets, seen)}"
+        f"{render_stack_catalog(bundle, lang, assets)}"
         "</div></section>"
     )
 
