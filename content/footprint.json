@@ -1,42 +1,16 @@
 {
   "press": [
     {
-      "outlet": "Portal Security Brasil",
-      "date": "2026-06-02",
-      "url": "https://revistasecurity.com.br/segware-celebra-25-anos-com-inovacao-em-portaria-remota-e-analitico-de-video-guiados-por-ia/",
+      "outlet": "RealCloud",
+      "date": "2025",
+      "url": "https://www.realcloud.ai/case-segware",
       "title": {
-        "en": "Segware at Exposec 2026, on remote concierge and video analytics",
-        "pt-BR": "Segware na Exposec 2026, sobre portaria remota e analítico de vídeo"
+        "en": "SIGMA AI on Amazon Bedrock",
+        "pt-BR": "SIGMA AI no Amazon Bedrock"
       },
       "summary": {
-        "en": "Portal Security Brasil quotes the CTO on Segware Access Concierge and video analytics. The booth photograph is in the public gallery.",
-        "pt-BR": "O Portal Security Brasil cita o CTO sobre o Segware Access Concierge e o analítico de vídeo. A fotografia do estande está na galeria pública."
-      }
-    },
-    {
-      "outlet": "TI Inside",
-      "date": "2025-07-31",
-      "url": "https://tiinside.com.br/31/07/2025/segware-reduz-tempo-de-resposta-em-50-com-ia-generativa/",
-      "title": {
-        "en": "Segware cuts response time by 50% with generative AI",
-        "pt-BR": "Segware reduz o tempo de resposta em 50% com IA generativa"
-      },
-      "summary": {
-        "en": "TI Inside reports the generative-AI work and quotes Igor Piovezan.",
-        "pt-BR": "A TI Inside cobre o trabalho de IA generativa e cita Igor Piovezan."
-      }
-    },
-    {
-      "outlet": "IT Forum",
-      "date": "2025-07-28",
-      "url": "https://itforum.com.br/noticias/segware-ia-generativa-operadores/",
-      "title": {
-        "en": "Segware uses generative AI for monitoring operators",
-        "pt-BR": "Segware usa IA generativa para os operadores"
-      },
-      "summary": {
-        "en": "IT Forum quotes Igor Piovezan, then technology manager, on shorter operator response times.",
-        "pt-BR": "O IT Forum cita Igor Piovezan, então gerente de tecnologia, sobre o menor tempo de resposta dos operadores."
+        "en": "Case study of Segware SIGMA AI with RealCloud. The quote is from Igor Piovezan, then technology manager.",
+        "pt-BR": "Case do SIGMA AI da Segware com a RealCloud. A citação é de Igor Piovezan, então gerente de tecnologia."
       }
     },
     {
@@ -79,16 +53,29 @@
       }
     },
     {
-      "outlet": "RealCloud",
-      "date": "2025",
-      "url": "https://www.realcloud.ai/case-segware",
+      "outlet": "TI Inside",
+      "date": "2025-07-31",
+      "url": "https://tiinside.com.br/31/07/2025/segware-reduz-tempo-de-resposta-em-50-com-ia-generativa/",
       "title": {
-        "en": "SIGMA AI on Amazon Bedrock",
-        "pt-BR": "SIGMA AI no Amazon Bedrock"
+        "en": "Segware cuts response time by 50% with generative AI",
+        "pt-BR": "Segware reduz o tempo de resposta em 50% com IA generativa"
       },
       "summary": {
-        "en": "Case study of Segware SIGMA AI with RealCloud. The quote is from Igor Piovezan, then technology manager.",
-        "pt-BR": "Case do SIGMA AI da Segware com a RealCloud. A citação é de Igor Piovezan, então gerente de tecnologia."
+        "en": "TI Inside reports the generative-AI work and quotes Igor Piovezan.",
+        "pt-BR": "A TI Inside cobre o trabalho de IA generativa e cita Igor Piovezan."
+      }
+    },
+    {
+      "outlet": "IT Forum",
+      "date": "2025-07-28",
+      "url": "https://itforum.com.br/noticias/segware-ia-generativa-operadores/",
+      "title": {
+        "en": "Segware uses generative AI for monitoring operators",
+        "pt-BR": "Segware usa IA generativa para os operadores"
+      },
+      "summary": {
+        "en": "IT Forum quotes Igor Piovezan, then technology manager, on shorter operator response times.",
+        "pt-BR": "O IT Forum cita Igor Piovezan, então gerente de tecnologia, sobre o menor tempo de resposta dos operadores."
       }
     },
     {
@@ -102,6 +89,19 @@
       "summary": {
         "en": "Quoted as a Segware software specialist on Atlas Data Federation and the MongoDB query language.",
         "pt-BR": "Citado como especialista de software da Segware sobre Atlas Data Federation e a linguagem de consulta da MongoDB."
+      }
+    },
+    {
+      "outlet": "Portal Security Brasil",
+      "date": "2026-06-02",
+      "url": "https://revistasecurity.com.br/segware-celebra-25-anos-com-inovacao-em-portaria-remota-e-analitico-de-video-guiados-por-ia/",
+      "title": {
+        "en": "Segware at Exposec 2026, on remote concierge and video analytics",
+        "pt-BR": "Segware na Exposec 2026, sobre portaria remota e analítico de vídeo"
+      },
+      "summary": {
+        "en": "Portal Security Brasil quotes the CTO on Segware Access Concierge and video analytics. The booth photograph is in the public gallery.",
+        "pt-BR": "O Portal Security Brasil cita o CTO sobre o Segware Access Concierge e o analítico de vídeo. A fotografia do estande está na galeria pública."
       }
     }
   ],
@@ -135,18 +135,6 @@
       ]
     },
     {
-      "date": "2026-07-21",
-      "url": "https://www.youtube.com/watch?v=TYpIwKSLiRE",
-      "title": {
-        "en": "25 years of electronic security: AI, automation, and monitoring centers",
-        "pt-BR": "25 anos de segurança eletrônica: IA, automações e centrais"
-      },
-      "summary": {
-        "en": "Segware company video. YouTube lists the publish date as 21 July 2026. The video description names him Diretor de Produto.",
-        "pt-BR": "Vídeo da empresa. O YouTube registra a publicação em 21 de julho de 2026. A descrição do vídeo o cita como diretor de produto."
-      }
-    },
-    {
       "date": "2024-09",
       "url": "https://www.youtube.com/watch?v=yrm7_OIMaY8",
       "title": {
@@ -157,23 +145,35 @@
         "en": "Interview with Igor Piovezan of Segware at ISC Brasil 2024.",
         "pt-BR": "Entrevista com Igor Piovezan, da Segware, na ISC Brasil 2024."
       }
+    },
+    {
+      "date": "2026-07-21",
+      "url": "https://www.youtube.com/watch?v=TYpIwKSLiRE",
+      "title": {
+        "en": "25 years of electronic security: AI, automation, and monitoring centers",
+        "pt-BR": "25 anos de segurança eletrônica: IA, automações e centrais"
+      },
+      "summary": {
+        "en": "Segware company video. YouTube lists the publish date as 21 July 2026. The video description names him Diretor de Produto.",
+        "pt-BR": "Vídeo da empresa. O YouTube registra a publicação em 21 de julho de 2026. A descrição do vídeo o cita como diretor de produto."
+      }
     }
   ],
   "credentials": [
-    {
-      "issuer": "Credly",
-      "url": "https://www.credly.com/badges/74584c30-2541-4bd1-9872-9f9a268094a5",
-      "title": {
-        "en": "AWS Certified Cloud Practitioner",
-        "pt-BR": "AWS Certified Cloud Practitioner"
-      }
-    },
     {
       "issuer": "Credly",
       "url": "https://www.credly.com/badges/2e9b834e-0d50-4543-af3a-1e5b232c81af",
       "title": {
         "en": "AWS Certified Database – Specialty",
         "pt-BR": "AWS Certified Database – Specialty"
+      }
+    },
+    {
+      "issuer": "Credly",
+      "url": "https://www.credly.com/badges/74584c30-2541-4bd1-9872-9f9a268094a5",
+      "title": {
+        "en": "AWS Certified Cloud Practitioner",
+        "pt-BR": "AWS Certified Cloud Practitioner"
       }
     },
     {
@@ -194,33 +194,6 @@
     }
   ],
   "milestones": [
-    {
-      "when": {
-        "en": "2010–2014",
-        "pt-BR": "2010–2014"
-      },
-      "title": {
-        "en": "IFSC, telecommunications",
-        "pt-BR": "IFSC, telecomunicações"
-      },
-      "age": {
-        "en": "at 13",
-        "pt-BR": "aos 13 anos"
-      },
-      "summary": {
-        "en": "Approved in the entrance exam. Studied at IFSC, Instituto Federal de Santa Catarina, a public federal institute, as an integrated telecommunications technician, 2010–2014.",
-        "pt-BR": "Aprovado no exame de ingresso. Estudou no IFSC, Instituto Federal de Santa Catarina, instituto público federal, no técnico integrado em telecomunicações, de 2010 a 2014."
-      },
-      "links": [
-        {
-          "label": {
-            "en": "Education record",
-            "pt-BR": "Registro de formação"
-          },
-          "url": "https://www.linkedin.com/in/igorpiovezan/details/education/"
-        }
-      ]
-    },
     {
       "when": {
         "en": "2014/2015",
@@ -252,6 +225,33 @@
             "pt-BR": "Lista pública"
           },
           "url": "https://ptdocz.com/doc/997414/tae-n%C3%ADvel-d---lista-de-espera-atualizada-em-11-09-2015"
+        }
+      ]
+    },
+    {
+      "when": {
+        "en": "2010–2014",
+        "pt-BR": "2010–2014"
+      },
+      "title": {
+        "en": "IFSC, telecommunications",
+        "pt-BR": "IFSC, telecomunicações"
+      },
+      "age": {
+        "en": "at 13",
+        "pt-BR": "aos 13 anos"
+      },
+      "summary": {
+        "en": "Approved in the entrance exam. Studied at IFSC, Instituto Federal de Santa Catarina, a public federal institute, as an integrated telecommunications technician, 2010–2014.",
+        "pt-BR": "Aprovado no exame de ingresso. Estudou no IFSC, Instituto Federal de Santa Catarina, instituto público federal, no técnico integrado em telecomunicações, de 2010 a 2014."
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Education record",
+            "pt-BR": "Registro de formação"
+          },
+          "url": "https://www.linkedin.com/in/igorpiovezan/details/education/"
         }
       ]
     },

@@ -1,14 +1,14 @@
 {
   "technologies": [
     {
-      "id": "ai",
+      "id": "practice",
       "name": {
-        "en": "AI and agents",
-        "pt-BR": "IA e agentes"
+        "en": "Leadership and practice",
+        "pt-BR": "Liderança e prática"
       },
       "line": {
-        "en": "AI-native platforms for 100+ tech professionals. Agents connected to cloud, repositories, CI/CD, observability, ticketing, and internal systems. Multi-model review on pull requests.",
-        "pt-BR": "Plataformas AI-native para mais de 100 profissionais de tecnologia. Agentes conectados a nuvem, repositórios, CI/CD, observabilidade, chamados e sistemas internos. Revisão multimodelo em pull requests."
+        "en": "How the work is led: architecture, delivery, people, and cost.",
+        "pt-BR": "Como o trabalho é liderado: arquitetura, entrega, pessoas e custo."
       },
       "marks": []
     },
@@ -50,30 +50,6 @@
       "marks": []
     },
     {
-      "id": "iot",
-      "name": {
-        "en": "IoT",
-        "pt-BR": "IoT"
-      },
-      "line": {
-        "en": "More than 2 million devices across security, smart home, and multimedia. AWS IoT on the same platforms as alarm monitoring and access control.",
-        "pt-BR": "Mais de 2 milhões de dispositivos de segurança, casa inteligente e multimídia. AWS IoT nas mesmas plataformas de monitoramento de alarmes e controle de acesso."
-      },
-      "marks": []
-    },
-    {
-      "id": "security",
-      "name": {
-        "en": "Security and privacy",
-        "pt-BR": "Segurança e privacidade"
-      },
-      "line": {
-        "en": "LGPD and GDPR, application security, and the AWS security services used in production.",
-        "pt-BR": "LGPD e GDPR, segurança de aplicação e os serviços de segurança da AWS usados em produção."
-      },
-      "marks": []
-    },
-    {
       "id": "languages",
       "name": {
         "en": "Languages",
@@ -82,6 +58,18 @@
       "line": {
         "en": "The languages on the résumé, from the ones used to ship products to the ones used to run them.",
         "pt-BR": "As linguagens do currículo, das que entregam produto às que operam a plataforma."
+      },
+      "marks": []
+    },
+    {
+      "id": "ai",
+      "name": {
+        "en": "AI and agents",
+        "pt-BR": "IA e agentes"
+      },
+      "line": {
+        "en": "AI-native platforms for 100+ tech professionals. Agents connected to cloud, repositories, CI/CD, observability, ticketing, and internal systems. Multi-model review on pull requests.",
+        "pt-BR": "Plataformas AI-native para mais de 100 profissionais de tecnologia. Agentes conectados a nuvem, repositórios, CI/CD, observabilidade, chamados e sistemas internos. Revisão multimodelo em pull requests."
       },
       "marks": []
     },
@@ -98,14 +86,26 @@
       "marks": []
     },
     {
-      "id": "practice",
+      "id": "security",
       "name": {
-        "en": "Leadership and practice",
-        "pt-BR": "Liderança e prática"
+        "en": "Security and privacy",
+        "pt-BR": "Segurança e privacidade"
       },
       "line": {
-        "en": "How the work is led: architecture, delivery, people, and cost.",
-        "pt-BR": "Como o trabalho é liderado: arquitetura, entrega, pessoas e custo."
+        "en": "LGPD and GDPR, application security, and the AWS security services used in production.",
+        "pt-BR": "LGPD e GDPR, segurança de aplicação e os serviços de segurança da AWS usados em produção."
+      },
+      "marks": []
+    },
+    {
+      "id": "iot",
+      "name": {
+        "en": "IoT",
+        "pt-BR": "IoT"
+      },
+      "line": {
+        "en": "More than 2 million devices across security, smart home, and multimedia. AWS IoT on the same platforms as alarm monitoring and access control.",
+        "pt-BR": "Mais de 2 milhões de dispositivos de segurança, casa inteligente e multimídia. AWS IoT nas mesmas plataformas de monitoramento de alarmes e controle de acesso."
       },
       "marks": []
     }
@@ -135,6 +135,18 @@
     },
     {
       "source": "custom",
+      "id": "realcloud",
+      "tier": "primary",
+      "name": "RealCloud",
+      "url": "https://www.realcloud.ai/case-segware",
+      "line": {
+        "en": "Partner on the SIGMA AI case study.",
+        "pt-BR": "Parceira no case do SIGMA AI."
+      },
+      "logo": "realcloud"
+    },
+    {
+      "source": "custom",
       "id": "mongodb",
       "tier": "primary",
       "name": "MongoDB",
@@ -146,16 +158,14 @@
       "logo": "mongodb"
     },
     {
-      "source": "custom",
-      "id": "realcloud",
+      "source": "education",
+      "school": "MIT Professional Education",
       "tier": "primary",
-      "name": "RealCloud",
-      "url": "https://www.realcloud.ai/case-segware",
+      "logo": "mit",
       "line": {
-        "en": "Partner on the SIGMA AI case study.",
-        "pt-BR": "Parceira no case do SIGMA AI."
-      },
-      "logo": "realcloud"
+        "en": "Postgraduate program, 2023.",
+        "pt-BR": "Programa de pós-graduação, 2023."
+      }
     },
     {
       "source": "company",
@@ -169,22 +179,12 @@
     },
     {
       "source": "education",
-      "school": "MIT Professional Education",
-      "tier": "primary",
-      "logo": "mit",
-      "line": {
-        "en": "Postgraduate program, 2023.",
-        "pt-BR": "Programa de pós-graduação, 2023."
-      }
-    },
-    {
-      "source": "education",
-      "school": "IFSC, Instituto Federal de Santa Catarina",
+      "school": "Dale Carnegie Training",
       "tier": "secondary",
-      "logo": "ifsc",
+      "logo": "dale",
       "line": {
-        "en": "Technical school in Santa Catarina.",
-        "pt-BR": "Escola técnica em Santa Catarina."
+        "en": "Leadership course, 2025 to 2026.",
+        "pt-BR": "Curso de liderança, 2025 a 2026."
       }
     },
     {
@@ -199,12 +199,12 @@
     },
     {
       "source": "education",
-      "school": "Dale Carnegie Training",
+      "school": "IFSC, Instituto Federal de Santa Catarina",
       "tier": "secondary",
-      "logo": "dale",
+      "logo": "ifsc",
       "line": {
-        "en": "Leadership course, 2025 to 2026.",
-        "pt-BR": "Curso de liderança, 2025 a 2026."
+        "en": "Technical school in Santa Catarina.",
+        "pt-BR": "Escola técnica em Santa Catarina."
       }
     },
     {
@@ -232,31 +232,31 @@
   ],
   "field": [
     "aws",
-    "mongodb",
-    "docker",
-    "kubernetes",
-    "terraform",
-    "ansible",
-    "jenkins",
-    "grafana",
-    "prometheus",
-    "googlecloud",
-    "azure",
     "python",
     "go",
-    "rust",
     "typescript",
-    "nodedotjs",
+    "kubernetes",
+    "docker",
+    "terraform",
+    "mongodb",
+    "postgresql",
+    "redis",
+    "grafana",
+    "prometheus",
+    "jenkins",
+    "ansible",
+    "googlecloud",
+    "azure",
     "react",
-    "php",
+    "nodedotjs",
+    "git",
     "linux",
     "nginx",
     "apache",
     "mysql",
-    "postgresql",
-    "redis",
-    "git",
     "apachespark",
+    "rust",
+    "php",
     "anthropic",
     "cursor"
   ]
