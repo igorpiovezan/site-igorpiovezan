@@ -71,17 +71,19 @@
         "en": [
           "AI-embedded software lifecycle, with multi-model review on every pull request and in CI.",
           "Agents connected to cloud, repositories, CI/CD, observability, ticketing, email, chat, and internal systems.",
-          "Daily use of the OpenAI, Anthropic, xAI, and Kiro stacks, including Grok, Claude, Codex, Cursor, and Kiro.",
-          "Nova Sonic 2 for bidirectional audio and video in the same model context, with smaller language and video models where they cost less."
+          "Nova Sonic 2 for bidirectional audio and video in the same model context, with smaller language and video models where they cost less.",
+          "Daily use of the OpenAI, Anthropic, xAI, and Kiro stacks, including Grok, Claude, Codex, Cursor, and Kiro."
         ],
         "pt-BR": [
           "Ciclo de software com IA incorporada, e revisão multimodelo em todo pull request e na CI.",
           "Agentes conectados a nuvem, repositórios, CI/CD, observabilidade, chamados, e-mail, chat e sistemas internos.",
-          "Uso diário das stacks da OpenAI, da Anthropic, da xAI e do Kiro, incluindo Grok, Claude, Codex, Cursor e Kiro.",
-          "Nova Sonic 2 para áudio e vídeo bidirecionais no mesmo contexto de modelo, com modelos menores de linguagem e de vídeo quando custam menos."
+          "Nova Sonic 2 para áudio e vídeo bidirecionais no mesmo contexto de modelo, com modelos menores de linguagem e de vídeo quando custam menos.",
+          "Uso diário das stacks da OpenAI, da Anthropic, da xAI e do Kiro, incluindo Grok, Claude, Codex, Cursor e Kiro."
         ]
       },
       "technologies": [
+        "CI/CD",
+        "Multi-model code review",
         "Spec-driven development",
         "Opus",
         "Grok",
@@ -98,250 +100,11 @@
         "Kiro Crew",
         "Kiro CLI",
         "Kiro Bot",
-        "CI/CD",
         "Small language and video models",
         "Agentic workflows",
         "Model Context Protocol",
-        "Multi-model code review",
         "Nova Sonic 2",
         "FinOps"
-      ]
-    },
-    {
-      "id": "dpo",
-      "companyId": "segware",
-      "title": {
-        "en": "Data Protection Officer",
-        "pt-BR": "Encarregado de dados (DPO)"
-      },
-      "employmentType": {
-        "en": "Full-time",
-        "pt-BR": "Tempo integral"
-      },
-      "arrangement": {
-        "en": "Remote",
-        "pt-BR": "Remoto"
-      },
-      "start": "2020-08",
-      "end": null,
-      "location": {
-        "en": "Campinas, São Paulo, Brazil",
-        "pt-BR": "Campinas, São Paulo, Brasil"
-      },
-      "summary": {
-        "en": "Responsible for the privacy and security domains of the company: LGPD and GDPR, data mapping, disposal of personal data, privacy policy, and terms of use, plus the testing, detection, identity, and data-loss controls around them.",
-        "pt-BR": "Responsável pelos domínios de privacidade e segurança da empresa: LGPD e GDPR, mapeamento de dados, descarte de dados pessoais, política de privacidade e termos de uso, além dos controles de teste, detecção, identidade e perda de dados ao redor disso."
-      },
-      "highlights": {
-        "en": [],
-        "pt-BR": []
-      },
-      "technologies": [
-        "Data Protection",
-        "LGPD",
-        "GDPR",
-        "Data mapping",
-        "Personal data disposal",
-        "Privacy policy",
-        "Terms of use",
-        "Policy compliance",
-        "Process compliance",
-        "SAST",
-        "DAST",
-        "SIEM",
-        "WAF",
-        "IDS/IPS",
-        "IAM",
-        "Identity and Access Management",
-        "RBAC",
-        "EDR",
-        "XDR",
-        "MDR",
-        "DLP",
-        "Vulnerability assessment and penetration testing",
-        "SOAR"
-      ],
-      "links": [
-        {
-          "url": "https://segware.com/politica-de-privacidade-scond/",
-          "label": {
-            "en": "Segware privacy policy, which names the DPO",
-            "pt-BR": "Política de privacidade da Segware, que nomeia o encarregado"
-          }
-        }
-      ]
-    },
-    {
-      "id": "bem",
-      "companyId": "segware",
-      "title": {
-        "en": "Business Engineering Manager",
-        "pt-BR": "Gerente de engenharia de negócios"
-      },
-      "employmentType": {
-        "en": "Full-time",
-        "pt-BR": "Tempo integral"
-      },
-      "arrangement": {
-        "en": "Hybrid",
-        "pt-BR": "Híbrido"
-      },
-      "start": "2022-01",
-      "end": "2025-09",
-      "location": {
-        "en": "Campinas, São Paulo, Brazil",
-        "pt-BR": "Campinas, São Paulo, Brasil"
-      },
-      "summary": {
-        "en": "Joined business areas and product engineering so the company could create and evolve products faster, for the current customer base and for new markets. The work mixed process, cost, quality, partnerships, and an AI-first practice.",
-        "pt-BR": "Uniu as áreas de negócio e a engenharia de produto para criar e evoluir produtos com mais velocidade, para a base atual e para novos mercados. O trabalho misturou processo, custo, qualidade, parcerias e uma prática AI First."
-      },
-      "highlights": {
-        "en": [
-          "Process optimization, productivity, and cost reduction with a quality and compliance bar.",
-          "Leadership development, portfolio management, and market expansion.",
-          "AI practice covering context, prompts, MCP, guardrails, ethics, and privacy."
-        ],
-        "pt-BR": [
-          "Otimização de processo, produtividade e redução de custo, com régua de qualidade e conformidade.",
-          "Desenvolvimento de lideranças, gestão de portfólio e expansão de mercado.",
-          "Prática de IA cobrindo contexto, prompts, MCP, guardrails, ética e privacidade."
-        ]
-      },
-      "technologies": [
-        "Agile software development",
-        "Risk management",
-        "Strategic decision making",
-        "Effective communication",
-        "Data analysis",
-        "Resource management",
-        "Conflict management",
-        "Performance management",
-        "Critical Thinking",
-        "Negotiation",
-        "Supplier relationship management",
-        "Customer relationship management",
-        "Supplier development",
-        "Customer development",
-        "Market intelligence",
-        "Market trend analysis",
-        "New business development",
-        "Product portfolio management",
-        "AI first",
-        "Context engineering",
-        "Prompt engineering",
-        "Data vectoring for AI",
-        "Knowledge engineering",
-        "Model Context Protocol",
-        "AI rules",
-        "Guardrails",
-        "AI ethics",
-        "Data privacy protocols",
-        "Model interpretability",
-        "Bias mitigation",
-        "Scalable AI infrastructure",
-        "Continuous model training",
-        "AI performance monitoring",
-        "Human-AI collaboration",
-        "AI vibe coding",
-        "AI MCPs",
-        "AI spec mode",
-        "Multi-model code review",
-        "AI steerings",
-        "AI hooks"
-      ]
-    },
-    {
-      "id": "tech-manager",
-      "companyId": "segware",
-      "title": {
-        "en": "Tech Manager",
-        "pt-BR": "Gerente de tecnologia"
-      },
-      "employmentType": {
-        "en": "Full-time",
-        "pt-BR": "Tempo integral"
-      },
-      "arrangement": {
-        "en": "Remote",
-        "pt-BR": "Remoto"
-      },
-      "start": "2021-04",
-      "end": "2025-09",
-      "location": {
-        "en": "Campinas, São Paulo, Brazil",
-        "pt-BR": "Campinas, São Paulo, Brasil"
-      },
-      "summary": {
-        "en": "Head of the Technology, People, and Projects pillars. Connected strategy to day-to-day operations, led other leaders, and used financial analysis and budget management to buy efficiency. Built teams in a culture of innovation while keeping cloud software close to the problem.",
-        "pt-BR": "À frente dos pilares de Tecnologia, Pessoas e Projetos. Conectou a estratégia à operação do dia a dia, liderou outras lideranças e usou análise financeira e orçamento para ganhar eficiência. Formou times em uma cultura de inovação, com o software em nuvem perto do problema."
-      },
-      "highlights": {
-        "en": [
-          "OKRs, KPIs, roadmap, and backlog, reported against the plan.",
-          "Financial analysis aimed at lower operating cost.",
-          "Scrum, Kanban, and change management across the platform."
-        ],
-        "pt-BR": [
-          "OKRs, KPIs, roadmap e backlog, acompanhados contra o plano.",
-          "Análise financeira orientada à redução do custo operacional.",
-          "Scrum, Kanban e gestão de mudanças na plataforma."
-        ]
-      },
-      "technologies": [
-        "Financial Analysis",
-        "Budget Management",
-        "Monetary efficiency",
-        "Team Building",
-        "Technology Management",
-        "People Management",
-        "Project Management",
-        "Product Management",
-        "Roadmapping",
-        "Backlog management",
-        "OKR",
-        "KPI",
-        "Compliance",
-        "Results presentation",
-        "Continuous improvement",
-        "Skills development",
-        "Rust",
-        "Apache Samza",
-        "WebAssembly",
-        "M3",
-        "Artificial Intelligence (AI)",
-        "Predictive analysis",
-        "Data vectorization",
-        "Supervised learning",
-        "Feedback",
-        "Conflict management",
-        "Deadline management",
-        "Leadership",
-        "Technical guidance",
-        "Operational efficiency",
-        "Leader management",
-        "Tech lead management",
-        "Architecture",
-        "Technical Leadership",
-        "Platform construction",
-        "Effective communication",
-        "Complex problem solving",
-        "Interpersonal integration",
-        "Structured decisions",
-        "Data analysis",
-        "Scrum",
-        "Kanban",
-        "Change management",
-        "Strategic Planning",
-        "Stakeholder Management",
-        "Talent Development",
-        "Technological innovation",
-        "Risk management",
-        "Information Security",
-        "Sustainability",
-        "Digital transformation",
-        "Solution architecture",
-        "IT governance"
       ]
     },
     {
@@ -372,18 +135,111 @@
       "highlights": {
         "en": [
           "Alarm monitoring: real-time data from 500,000 alarm panels and 10 million sensors for tens of thousands of around-the-clock users, with shorter response on critical events.",
+          "Cloud video monitoring: a scalable system with two-way audio, built for global deployment of large camera fleets.",
           "Access control: hardware integration and facial recognition, improving daily life for more than a million condo residents.",
-          "AI: predictive models for alarm events at that scale.",
-          "Cloud video monitoring: a scalable system with two-way audio, built for global deployment of large camera fleets."
+          "AI: predictive models for alarm events at that scale."
         ],
         "pt-BR": [
           "Monitoramento de alarmes: dados em tempo real de 500 mil painéis e 10 milhões de sensores para dezenas de milhares de usuários em operação 24 horas, com menor tempo de resposta em eventos críticos.",
+          "Videomonitoramento em nuvem: um sistema escalável, com áudio bidirecional, preparado para implantação global de grandes frotas de câmeras.",
           "Controle de acesso: integração de hardware e reconhecimento facial, melhorando o dia a dia de mais de um milhão de moradores de condomínios.",
-          "IA: modelos preditivos para eventos de alarme nessa escala.",
-          "Videomonitoramento em nuvem: um sistema escalável, com áudio bidirecional, preparado para implantação global de grandes frotas de câmeras."
+          "IA: modelos preditivos para eventos de alarme nessa escala."
         ]
       },
       "technologies": []
+    },
+    {
+      "id": "tech-manager",
+      "companyId": "segware",
+      "title": {
+        "en": "Tech Manager",
+        "pt-BR": "Gerente de tecnologia"
+      },
+      "employmentType": {
+        "en": "Full-time",
+        "pt-BR": "Tempo integral"
+      },
+      "arrangement": {
+        "en": "Remote",
+        "pt-BR": "Remoto"
+      },
+      "start": "2021-04",
+      "end": "2025-09",
+      "location": {
+        "en": "Campinas, São Paulo, Brazil",
+        "pt-BR": "Campinas, São Paulo, Brasil"
+      },
+      "summary": {
+        "en": "Head of the Technology, People, and Projects pillars. Connected strategy to day-to-day operations, led other leaders, and used financial analysis and budget management to buy efficiency. Built teams in a culture of innovation while keeping cloud software close to the problem.",
+        "pt-BR": "À frente dos pilares de Tecnologia, Pessoas e Projetos. Conectou a estratégia à operação do dia a dia, liderou outras lideranças e usou análise financeira e orçamento para ganhar eficiência. Formou times em uma cultura de inovação, com o software em nuvem perto do problema."
+      },
+      "highlights": {
+        "en": [
+          "OKRs, KPIs, roadmap, and backlog, reported against the plan.",
+          "Scrum, Kanban, and change management across the platform.",
+          "Financial analysis aimed at lower operating cost."
+        ],
+        "pt-BR": [
+          "OKRs, KPIs, roadmap e backlog, acompanhados contra o plano.",
+          "Scrum, Kanban e gestão de mudanças na plataforma.",
+          "Análise financeira orientada à redução do custo operacional."
+        ]
+      },
+      "technologies": [
+        "People Management",
+        "Team Building",
+        "Talent Development",
+        "Leader management",
+        "Tech lead management",
+        "Skills development",
+        "Technical Leadership",
+        "Leadership",
+        "Technology Management",
+        "Technical guidance",
+        "Feedback",
+        "Conflict management",
+        "Stakeholder Management",
+        "Product Management",
+        "Project Management",
+        "Effective communication",
+        "Roadmapping",
+        "OKR",
+        "KPI",
+        "Architecture",
+        "Solution architecture",
+        "Operational efficiency",
+        "Platform construction",
+        "Scrum",
+        "Kanban",
+        "Change management",
+        "Financial Analysis",
+        "Budget Management",
+        "Monetary efficiency",
+        "Backlog management",
+        "Compliance",
+        "Results presentation",
+        "Continuous improvement",
+        "Rust",
+        "Apache Samza",
+        "WebAssembly",
+        "M3",
+        "Artificial Intelligence (AI)",
+        "Predictive analysis",
+        "Data vectorization",
+        "Supervised learning",
+        "Deadline management",
+        "Complex problem solving",
+        "Interpersonal integration",
+        "Structured decisions",
+        "Data analysis",
+        "Strategic Planning",
+        "Technological innovation",
+        "Risk management",
+        "Information Security",
+        "Sustainability",
+        "Digital transformation",
+        "IT governance"
+      ]
     },
     {
       "id": "sre",
@@ -419,7 +275,28 @@
         ]
       },
       "technologies": [
+        "CI/CD",
         "AWS",
+        "Lambda",
+        "EC2",
+        "S3",
+        "DynamoDB",
+        "RDS",
+        "Aurora",
+        "SQS",
+        "SNS",
+        "EventBridge",
+        "Kinesis",
+        "API Gateway",
+        "ECS",
+        "EKS",
+        "Fargate",
+        "CloudFront",
+        "VPC",
+        "ELB",
+        "IAM",
+        "CloudWatch",
+        "CloudFormation",
         "OVH",
         "GCP",
         "Azure",
@@ -429,13 +306,9 @@
         "Glue",
         "Lake Formation",
         "EMR",
-        "Kinesis",
         "QuickSight",
         "OpenSearch",
         "MSK",
-        "EventBridge",
-        "SNS",
-        "SQS",
         "MQ",
         "Well-Architected Tool",
         "Chime",
@@ -446,20 +319,12 @@
         "Compute Optimizer",
         "EC2 Auto Scaling",
         "Elastic Beanstalk",
-        "Lambda",
-        "EC2",
         "EC2 Spot Instances",
         "Lightsail",
-        "Fargate",
-        "EKS",
         "ECR",
         "Marketplace",
-        "ECS",
-        "DynamoDB",
         "DocumentDB",
-        "RDS",
         "MemoryDB for Redis",
-        "Aurora",
         "ElastiCache",
         "Keyspaces",
         "Redshift",
@@ -471,7 +336,6 @@
         "Amazon Corretto",
         "CloudShell",
         "SES",
-        "API Gateway",
         "Device Farm",
         "IoT",
         "DevOps Guru",
@@ -482,13 +346,11 @@
         "Rekognition",
         "DevOps Guru for RDS",
         "Organizations",
-        "CloudWatch",
         "Managed Grafana",
         "CloudTrail",
         "Management Console",
         "Config",
         "Systems Manager",
-        "CloudFormation",
         "Management Console Mobile",
         "Control Tower",
         "Trusted Advisor",
@@ -498,12 +360,8 @@
         "Global Accelerator",
         "PrivateLink",
         "Route 53",
-        "ELB",
         "VPN",
-        "CloudFront",
-        "VPC",
         "Detective",
-        "IAM",
         "Certificate Manager",
         "Artifact",
         "Network Firewall",
@@ -521,7 +379,6 @@
         "S3 Glacier",
         "EFS",
         "EBS",
-        "S3",
         "Backup",
         "Docker Swarm",
         "Microsoft SQL Server",
@@ -529,13 +386,156 @@
         "Ansible",
         "Puppet",
         "Jenkins",
-        "CI/CD",
         "Hadoop",
         "Spark",
         "Hive",
         "Grafana",
         "Prometheus",
         "InfluxDB"
+      ]
+    },
+    {
+      "id": "bem",
+      "companyId": "segware",
+      "title": {
+        "en": "Business Engineering Manager",
+        "pt-BR": "Gerente de engenharia de negócios"
+      },
+      "employmentType": {
+        "en": "Full-time",
+        "pt-BR": "Tempo integral"
+      },
+      "arrangement": {
+        "en": "Hybrid",
+        "pt-BR": "Híbrido"
+      },
+      "start": "2022-01",
+      "end": "2025-09",
+      "location": {
+        "en": "Campinas, São Paulo, Brazil",
+        "pt-BR": "Campinas, São Paulo, Brasil"
+      },
+      "summary": {
+        "en": "Joined business areas and product engineering so the company could create and evolve products faster, for the current customer base and for new markets. The work mixed process, cost, quality, partnerships, and an AI-first practice.",
+        "pt-BR": "Uniu as áreas de negócio e a engenharia de produto para criar e evoluir produtos com mais velocidade, para a base atual e para novos mercados. O trabalho misturou processo, custo, qualidade, parcerias e uma prática AI First."
+      },
+      "highlights": {
+        "en": [
+          "Leadership development, portfolio management, and market expansion.",
+          "Process optimization, productivity, and cost reduction with a quality and compliance bar.",
+          "AI practice covering context, prompts, MCP, guardrails, ethics, and privacy."
+        ],
+        "pt-BR": [
+          "Desenvolvimento de lideranças, gestão de portfólio e expansão de mercado.",
+          "Otimização de processo, produtividade e redução de custo, com régua de qualidade e conformidade.",
+          "Prática de IA cobrindo contexto, prompts, MCP, guardrails, ética e privacidade."
+        ]
+      },
+      "technologies": [
+        "Performance management",
+        "Conflict management",
+        "Effective communication",
+        "Strategic decision making",
+        "Multi-model code review",
+        "Agile software development",
+        "Risk management",
+        "Data analysis",
+        "Resource management",
+        "Critical Thinking",
+        "Negotiation",
+        "Supplier relationship management",
+        "Customer relationship management",
+        "Supplier development",
+        "Customer development",
+        "Market intelligence",
+        "Market trend analysis",
+        "New business development",
+        "Product portfolio management",
+        "AI first",
+        "Context engineering",
+        "Prompt engineering",
+        "Data vectoring for AI",
+        "Knowledge engineering",
+        "Model Context Protocol",
+        "AI rules",
+        "Guardrails",
+        "AI ethics",
+        "Data privacy protocols",
+        "Model interpretability",
+        "Bias mitigation",
+        "Scalable AI infrastructure",
+        "Continuous model training",
+        "AI performance monitoring",
+        "Human-AI collaboration",
+        "AI vibe coding",
+        "AI MCPs",
+        "AI spec mode",
+        "AI steerings",
+        "AI hooks"
+      ]
+    },
+    {
+      "id": "dpo",
+      "companyId": "segware",
+      "title": {
+        "en": "Data Protection Officer",
+        "pt-BR": "Encarregado de dados (DPO)"
+      },
+      "employmentType": {
+        "en": "Full-time",
+        "pt-BR": "Tempo integral"
+      },
+      "arrangement": {
+        "en": "Remote",
+        "pt-BR": "Remoto"
+      },
+      "start": "2020-08",
+      "end": null,
+      "location": {
+        "en": "Campinas, São Paulo, Brazil",
+        "pt-BR": "Campinas, São Paulo, Brasil"
+      },
+      "summary": {
+        "en": "Responsible for the privacy and security domains of the company: LGPD and GDPR, data mapping, disposal of personal data, privacy policy, and terms of use, plus the testing, detection, identity, and data-loss controls around them.",
+        "pt-BR": "Responsável pelos domínios de privacidade e segurança da empresa: LGPD e GDPR, mapeamento de dados, descarte de dados pessoais, política de privacidade e termos de uso, além dos controles de teste, detecção, identidade e perda de dados ao redor disso."
+      },
+      "highlights": {
+        "en": [],
+        "pt-BR": []
+      },
+      "technologies": [
+        "IAM",
+        "Data Protection",
+        "LGPD",
+        "GDPR",
+        "Data mapping",
+        "Personal data disposal",
+        "Privacy policy",
+        "Terms of use",
+        "Policy compliance",
+        "Process compliance",
+        "SAST",
+        "DAST",
+        "SIEM",
+        "WAF",
+        "IDS/IPS",
+        "Identity and Access Management",
+        "RBAC",
+        "EDR",
+        "XDR",
+        "MDR",
+        "DLP",
+        "Vulnerability assessment and penetration testing",
+        "SOAR"
+      ],
+      "links": [
+        {
+          "url": "https://segware.com/politica-de-privacidade-scond/",
+          "label": {
+            "en": "Segware privacy policy, which names the DPO",
+            "pt-BR": "Política de privacidade da Segware, que nomeia o encarregado"
+          }
+        }
       ]
     },
     {
@@ -568,46 +568,48 @@
         "pt-BR": []
       },
       "technologies": [
+        "DynamoDB",
+        "Aurora",
+        "Distributed state",
+        "Horizontal scalability",
+        "Multi-region architecture",
+        "Non-blocking asynchronous architectures",
+        "Architecture with services",
+        "Microservices",
+        "Load tests",
+        "Blue/green",
+        "Canary releases",
+        "TDD",
+        "Unit testing",
+        "Integration testing",
+        "End-to-end testing",
+        "Java",
+        "Python",
+        "Go",
+        "TypeScript",
+        "JavaScript",
+        "Kotlin",
+        "Scala",
+        "C++",
+        "C#",
+        "Node.js",
         "Multithreading",
         "Parallel computing",
         "Computational efficiency",
         "Memory management",
-        "Distributed state",
-        "Non-blocking asynchronous architectures",
         "Reactive programming",
         "Functional programming",
-        "Horizontal scalability",
         "Big data",
         "Columnar storage (Parquet, ORC)",
         "Indexing",
         "Data warehouse",
         "Data analytics",
-        "Architecture with services",
-        "Microservices",
         "Monoliths",
-        "TDD",
-        "Unit testing",
-        "Integration testing",
-        "End-to-end testing",
-        "Load tests",
-        "Blue/green",
-        "Canary releases",
-        "Multi-region architecture",
         "IoT",
         "SaaS",
-        "Java",
-        "JavaScript",
-        "Node.js",
-        "Python",
         "Shell",
-        "Scala",
-        "TypeScript",
         "PHP",
         "Ruby",
-        "C++",
-        "Go",
-        "Kotlin",
-        "C#",
         "Nginx",
         "HAProxy",
         "Apache HTTP",
@@ -669,11 +671,9 @@
         "Oracle",
         "SQLite",
         "H2",
-        "Aurora",
         "Aurora MySQL",
         "Aurora Postgres",
         "Aurora Postgres Babelfish",
-        "DynamoDB",
         "MongoDB",
         "DocumentDB",
         "Elasticsearch",
@@ -747,12 +747,15 @@
         "pt-BR": []
       },
       "technologies": [
+        "Scrum",
+        "Microservices",
+        "TDD",
+        "JavaScript",
         "HTML",
         "CSS",
         "Sass",
         "Compass",
         "Less",
-        "JavaScript",
         "jQuery",
         "Bootstrap",
         "jQuery Mobile",
@@ -777,8 +780,6 @@
         "REST",
         "RPC",
         "SOAP",
-        "Microservices",
-        "TDD",
         "PHPUnit",
         "WebSockets",
         "NoSQL",
@@ -798,7 +799,6 @@
         "PL/SQL",
         "HHVM",
         "HipHop",
-        "Scrum",
         "DevOps",
         "VMware",
         "Hyper-V",

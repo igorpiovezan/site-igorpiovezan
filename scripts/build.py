@@ -756,7 +756,7 @@ def resolve_stage(bundle, stage, lang: str) -> dict:
 
 def validate_chapters(chapters: dict) -> None:
     techs = chapters.get("technologies") or []
-    expected = ["ai", "aws", "cloud", "data", "iot", "security", "languages", "web", "practice"]
+    expected = ["practice", "aws", "cloud", "data", "languages", "ai", "web", "security", "iot"]
     if [item.get("id") for item in techs] != expected:
         raise SystemExit("technology chapters must stay in the nine theme boxes")
     for item in techs:
@@ -1154,7 +1154,7 @@ def extra_logo_ids(blob: str) -> list[str]:
 
 def validate_stack(bundle) -> None:
     """The same technology may appear in every group it belongs to. Role lists are separate."""
-    expected = ["ai", "aws", "cloud", "data", "iot", "security", "languages", "web", "practice"]
+    expected = ["practice", "aws", "cloud", "data", "languages", "ai", "web", "security", "iot"]
     if [group["id"] for group in bundle["stack"]] != expected:
         raise SystemExit("stack groups must follow the nine theme boxes")
     for group in bundle["stack"]:
