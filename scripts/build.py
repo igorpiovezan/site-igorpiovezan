@@ -283,7 +283,13 @@ def cv_links(assets) -> str:
     )
 
 
-def talk_subjects(bundle, lang: str) -> list:
+VIDEO_UPLOAD_DATES = {
+    "yrm7_OIMaY8": "2024-09-04",
+    "wlxcWPRgmYg": "2026-05-08",
+}
+
+
+def talk_subjects(bundle, lang: str, assets=None) -> list:
     """YouTube talks moved off sameAs. Titles come from the public talk record."""
     wanted = {
         "https://www.youtube.com/watch?v=wlxcWPRgmYg",
@@ -294,6 +300,13 @@ def talk_subjects(bundle, lang: str) -> list:
     for url in wanted:
         talk = by_url.get(url) or {}
         item = {"@type": "VideoObject", "url": url}
+        vid = youtube_id(url)
+        item["embedUrl"] = "https://www.youtube.com/embed/" + vid
+        if vid in VIDEO_UPLOAD_DATES:
+            item["uploadDate"] = VIDEO_UPLOAD_DATES[vid]
+        still = still_by_url(assets or {}, url)
+        if still:
+            item["thumbnailUrl"] = absolute(bundle["site"]["canonicalHost"], still.get("src2") or still["src"])
         if talk.get("title"):
             item["name"] = text(talk["title"], lang)
         if talk.get("summary"):
@@ -346,15 +359,23 @@ def ga_script(measurement_id: str) -> str:
   }} catch (err) {{ /* private mode */ }}
   gtag("js", new Date());
   gtag("config", "{measurement_id}", {{ anonymize_ip: true }});
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "https://www.googletagmanager.com/gtag/js?id={measurement_id}";
-  document.head.appendChild(s);
+  function load() {{
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id={measurement_id}";
+    document.head.appendChild(s);
+  }}
+  function idle() {{
+    if (window.requestIdleCallback) window.requestIdleCallback(load, {{ timeout: 3000 }});
+    else setTimeout(load, 1500);
+  }}
+  if (document.readyState === "complete") idle();
+  else window.addEventListener("load", idle);
 }})();
 </script>"""
 
 
-def json_ld(bundle, lang: str, page_url: str, title: str, description: str, og_url: str, portrait_url: str) -> str:
+def json_ld(bundle, lang: str, page_url: str, title: str, description: str, og_url: str, portrait_url: str, assets=None) -> str:
     host = bundle["site"]["canonicalHost"]
     profile = bundle["profile"]
     creds = bundle["credentials"]
@@ -389,7 +410,7 @@ def json_ld(bundle, lang: str, page_url: str, title: str, description: str, og_u
         "url": host + "/",
         "image": portrait_url,
         "sameAs": [url for url in bundle["site"]["sameAs"] if "youtube.com" not in url and "youtu.be" not in url],
-        "subjectOf": talk_subjects(bundle, lang),
+        "subjectOf": talk_subjects(bundle, lang, assets),
         "worksFor": {
             "@type": "Organization",
             "name": profile["worksFor"]["name"],
@@ -500,7 +521,7 @@ def head(bundle, *, lang, title, description, path, robots, css, ga, assets) -> 
         metas.append('<meta property="profile:first_name" content="Igor">')
         metas.append('<meta property="profile:last_name" content="Piovezan">')
     portrait_url = absolute(host, assets["portrait"]) if assets.get("portrait") else og_image
-    structured = json_ld(bundle, lang, page_url, title, description, og_image, portrait_url)
+    structured = json_ld(bundle, lang, page_url, title, description, og_image, portrait_url, assets)
     return (
         "<!DOCTYPE html>\n"
         f'<html lang="{e(locale["html"])}"'
@@ -806,7 +827,7 @@ ISSUER_LOGOS = {
     "MIT Professional Education": "mit",
     "MongoDB": "mongodb",
     "Centro Universitário Municipal de São José": "usj",
-    "IFSC — Instituto Federal de Santa Catarina": "ifsc",
+    "IFSC, Instituto Federal de Santa Catarina": "ifsc",
     "ACE English Malta": "ace",
     "RealCloud": "realcloud",
     "NetSeg": "netseg",
@@ -1550,7 +1571,7 @@ def render_home(bundle, lang, assets) -> str:
         "MIT Professional Education": "mit",
         "Dale Carnegie Training": "dale",
         "Centro Universitário Municipal de São José": "usj",
-        "IFSC — Instituto Federal de Santa Catarina": "ifsc",
+        "IFSC, Instituto Federal de Santa Catarina": "ifsc",
         "ACE English Malta": "ace",
     }
     schools = []
@@ -1909,7 +1930,7 @@ def page_title(bundle, page_id, lang) -> str:
 
 def page_description(bundle, page_id, lang) -> str:
     if page_id == "home":
-        return text(bundle["profile"]["description"], lang)
+        return text(bundle["profile"].get("metaDescription") or bundle["profile"]["description"], lang)
     if page_id == "notes":
         return ui(bundle, lang, "notesLead")
     return ui(bundle, lang, "privacyLead")
@@ -1923,7 +1944,7 @@ def page_path(bundle, page_id, lang) -> str:
 def robots_txt(host: str, env: str) -> str:
     directive = "Allow" if env == "prod" else "Disallow"
     lines = [
-        f"# {'Production' if env == 'prod' else 'Preview'} — canonical host {host}/",
+        f"# {'Production' if env == 'prod' else 'Preview'}: canonical host {host}/",
         "# Search and AI crawlers.",
         "",
     ]
@@ -2050,7 +2071,7 @@ def llms_full(bundle) -> str:
     for role in bundle["experience"]["roles"]:
         company = companies[role["companyId"]]
         end = role["end"] or "present"
-        lines.append(f"### {text(role['title'], 'en')} — {company['name']} ({role['start']} – {end})")
+        lines.append(f"### {text(role['title'], 'en')}, {company['name']} ({role['start']} – {end})")
         lines.append("")
         lines.append(text(role["summary"], "en"))
         lines.append("")
@@ -2084,7 +2105,7 @@ def llms_full(bundle) -> str:
     lines.append("Credential links")
     lines.append("")
     for item in bundle["footprint"]["credentials"]:
-        lines.append(f"- {text(item['title'], 'en')} — {item['issuer']}. {item['url']}")
+        lines.append(f"- {text(item['title'], 'en')}, {item['issuer']}. {item['url']}")
     lines.append("")
     lines.append("## Education")
     lines.append("")
@@ -2095,7 +2116,7 @@ def llms_full(bundle) -> str:
     lines.append("")
     for cert in bundle["credentials"]["certifications"]:
         url = f" {cert['url']}" if cert.get("url") else ""
-        lines.append(f"- {text(cert['name'], 'en')} — {cert['issuer']}.{url}")
+        lines.append(f"- {text(cert['name'], 'en')}, {cert['issuer']}.{url}")
     lines.append("")
     lines.append("## Publications and talks")
     lines.append("")
@@ -2103,13 +2124,13 @@ def llms_full(bundle) -> str:
         url = f" {honor['url']}" if honor.get("url") else ""
         lines.append(f"- {text(honor['title'], 'en')} ({honor['issuer']}).{url}")
     for pub in bundle["credentials"]["publications"]:
-        lines.append(f"- {text(pub['title'], 'en')} — {pub['publisher']}. {pub['url']}")
+        lines.append(f"- {text(pub['title'], 'en')}, {pub['publisher']}. {pub['url']}")
     lines.append("")
     lines.append("## Public LinkedIn posts")
     lines.append("")
     for post in bundle["posts"]["posts"]:
         kind = "Post" if post["kind"] == "own" else f"Repost of {post['author']}"
-        lines.append(f"- {post['date']} — {kind}: {post['title']} {post['url']}")
+        lines.append(f"- {post['date']}, {kind}: {post['title']} {post['url']}")
     lines.append("")
     return "\n".join(lines)
 
