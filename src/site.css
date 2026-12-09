@@ -358,7 +358,7 @@ h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.4rem); }
 
 .proof {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   margin: 0.4rem 0 0;
   padding: 0;
@@ -1044,7 +1044,7 @@ html.has-motion .replay { display: inline-flex; }
 
 .photo-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.85rem;
   margin-top: 0.4rem;
 }
@@ -1458,7 +1458,7 @@ figure.photo { margin: 0; }
   .tech-card.has-catalog { grid-column: 1 / -1; }
   .video-facade.has-still { flex-direction: column; }
   .video-facade.has-still .still-media { width: 100%; }
-  .proof { grid-template-columns: 1fr 1fr; }
+  .proof { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 360px) {

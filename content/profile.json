@@ -92,7 +92,7 @@
   "about": {
     "en": [
       "I lead engineering at scale. As CTO of Segware, I lead 100+ tech professionals across Technology, People, and Projects, including the leaders who lead them. I coach engineers, promote them into leaders, and hold every team to clear KPIs for quality, delivery, and cost.",
-      "Our cloud platforms for electronic security, video monitoring, access control, remote concierge, and IoT serve more than 16 million people. They process real-time data from 500,000 alarm panels and 10 million sensors for monitoring centers that run around the clock, and they connect 2 million+ IoT devices.",
+      "Our cloud platforms for electronic security, video monitoring, access control, remote concierge, and IoT are a daily part of the lives of more than 16 million people, improving and making daily life easier. They connect 2 million+ IoT devices (alarm panels, access control equipment, cameras, and audio and video recorders), representing 10 million+ physical sensors and actuators, and process real-time data for monitoring centers that run around the clock. In the last year, they recorded more than 9 billion real events and actions on the platforms, more than 27 million a day.",
       "What I bring:",
       "People: I build teams and develop new leaders, from team lead to tribe coordinator, in a culture of autonomy, quality, and ownership.",
       "Scale and reliability: distributed, multi-region SaaS and IoT systems on AWS, designed for throughput, reliability, and cost.",
@@ -103,7 +103,7 @@
     ],
     "pt-BR": [
       "Lidero engenharia em escala. Como CTO da Segware, lidero mais de 100 profissionais de tecnologia nos pilares de Tecnologia, Pessoas e Projetos, incluindo os líderes desses times. Faço coaching com engenheiros, promovo pessoas a lideranças e acompanho cada time com KPIs claros de qualidade, entrega e custo.",
-      "As plataformas em nuvem da Segware para segurança eletrônica, videomonitoramento, controle de acesso, portaria remota e IoT atendem mais de 16 milhões de pessoas. Elas processam dados em tempo real de 500 mil painéis de alarme e 10 milhões de sensores para centrais de monitoramento que operam 24 horas, e conectam mais de 2 milhões de dispositivos IoT.",
+      "As plataformas em nuvem da Segware para segurança eletrônica, videomonitoramento, controle de acesso, portaria remota e IoT fazem parte do dia a dia de mais de 16 milhões de pessoas, tornando a rotina mais fácil e melhor. Elas conectam mais de 2 milhões de dispositivos IoT (painéis de alarme, equipamentos e dispositivos de controle de acesso, câmeras e gravadores de áudio e vídeo), que representam mais de 10 milhões de sensores e atuadores físicos, e processam dados em tempo real para centrais de monitoramento que operam 24 horas. No último ano, registraram mais de 9 bilhões de acontecimentos reais e ações nas plataformas, mais de 27 milhões por dia.",
       "O que eu levo:",
       "Pessoas: formo times e desenvolvo novas lideranças, de líder de time a coordenador de tribo, em uma cultura de autonomia, qualidade e responsabilidade.",
       "Escala e confiabilidade: sistemas distribuídos e multirregião de SaaS e IoT na AWS, desenhados para vazão, confiabilidade e custo.",
@@ -126,13 +126,6 @@
       "label": {
         "en": "people",
         "pt-BR": "pessoas"
-      }
-    },
-    {
-      "value": "500K",
-      "label": {
-        "en": "alarm panels",
-        "pt-BR": "painéis de alarme"
       }
     },
     {
@@ -317,5 +310,9 @@
         "pt-BR": "Eu e o Igor nunca trabalhamos juntos, mas posso garantir todas as habilidades técnicas e complementares que ele possui. Por diversos momentos da nossa jornada, promovemos horas de debates sobre diversos temas que transitavam entre o tático, operacional e estratégico referentes a gestão de times e software. Seu interesse por tecnologias emergentes e curta curva de aprendizado sempre me chamaram a atenção como diferenciais. É um excelente comunicador e defende seus pontos com maestria, sendo peça fundamental em qualquer organização."
       }
     }
-  ]
+  ],
+  "heroLead": {
+    "en": "I build AI-native cloud platforms across security, smart home, and multimedia that help people live safer, better lives.",
+    "pt-BR": "Construo plataformas em nuvem AI-native de segurança, casa inteligente e multimídia que ajudam pessoas a viverem de forma mais segura e com mais qualidade."
+  }
 }
