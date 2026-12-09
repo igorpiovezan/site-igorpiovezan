@@ -38,6 +38,8 @@ CV_CONTACT_OK = {
     "assets/cv/igor-piovezan-linkedin-pt-br.pdf",
     ".agent-input/igor-piovezan-linkedin-en.pdf",
     ".agent-input/linkedin-profile-en-2026-11-22.txt",
+    # Official USJ public approved list (image-only PDF); byte noise matches the email pattern.
+    "assets/docs/usj-acafe-2015-1-edital-051-2014-aprovados.pdf",
 }
 PUBLISHED_EMAIL_FILES = {"content/site.json"}
 
