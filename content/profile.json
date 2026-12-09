@@ -22,12 +22,12 @@
     }
   },
   "description": {
-    "en": "Igor Agenor Piovezan is the CTO at Segware. He leads 100+ tech professionals on AI-native platforms for electronic security, video monitoring, access control, remote concierge, and IoT, helping more than 16 million people. He connects technology, people, and projects, from cloud and AWS architecture to the products in production.",
-    "pt-BR": "Igor Agenor Piovezan é o CTO da Segware. Ele lidera mais de 100 profissionais de tecnologia em plataformas AI-native de segurança eletrônica, videomonitoramento, controle de acesso, portaria remota e IoT, ajudando mais de 16 milhões de pessoas. Ele conecta tecnologia, pessoas e projetos, da arquitetura em nuvem e AWS aos produtos em produção."
+    "en": "Igor Agenor Piovezan is the CTO at Segware. He leads 100+ tech professionals and the leaders who lead them, on large-scale distributed systems for 16M+ people: AI-native platforms for electronic security, video monitoring, access control, remote concierge, and IoT. He connects technology, people, and projects, from cloud and AWS architecture to the products in production.",
+    "pt-BR": "Igor Agenor Piovezan é o CTO da Segware. Ele lidera mais de 100 profissionais de tecnologia e os líderes desses times, em sistemas distribuídos de grande escala para mais de 16 milhões de pessoas: plataformas AI-native de segurança eletrônica, videomonitoramento, controle de acesso, portaria remota e IoT. Ele conecta tecnologia, pessoas e projetos, da arquitetura em nuvem e AWS aos produtos em produção."
   },
   "headline": {
-    "en": "CTO at Segware. I lead 100+ tech professionals on AI-native platforms for electronic security, video monitoring, access control, remote concierge, and IoT, helping more than 16 million people.",
-    "pt-BR": "CTO da Segware. Lidero mais de 100 profissionais de tecnologia em plataformas AI-native de segurança eletrônica, videomonitoramento, controle de acesso, portaria remota e IoT, ajudando mais de 16 milhões de pessoas."
+    "en": "CTO at Segware | I lead 100+ tech professionals and the leaders who lead them | Large-scale distributed systems for 16M+ people | AWS | AI First | 6x AWS re:Invent",
+    "pt-BR": "CTO da Segware | Lidero mais de 100 profissionais de tecnologia e os líderes desses times | Sistemas distribuídos de grande escala para mais de 16 milhões de pessoas | AWS | AI First | 6 vezes no AWS re:Invent"
   },
   "tagline": {
     "en": [
@@ -86,23 +86,31 @@
     ]
   },
   "metaDescription": {
-    "en": "Igor Agenor Piovezan, CTO at Segware. I lead 100+ tech professionals on AI-native platforms for security, video, access, and IoT that serve 16 million+ people.",
-    "pt-BR": "Igor Agenor Piovezan, CTO da Segware. Lidero mais de 100 profissionais de tecnologia em plataformas AI-native de segurança, vídeo, acesso e IoT que atendem mais de 16 milhões de pessoas."
+    "en": "Igor Agenor Piovezan, CTO at Segware. I lead 100+ tech professionals and their leaders on large-scale cloud platforms that serve 16M+ people.",
+    "pt-BR": "Igor Agenor Piovezan, CTO da Segware. Lidero mais de 100 profissionais de tecnologia e seus líderes em plataformas de nuvem de grande escala que atendem mais de 16 milhões de pessoas."
   },
   "about": {
     "en": [
-      "I'm the CTO of Segware. The company works in electronic security, video monitoring, multifamily systems for smart condos, VoIP, access control, remote concierge, condo convenience, and IoT integrations. I have spent 15+ years in technology, including more than a decade from full-stack developer to CTO, and I lead that work end to end across software, cloud infrastructure, and hardware.",
-      "I lead 100+ tech professionals across Technology, People, and Projects, and I connect C-level strategy with the teams who deliver it. The mindset is AI First: artificial intelligence is part of how we design products, processes, and decisions.",
-      "The platforms serve more than 16 million users. They process real-time data from half a million alarm panels, hundreds of thousands of access-control devices, and hundreds of thousands of video channels on cameras, DVRs, and NVRs. Predictive models have cut burglaries and false alarms across billions of events. I treat cost as an engineering metric, from per-customer telemetry billing to vendor negotiation and margin, and I build teams and new leaders around autonomy, quality, and innovation.",
-      "I stay hands-on when the decision needs it: architecture, code planned with AI at each step, and time with the team reading, reviewing, writing, and deciding what comes next. A CTO's job here is to hold technology, product, people, and the business on one vision, with speed today and sustainability tomorrow.",
-      "Background: MIT Professional Education in Technology Management, certifications from AWS and MongoDB, and six AWS re:Invent conferences."
+      "I lead engineering at scale. As CTO of Segware, I lead 100+ tech professionals across Technology, People, and Projects, including the leaders who lead them. I coach engineers, promote them into leaders, and hold every team to clear KPIs for quality, delivery, and cost.",
+      "Our cloud platforms for electronic security, video monitoring, access control, remote concierge, and IoT serve more than 16 million people. They process real-time data from 500,000 alarm panels and 10 million sensors for monitoring centers that run around the clock, and they connect 2 million+ IoT devices.",
+      "What I bring:",
+      "People: I build teams and develop new leaders, from team lead to tribe coordinator, in a culture of autonomy, quality, and ownership.",
+      "Scale and reliability: distributed, multi-region SaaS and IoT systems on AWS, designed for throughput, reliability, and cost.",
+      "Hands-on depth: I join architecture and design reviews, read code and pull requests, and go to the root cause when it matters.",
+      "Product partnership: I work with product, projects, and the business on roadmaps, OKRs, and priorities, and I report results against the plan.",
+      "Customers: predictive AI models on billions of events cut burglaries and false alarms, and a generative AI case with RealCloud cut operator response time by more than 50%.",
+      "15+ years in technology, from full-stack developer (Java, Python, JavaScript) to CTO. AWS: speaker at AWS Summit São Paulo, six re:Invent conferences, AWS Certified Database – Specialty and Cloud Practitioner. MIT Professional Education in Technology Management. MongoDB Certified DBA. AI First: AI is part of how my teams design, review, and ship."
     ],
     "pt-BR": [
-      "Sou o CTO da Segware. A empresa atua em segurança eletrônica, videomonitoramento, sistemas multifamiliares para condomínios inteligentes, VoIP, controle de acesso, portaria remota, conveniência no condomínio e integrações de IoT. São mais de 15 anos em tecnologia, incluindo mais de uma década de desenvolvedor full-stack a CTO, e eu conduzo esse trabalho de ponta a ponta, em software, infraestrutura de nuvem e hardware.",
-      "Lidero mais de 100 profissionais de tecnologia nos pilares de Tecnologia, Pessoas e Projetos, e conecto a estratégia do C-level aos times que entregam. A mentalidade é AI First: a inteligência artificial entra no desenho dos produtos, dos processos e das decisões.",
-      "As plataformas atendem mais de 16 milhões de usuários. Elas processam dados em tempo real de meio milhão de painéis de alarme, centenas de milhares de dispositivos de controle de acesso e centenas de milhares de canais de vídeo em câmeras, DVRs e NVRs. Modelos preditivos reduziram furtos e falsos alarmes ao longo de bilhões de eventos. Trato custo como métrica de engenharia, do faturamento por telemetria e por cliente à negociação com fornecedores e à margem, e formo times e novas lideranças com autonomia, qualidade e inovação.",
-      "Fico perto do trabalho quando a decisão pede: arquitetura, código planejado com IA em cada etapa, e tempo com o time para ler, revisar, escrever e decidir o que vem depois. O papel do CTO aqui é manter tecnologia, produto, pessoas e negócio na mesma visão, com velocidade hoje e sustentabilidade amanhã.",
-      "Formação: MIT Professional Education em Technology Management, certificações da AWS e da MongoDB, e seis participações no AWS re:Invent."
+      "Lidero engenharia em escala. Como CTO da Segware, lidero mais de 100 profissionais de tecnologia nos pilares de Tecnologia, Pessoas e Projetos, incluindo os líderes desses times. Faço coaching com engenheiros, promovo pessoas a lideranças e acompanho cada time com KPIs claros de qualidade, entrega e custo.",
+      "As plataformas em nuvem da Segware para segurança eletrônica, videomonitoramento, controle de acesso, portaria remota e IoT atendem mais de 16 milhões de pessoas. Elas processam dados em tempo real de 500 mil painéis de alarme e 10 milhões de sensores para centrais de monitoramento que operam 24 horas, e conectam mais de 2 milhões de dispositivos IoT.",
+      "O que eu levo:",
+      "Pessoas: formo times e desenvolvo novas lideranças, de líder de time a coordenador de tribo, em uma cultura de autonomia, qualidade e responsabilidade.",
+      "Escala e confiabilidade: sistemas distribuídos e multirregião de SaaS e IoT na AWS, desenhados para vazão, confiabilidade e custo.",
+      "Profundidade prática: participo de revisões de arquitetura e design, leio código e pull requests e vou à causa raiz quando importa.",
+      "Parceria com produto: trabalho com produto, projetos e o negócio em roadmaps, OKRs e prioridades, e reporto os resultados contra o plano.",
+      "Clientes: modelos preditivos de IA em bilhões de eventos reduziram furtos e falsos alarmes, e um caso de IA generativa com a RealCloud reduziu em mais de 50% o tempo de resposta dos operadores.",
+      "15+ anos em tecnologia, de desenvolvedor full-stack (Java, Python, JavaScript) a CTO. AWS: speaker no AWS Summit São Paulo, seis participações no re:Invent, AWS Certified Database – Specialty e Cloud Practitioner. MIT Professional Education em Technology Management. MongoDB Certified DBA. AI First: a IA faz parte de como meus times desenham, revisam e entregam."
     ]
   },
   "impact": [
@@ -121,17 +129,17 @@
       }
     },
     {
+      "value": "500K",
+      "label": {
+        "en": "alarm panels",
+        "pt-BR": "painéis de alarme"
+      }
+    },
+    {
       "value": "2M+",
       "label": {
         "en": "IoT devices",
         "pt-BR": "dispositivos IoT"
-      }
-    },
-    {
-      "value": "15+",
-      "label": {
-        "en": "years in technology",
-        "pt-BR": "anos em tecnologia"
       }
     }
   ],

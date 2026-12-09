@@ -64,21 +64,23 @@
         "pt-BR": "São Paulo, Brasil"
       },
       "summary": {
-        "en": "Leads 100+ people, including spec-driven development with AI for more than 100 software developers. Sets enterprise governance for the AI ecosystem and raises intermediate leaders into tribe coordinators, with domain ownership of strategy, people, and delivery, and with clear KPIs. Stays with the models, the agents, and the path from pull request to production. Continuous AI operation and FinOps sit on the same scorecard.",
-        "pt-BR": "Lidera mais de 100 pessoas, incluindo a adoção de desenvolvimento orientado a especificação com IA para mais de 100 desenvolvedores de software. Define a governança corporativa do ecossistema de IA e eleva lideranças intermediárias a coordenadores de tribo, com autonomia de domínio sobre estratégia, pessoas e entrega, e com KPIs claros. Segue perto dos modelos, dos agentes e do caminho do pull request à produção. A operação contínua de IA e o FinOps ficam no mesmo painel."
+        "en": "Heads the Technology, People, and Projects pillars at Segware.",
+        "pt-BR": "À frente dos pilares de Tecnologia, Pessoas e Projetos na Segware."
       },
       "highlights": {
         "en": [
-          "AI-embedded software lifecycle, with multi-model review on every pull request and in CI.",
-          "Agents connected to cloud, repositories, CI/CD, observability, ticketing, email, chat, and internal systems.",
-          "Nova Sonic 2 for bidirectional audio and video in the same model context, with smaller language and video models where they cost less.",
-          "Daily use of the OpenAI, Anthropic, xAI, and Kiro stacks, including Grok, Claude, Codex, Cursor, and Kiro."
+          "Leads 100+ people across Technology, People, and Projects, with leaders at each level and clear KPIs. Raises intermediate leaders into tribe coordinators with ownership of strategy, people, and delivery.",
+          "Brought spec-driven development with AI to 100+ software developers: an AI-embedded SDLC with multi-model review on every pull request and in CI.",
+          "Set enterprise governance for the AI ecosystem: guardrails, privacy, and cost (FinOps) on the same scorecard as delivery.",
+          "Put generative AI in production on AWS: SIGMA AI on Amazon Bedrock with RealCloud cut operator response time by more than 50%, and a voice concierge runs on Amazon Nova Sonic.",
+          "Connected agents to cloud, repositories, CI/CD, observability, ticketing, and internal systems, across the OpenAI, Anthropic, xAI, and Kiro stacks."
         ],
         "pt-BR": [
-          "Ciclo de software com IA incorporada, e revisão multimodelo em todo pull request e na CI.",
-          "Agentes conectados a nuvem, repositórios, CI/CD, observabilidade, chamados, e-mail, chat e sistemas internos.",
-          "Nova Sonic 2 para áudio e vídeo bidirecionais no mesmo contexto de modelo, com modelos menores de linguagem e de vídeo quando custam menos.",
-          "Uso diário das stacks da OpenAI, da Anthropic, da xAI e do Kiro, incluindo Grok, Claude, Codex, Cursor e Kiro."
+          "Lidera mais de 100 pessoas nos pilares de Tecnologia, Pessoas e Projetos, com lideranças em cada nível e KPIs claros. Eleva lideranças intermediárias a coordenadores de tribo, com responsabilidade sobre estratégia, pessoas e entrega.",
+          "Levou o desenvolvimento orientado a especificação com IA a mais de 100 desenvolvedores: ciclo de software com IA incorporada e revisão multimodelo em todo pull request e na CI.",
+          "Definiu a governança corporativa do ecossistema de IA: guardrails, privacidade e custo (FinOps) no mesmo painel de resultados da entrega.",
+          "Colocou IA generativa em produção na AWS: o SIGMA AI no Amazon Bedrock, com a RealCloud, reduziu em mais de 50% o tempo de resposta dos operadores, e um concierge de voz roda no Amazon Nova Sonic.",
+          "Conectou agentes a nuvem, repositórios, CI/CD, observabilidade, chamados e sistemas internos, nas stacks da OpenAI, Anthropic, xAI e Kiro."
         ]
       },
       "technologies": [
@@ -134,16 +136,16 @@
       },
       "highlights": {
         "en": [
-          "Alarm monitoring: real-time data from 500,000 alarm panels and 10 million sensors for tens of thousands of around-the-clock users, with shorter response on critical events.",
-          "Cloud video monitoring: a scalable system with two-way audio, built for global deployment of large camera fleets.",
-          "Access control: hardware integration and facial recognition, improving daily life for more than a million condo residents.",
-          "AI: predictive models for alarm events at that scale."
+          "Delivered real-time data from 500,000 alarm panels and 10 million sensors to tens of thousands of around-the-clock users, with shorter response on critical events.",
+          "Built cloud video monitoring with two-way audio for large camera fleets, designed for global deployment.",
+          "Improved daily life for 1M+ condo residents with access control: hardware integration and facial recognition.",
+          "Shipped predictive models for alarm events across billions of events."
         ],
         "pt-BR": [
-          "Monitoramento de alarmes: dados em tempo real de 500 mil painéis e 10 milhões de sensores para dezenas de milhares de usuários em operação 24 horas, com menor tempo de resposta em eventos críticos.",
-          "Videomonitoramento em nuvem: um sistema escalável, com áudio bidirecional, preparado para implantação global de grandes frotas de câmeras.",
-          "Controle de acesso: integração de hardware e reconhecimento facial, melhorando o dia a dia de mais de um milhão de moradores de condomínios.",
-          "IA: modelos preditivos para eventos de alarme nessa escala."
+          "Entregou dados em tempo real de 500 mil painéis de alarme e 10 milhões de sensores a dezenas de milhares de usuários em operação 24 horas, com menor tempo de resposta em eventos críticos.",
+          "Construiu videomonitoramento em nuvem com áudio bidirecional para grandes frotas de câmeras, preparado para implantação global.",
+          "Melhorou o dia a dia de mais de 1 milhão de moradores de condomínios com controle de acesso: integração de hardware e reconhecimento facial.",
+          "Colocou em produção modelos preditivos para eventos de alarme em bilhões de eventos."
         ]
       },
       "technologies": []
@@ -564,8 +566,12 @@
         "pt-BR": "Construiu e operou software ao longo de todo o caminho do projeto. O trabalho cobriu sistemas distribuídos, big data, IoT e SaaS: arquitetura, bases de dados, testes e release."
       },
       "highlights": {
-        "en": [],
-        "pt-BR": []
+        "en": [
+          "Java and Spring services for multi-region SaaS and IoT, built with microservices, TDD, and blue/green and canary releases."
+        ],
+        "pt-BR": [
+          "Serviços em Java e Spring para SaaS e IoT multirregião, construídos com microsserviços, TDD e releases blue/green e canary."
+        ]
       },
       "technologies": [
         "DynamoDB",

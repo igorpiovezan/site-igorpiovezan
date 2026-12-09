@@ -193,18 +193,6 @@
         "name": "IT governance"
       },
       {
-        "name": "VoIP"
-      },
-      {
-        "name": "Telecommunications"
-      },
-      {
-        "name": "Computer Networks"
-      },
-      {
-        "name": "Overclocking"
-      },
-      {
         "name": "Cloud Computing"
       },
       {
@@ -224,16 +212,6 @@
       },
       {
         "name": "Functional programming"
-      },
-      {
-        "name": "Monoliths"
-      },
-      {
-        "name": "Responsive design"
-      },
-      {
-        "name": "Microsoft Excel",
-        "logo": "excel"
       }
     ]
   },
@@ -824,6 +802,18 @@
       },
       {
         "name": "Backup"
+      },
+      {
+        "name": "VoIP"
+      },
+      {
+        "name": "Telecommunications"
+      },
+      {
+        "name": "Computer Networks"
+      },
+      {
+        "name": "Monoliths"
       }
     ]
   },
@@ -1015,6 +1005,10 @@
       {
         "name": "RDS",
         "logo": "aws-rds"
+      },
+      {
+        "name": "Microsoft Excel",
+        "logo": "excel"
       }
     ]
   },
@@ -1539,6 +1533,9 @@
       },
       {
         "name": "Compass"
+      },
+      {
+        "name": "Responsive design"
       }
     ]
   },
