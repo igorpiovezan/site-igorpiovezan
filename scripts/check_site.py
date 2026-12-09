@@ -162,6 +162,8 @@ def check_prod(out: Path) -> None:
     for html in pages.values():
         for match in re.findall(r'(?:src|href)="(/assets/[^"]+)"', html):
             name = match.rsplit("/", 1)[-1]
+            if match.startswith("/assets/docs/"):
+                continue  # public documents keep a stable, readable name
             if not re.search(r"-[0-9a-f]{10}\.", name):
                 fail(f"asset is not content-hashed: {match}")
             if not (out / match.lstrip("/")).is_file():

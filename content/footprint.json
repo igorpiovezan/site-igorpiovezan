@@ -269,16 +269,30 @@
         "pt-BR": "aos 18 anos"
       },
       "summary": {
-        "en": "Approved in the entrance exam. Studied systems analysis and development at Centro Universitário Municipal de São José (USJ), a public municipal college, from 2015 to 2017.",
-        "pt-BR": "Aprovado no exame de ingresso. Estudou análise e desenvolvimento de sistemas no Centro Universitário Municipal de São José (USJ), centro universitário público municipal, de 2015 a 2017."
+        "en": "Ranked 2nd in the ACAFE entrance exam (Vestibular de Verão 2015/1) for Systems Analysis and Development at USJ, a public municipal college; studied there from 2015 to 2017.",
+        "pt-BR": "2º colocado no Vestibular de Verão ACAFE 2015/1 para Análise e Desenvolvimento de Sistemas na USJ, centro universitário público municipal; estudou de 2015 a 2017."
       },
       "links": [
         {
           "label": {
-            "en": "Education record",
-            "pt-BR": "Registro de formação"
+            "en": "Official approved list (PDF)",
+            "pt-BR": "Lista oficial de aprovados (PDF)"
           },
-          "url": "https://www.linkedin.com/in/igorpiovezan/details/education/"
+          "url": "/assets/docs/usj-acafe-2015-1-edital-051-2014-aprovados.pdf"
+        },
+        {
+          "label": {
+            "en": "Official source",
+            "pt-BR": "Fonte oficial"
+          },
+          "url": "https://usj.edu.br/wp-content/uploads/2015/05/Edital_051_2014_USJ___Convocacao_Aprovados_Vestibular-1.pdf"
+        },
+        {
+          "label": {
+            "en": "Archived copy",
+            "pt-BR": "Cópia arquivada"
+          },
+          "url": "https://web.archive.org/web/20160802002141/https://usj.edu.br/wp-content/uploads/2015/05/Edital_051_2014_USJ___Convocacao_Aprovados_Vestibular-1.pdf"
         }
       ]
     }

@@ -275,11 +275,15 @@ def load_cvs(dest_dir: Path) -> list[dict]:
     return found
 
 
-def cv_links(assets) -> str:
+def cv_links(assets, lang: str = "en") -> str:
+    """On the PT-BR page the Portuguese CV comes first."""
+    cvs = list(assets.get("cvs") or [])
+    if lang == "pt-BR":
+        cvs.sort(key=lambda item: item["lang"] != "pt-BR")
     return "".join(
         f'<a href="{e(item["href"])}" download="{e(item["download"])}" '
         f'lang="{e(item["lang"])}" hreflang="{e(item["lang"])}">{e(item["label"])}</a>'
-        for item in assets.get("cvs") or []
+        for item in cvs
     )
 
 
@@ -1307,7 +1311,7 @@ def render_hero(bundle, lang, assets) -> str:
         f'{marked_link(assets, bundle["site"]["linkedin"], "LinkedIn", "linkedin")}'
         f'<a href="mailto:{e(bundle["site"]["email"])}">{e(bundle["site"]["email"])}</a>'
         f'<a href="{e(bundle["site"]["whatsapp"])}" rel="noopener noreferrer">{e(ui(bundle, lang, "whatsapp"))}</a>'
-        f'{cv_links(assets)}'
+        f'{cv_links(assets, lang)}'
         f'<a href="#igor">{e(ui(bundle, lang, "publicStills"))}</a>'
         "</p></div>"
         f'<ul class="proof" aria-label="{e(ui(bundle, lang, "impactTitle"))}">{stats}</ul>'
@@ -2183,6 +2187,12 @@ def build(env: str, out: Path) -> None:
         shutil.rmtree(out)
     assets_dir = out / "assets"
     assets_dir.mkdir(parents=True)
+    docs_src = ASSETS / "docs"
+    if docs_src.is_dir():
+        (assets_dir / "docs").mkdir(exist_ok=True)
+        for doc in sorted(docs_src.iterdir()):
+            if doc.is_file():
+                shutil.copyfile(doc, assets_dir / "docs" / doc.name)
     media = json.loads((ASSETS / "media.json").read_text(encoding="utf-8"))
     hero_img = sharp_asset(ASSETS / media["hero"]["file"], assets_dir, media["hero"]["width"], media["hero"]["height"])
     assets = {
