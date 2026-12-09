@@ -1305,7 +1305,7 @@ def render_hero(bundle, lang, assets) -> str:
         '<h1><span class="name-line">Igor Agenor</span> <span class="name-line">Piovezan</span></h1>'
         f'{hero_headline(profile, lang)}'
         f'<p class="who-q">{e(ui(bundle, lang, "whoQuestion"))}</p>'
-        f'<p class="who">{e(text(profile["description"], lang))}</p>'
+        f'<p class="who">{e(text(profile.get("heroLead") or profile["description"], lang))}</p>'
         f'<p class="lede">{e(text(profile["location"]["label"], lang))}</p>'
         '<p class="hero-actions">'
         f'{marked_link(assets, bundle["site"]["linkedin"], "LinkedIn", "linkedin")}'

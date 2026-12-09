@@ -129,13 +129,6 @@
       }
     },
     {
-      "value": "500K",
-      "label": {
-        "en": "alarm panels",
-        "pt-BR": "painéis de alarme"
-      }
-    },
-    {
       "value": "2M+",
       "label": {
         "en": "IoT devices",
@@ -317,5 +310,9 @@
         "pt-BR": "Eu e o Igor nunca trabalhamos juntos, mas posso garantir todas as habilidades técnicas e complementares que ele possui. Por diversos momentos da nossa jornada, promovemos horas de debates sobre diversos temas que transitavam entre o tático, operacional e estratégico referentes a gestão de times e software. Seu interesse por tecnologias emergentes e curta curva de aprendizado sempre me chamaram a atenção como diferenciais. É um excelente comunicador e defende seus pontos com maestria, sendo peça fundamental em qualquer organização."
       }
     }
-  ]
+  ],
+  "heroLead": {
+    "en": "I build AI-native cloud platforms across security, smart home, and multimedia that help people live safer, better lives.",
+    "pt-BR": "Construo plataformas em nuvem AI-native de segurança, casa inteligente e multimídia que ajudam pessoas a viverem de forma mais segura e com mais qualidade."
+  }
 }
