@@ -1253,6 +1253,14 @@ def badge_for(assets, url: str):
     return None
 
 
+def hero_headline(profile, lang) -> str:
+    """The exact LinkedIn headline. Each pipe stays at the end of its line, never at the start of the next."""
+    parts = [part.strip() for part in text(profile["headline"], lang).split("|") if part.strip()]
+    sep = '<span class="sep" aria-hidden="true"> |</span>'
+    spans = [f"<span>{e(part)}{sep if i < len(parts) - 1 else ''}</span>" for i, part in enumerate(parts)]
+    return '<p class="hero-headline">' + " ".join(spans) + "</p>"
+
+
 def render_hero(bundle, lang, assets) -> str:
     profile = bundle["profile"]
     ready = bool(assets.get("portrait"))
@@ -1291,6 +1299,7 @@ def render_hero(bundle, lang, assets) -> str:
         f'<p class="kicker">{e(text(profile["jobTitle"], lang))}, {e(profile["worksFor"]["name"])}</p>'
         f'<div class="hero-employer">{employer}</div>'
         '<h1><span class="name-line">Igor Agenor</span> <span class="name-line">Piovezan</span></h1>'
+        f'{hero_headline(profile, lang)}'
         f'<p class="who-q">{e(ui(bundle, lang, "whoQuestion"))}</p>'
         f'<p class="who">{e(text(profile["description"], lang))}</p>'
         f'<p class="lede">{e(text(profile["location"]["label"], lang))}</p>'
