@@ -218,7 +218,7 @@
       }
       button.hidden = false;
       button.setAttribute("aria-expanded", open ? "true" : "false");
-      button.setAttribute("aria-label", open ? lessLabel : phrase(host, total));
+      button.setAttribute("aria-label", open ? lessLabel : ("+" + hiddenCount + ". " + phrase(host, total)));
       button.querySelector(".tile-more-label").textContent = open ? lessLabel : ("+" + hiddenCount);
       if (openState) openState.set(host, open);
     }

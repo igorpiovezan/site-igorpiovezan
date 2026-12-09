@@ -3501,6 +3501,14 @@
       "match": "2e9b834e-0d50-4543-af3a-1e5b232c81af"
     },
     {
+      "id": "aws-cloud-practitioner",
+      "file": "badges/aws-cloud-practitioner.webp",
+      "width": 480,
+      "height": 480,
+      "source": "https://images.credly.com/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png",
+      "match": "74584c30-2541-4bd1-9872-9f9a268094a5"
+    },
+    {
       "id": "mongodb-dba",
       "file": "badges/mongodb-dba.webp",
       "width": 480,

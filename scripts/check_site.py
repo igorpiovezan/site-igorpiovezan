@@ -114,8 +114,14 @@ def check_prod(out: Path) -> None:
             if disclaimer not in html:
                 fail(f"{name} must keep the organizations context line")
             hero = html[html.find('<section class="hero"'):html.find('id="about"')]
-            if "I lead 100+" in hero or "Lidero mais de 100 profissionais de tecnologia em plataformas AI-native de segurança eletrônica" in hero:
+            if "I lead 100+ tech professionals on AI-native platforms" in hero or "Lidero mais de 100 profissionais de tecnologia em plataformas AI-native de segurança eletrônica" in hero:
                 fail(f"{name} hero still repeats the old summary")
+            profile_headline = json.loads((ROOT / "content" / "profile.json").read_text(encoding="utf-8"))["headline"]
+            wanted = profile_headline["en" if name == "index.html" else "pt-BR"]
+            hero_text = re.sub(r"<[^>]+>", "", hero)
+            hero_text = re.sub(r"\s+", " ", hero_text.replace("&amp;", "&"))
+            if wanted not in hero_text:
+                fail(f"{name} hero must show the exact LinkedIn headline")
             if not media.get("portrait"):
                 expected = "Portrait reserved" if name == "index.html" else "Retrato reservado"
                 if expected not in html:
