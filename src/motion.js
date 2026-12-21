@@ -340,13 +340,19 @@
 
   function spawnStar(host) {
     var star = document.createElement("span");
+    var narrow = window.innerWidth < 700;
+    var r = Math.random;
     star.className = "star";
     star.setAttribute("aria-hidden", "true");
-    star.style.top = (4 + Math.random() * 18) + "%";
-    star.style.setProperty("--star-angle", (-12 - Math.random() * 14) + "deg");
-    star.style.setProperty("--star-from", (2 + Math.random() * 8) + "vh");
-    star.style.setProperty("--star-mid", (10 + Math.random() * 8) + "vh");
-    star.style.setProperty("--star-to", (-4 + Math.random() * 8) + "vh");
+    // Start in the left part of the sky, travel up and to the right, fade before the portrait.
+    star.style.top = (1 + r() * 9) + "%";
+    star.style.setProperty("--star-x0", (-6 + r() * 22) + "vw");
+    star.style.setProperty("--star-x1", ((narrow ? 62 : 50) + r() * 12) + "vw");
+    star.style.setProperty("--star-angle", (-10 - r() * 12) + "deg");
+    star.style.setProperty("--star-from", (2 + r() * 6) + "vh");
+    star.style.setProperty("--star-to", (-2 + r() * 8) + "vh");
+    star.style.setProperty("--star-len", ((narrow ? 11 : 22) + r() * (narrow ? 5 : 12)) + "rem");
+    star.style.setProperty("--star-dur", (2.1 + r() * 0.9) + "s");
     host.appendChild(star);
     star.addEventListener("animationend", function () {
       if (star.parentNode) star.parentNode.removeChild(star);
@@ -354,15 +360,18 @@
   }
 
   function setupSky(host) {
-    window.setTimeout(function () { spawnStar(host); }, 1100);
-    function later() {
-      var wait = 8000 + Math.random() * 8000;
-      window.setTimeout(function () {
-        spawnStar(host);
-        later();
+    var timer = 0;
+    function later(first) {
+      var wait = first ? 1100 : 7000 + Math.random() * 9000;
+      timer = window.setTimeout(function () {
+        if (!document.hidden) spawnStar(host);
+        later(false);
       }, wait);
     }
-    later();
+    document.addEventListener("visibilitychange", function () {
+      host.classList.toggle("is-sky-paused", document.hidden);
+    });
+    later(true);
   }
 
   function setupReplay(host) {
