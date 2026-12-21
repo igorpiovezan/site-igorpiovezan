@@ -338,40 +338,229 @@
     });
   }
 
-  function spawnStar(host) {
-    var star = document.createElement("span");
-    var narrow = window.innerWidth < 700;
-    var r = Math.random;
-    star.className = "star";
-    star.setAttribute("aria-hidden", "true");
-    // Start in the left part of the sky, travel up and to the right, fade before the portrait.
-    star.style.top = (1 + r() * 9) + "%";
-    star.style.setProperty("--star-x0", (-6 + r() * 22) + "vw");
-    star.style.setProperty("--star-x1", ((narrow ? 62 : 50) + r() * 12) + "vw");
-    star.style.setProperty("--star-angle", (-10 - r() * 12) + "deg");
-    star.style.setProperty("--star-from", (2 + r() * 6) + "vh");
-    star.style.setProperty("--star-to", (-2 + r() * 8) + "vh");
-    star.style.setProperty("--star-len", ((narrow ? 11 : 22) + r() * (narrow ? 5 : 12)) + "rem");
-    star.style.setProperty("--star-dur", (2.1 + r() * 0.9) + "s");
-    host.appendChild(star);
-    star.addEventListener("animationend", function () {
-      if (star.parentNode) star.parentNode.removeChild(star);
-    });
-  }
-
+  // Realistic meteor on a HiDPI canvas. Draws only while a meteor (or its afterglow) is on screen.
   function setupSky(host) {
-    var timer = 0;
-    function later(first) {
-      var wait = first ? 1100 : 7000 + Math.random() * 9000;
-      timer = window.setTimeout(function () {
-        if (!document.hidden) spawnStar(host);
-        later(false);
-      }, wait);
+    var canvas = document.createElement("canvas");
+    canvas.className = "sky";
+    canvas.setAttribute("aria-hidden", "true");
+    host.insertBefore(canvas, host.firstChild);
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    var W = 0, H = 0, dpr = 1;
+    var meteor = null, raf = 0, timer = 0, last = 0, nextAt = 0;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 3);
+      W = host.clientWidth;
+      H = host.clientHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+    resize();
+    window.addEventListener("resize", resize);
+
+    function rel(el) {
+      var hr = host.getBoundingClientRect();
+      var r = el.getBoundingClientRect();
+      return { left: r.left - hr.left, top: r.top - hr.top, right: r.right - hr.left, bottom: r.bottom - hr.top };
+    }
+
+    // Open sky lanes that stay clear of the kicker text, the logo, the portrait and the name.
+    function lanes() {
+      var kicker = host.querySelector(".kicker");
+      var h1 = host.querySelector("h1");
+      if (!kicker || !h1) return [];
+      var rg = document.createRange();
+      rg.selectNodeContents(kicker);
+      var kt = rel(rg);
+      var nameTop = rel(h1).top;
+      var logoEl = host.querySelector(".hero-employer");
+      var logo = logoEl ? rel(logoEl) : null;
+      var pic = host.querySelector(".portrait");
+      var pr = pic ? rel(pic) : null;
+      var sideBySide = pr && pr.left > W * 0.5 && pr.top < nameTop + 120;
+      var out = [];
+      if (sideBySide) {
+        // Right of the kicker text, above the name, left of the portrait.
+        out.push({ x0: kt.right + 28, x1: Math.min(pr.left, W) - 16, y0: 6, y1: nameTop - 12 });
+      } else {
+        // Above the kicker line.
+        out.push({ x0: 12, x1: W - 12, y0: 5, y1: kt.top - 5 });
+        // Right of the logo, between the kicker and the name.
+        var lx = logo ? logo.right + 18 : W * 0.45;
+        if (W - 12 - lx > 120) out.push({ x0: lx, x1: W - 12, y0: kt.bottom + 6, y1: nameTop - 10 });
+      }
+      return out.filter(function (l) { return l.x1 - l.x0 > 90 && l.y1 - l.y0 > 22; });
+    }
+
+    function spawn() {
+      var r = Math.random;
+      var list = lanes();
+      if (!list.length) return;
+      // Prefer the larger lane, but vary.
+      var lane = list.length > 1 && r() < 0.35 ? list[0] : list[list.length - 1];
+      var lw = lane.x1 - lane.x0, lh = lane.y1 - lane.y0;
+      var dir = r() < 0.65 ? 1 : -1;
+      var angle = (18 + r() * 14) * Math.PI / 180;
+      var drop = lh * (0.7 + r() * 0.25);
+      var dist = drop / Math.sin(angle);
+      var maxDist = lw * 0.8;
+      if (dist > maxDist) { dist = maxDist; drop = dist * Math.sin(angle); }
+      var sx = lane.x0 + r() * (lw - dist * Math.cos(angle));
+      var x0 = dir > 0 ? sx : sx + dist * Math.cos(angle);
+      var y0 = lane.y0 + r() * (lh - drop);
+      var bright = 0.72 + r() * 0.28;
+      var sparks = [];
+      var count = bright > 0.82 ? 2 + Math.floor(r() * 3) : 0;
+      for (var i = 0; i < count; i++) {
+        sparks.push({ at: 0.35 + r() * 0.55, off: (r() - 0.5) * 5, drift: 6 + r() * 14, size: 0.35 + r() * 0.45, life: 0.18 + r() * 0.16 });
+      }
+      meteor = {
+        x0: x0, y0: y0, dx: dir * Math.cos(angle), dy: Math.sin(angle), dist: dist,
+        dur: 750 + r() * 500, fade: 160 + r() * 90,
+        tail: dist * (0.6 + r() * 0.2), bright: bright, warm: r() < 0.5,
+        flareAt: 0.55 + r() * 0.15, sparks: sparks, t: 0
+      };
+    }
+
+    function glow(x, y, radius, stops) {
+      var g = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      for (var i = 0; i < stops.length; i++) g.addColorStop(stops[i][0], stops[i][1]);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Hairline trail from `from` to `to` (distance along the path), alpha falling off exponentially behind the head.
+    function trail(m, from, to, alpha, width) {
+      if (to - from < 1 || alpha <= 0.003) return;
+      var n = 36;
+      var halo = m.warm ? "255, 214, 150" : "176, 214, 255";
+      ctx.lineCap = "round";
+      for (var i = 0; i < n; i++) {
+        var a = from + (to - from) * i / n;
+        var b = from + (to - from) * (i + 1) / n;
+        var u = (to - (a + b) / 2) / Math.max(1, to - from); // 0 at head, 1 at tail tip
+        var k = Math.exp(-2.3 * u) * (1 - u);
+        var ax = m.x0 + m.dx * a, ay = m.y0 + m.dy * a;
+        var bx = m.x0 + m.dx * b, by = m.y0 + m.dy * b;
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(bx, by);
+        ctx.strokeStyle = "rgba(" + halo + "," + (alpha * k * 0.22).toFixed(3) + ")";
+        ctx.lineWidth = width * (2.6 - 1.6 * u);
+        ctx.stroke();
+        var mix = Math.min(1, u * 2.2);
+        var cr = Math.round(255 - (255 - (m.warm ? 246 : 196)) * mix);
+        var cg = Math.round(255 - (255 - (m.warm ? 226 : 222)) * mix);
+        var cb = Math.round(255 - (255 - (m.warm ? 190 : 255)) * mix);
+        ctx.strokeStyle = "rgba(" + cr + "," + cg + "," + cb + "," + (alpha * k * 0.95).toFixed(3) + ")";
+        ctx.lineWidth = width * (1 - 0.7 * u);
+        ctx.stroke();
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      var m = meteor;
+      if (!m) return;
+      var p = Math.min(1, m.t / m.dur);
+      var after = Math.max(0, m.t - m.dur) / m.fade; // 0..1 during afterglow
+      var head = m.dist * p;
+      var tailLen = Math.min(m.tail, head) * (p < 0.18 ? 0.4 + 0.6 * p / 0.18 : 1);
+      var flare = 1 + 0.9 * Math.exp(-Math.pow((p - m.flareAt) / 0.07, 2));
+      var born = Math.min(1, p / 0.08);
+      var dying = p > 0.86 ? Math.max(0, 1 - (p - 0.86) / 0.14) : 1;
+      var hx = m.x0 + m.dx * head, hy = m.y0 + m.dy * head;
+
+      if (after <= 0) {
+        trail(m, head - tailLen, head, Math.min(1, m.bright * born * (0.35 + 0.65 * dying) * 1.15), 1.0);
+        var core = m.bright * born * dying * flare;
+        if (core > 0.01) {
+          var halo = m.warm ? "255, 206, 140" : "170, 210, 255";
+          var a1 = Math.min(1, core);
+          glow(hx, hy, 3.5 + 1.8 * flare, [[0, "rgba(" + halo + "," + (0.55 * a1).toFixed(3) + ")"], [0.4, "rgba(" + halo + "," + (0.16 * a1).toFixed(3) + ")"], [1, "rgba(" + halo + ",0)"]]);
+          glow(hx, hy, 1.9, [[0, "rgba(255,255,255," + (0.95 * a1).toFixed(3) + ")"], [0.6, "rgba(255,255,255," + (0.45 * a1).toFixed(3) + ")"], [1, "rgba(255,255,255,0)"]]);
+          ctx.fillStyle = "rgba(255,255,255," + a1.toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.arc(hx, hy, 0.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        // Lingering ionization: the trail stays, thins and fades; the far end dissolves first.
+        var linger = (1 - after) * (1 - after);
+        trail(m, head - tailLen * (1 - 0.6 * after), head, m.bright * 0.45 * linger, 0.8);
+      }
+
+      for (var i = 0; i < m.sparks.length; i++) {
+        var s = m.sparks[i];
+        var age = (m.t - s.at * m.dur) / (s.life * 1000);
+        if (age <= 0 || age >= 1) continue;
+        var base = m.dist * s.at;
+        var sx = m.x0 + m.dx * (base - s.drift * age) - m.dy * s.off;
+        var sy = m.y0 + m.dy * (base - s.drift * age) + m.dx * s.off + 3 * age;
+        ctx.fillStyle = "rgba(255, 236, 200," + ((1 - age) * 0.7 * m.bright).toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(sx, sy, s.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function frame(now) {
+      raf = 0;
+      if (document.hidden) return;
+      var dt = last ? Math.min(64, now - last) : 0;
+      last = now;
+      if (!meteor && now >= nextAt) spawn();
+      if (meteor) {
+        meteor.t += dt;
+        if (meteor.t >= meteor.dur + meteor.fade) {
+          meteor = null;
+          ctx.clearRect(0, 0, W, H);
+          nextAt = now + 6000 + Math.random() * 7000;
+        } else {
+          draw();
+        }
+      }
+      if (meteor || now < nextAt) raf = window.requestAnimationFrame(frame);
+      else schedule();
+    }
+
+    // Quiet interval: no animation frames at all, just one timer.
+    function schedule() {
+      last = 0;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        if (!document.hidden && !raf) raf = window.requestAnimationFrame(frame);
+      }, Math.max(0, nextAt - performance.now()));
+    }
+
+    function start() {
+      if (!raf) raf = window.requestAnimationFrame(frame);
+    }
+
     document.addEventListener("visibilitychange", function () {
-      host.classList.toggle("is-sky-paused", document.hidden);
+      if (document.hidden) {
+        if (raf) window.cancelAnimationFrame(raf);
+        raf = 0;
+        window.clearTimeout(timer);
+      } else {
+        last = 0;
+        if (meteor || performance.now() >= nextAt) start();
+        else schedule();
+      }
     });
-    later(true);
+
+    nextAt = performance.now() + 1500 + Math.random() * 1000;
+    schedule();
+    host.replayMeteor = function () {
+      if (meteor) return;
+      nextAt = performance.now();
+      window.clearTimeout(timer);
+      start();
+    };
   }
 
   function setupReplay(host) {
@@ -390,7 +579,7 @@
           continue;
         }
       }
-      spawnStar(host);
+      if (host.replayMeteor) host.replayMeteor();
     });
   }
 
