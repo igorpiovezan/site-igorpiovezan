@@ -838,7 +838,7 @@ ISSUER_LOGOS = {
     "IT Forum": "itforum",
     "Portal Security Brasil": "portalsecurity",
     "TI Inside": "tiinside",
-    "Engenharia e": "engenhariae",
+    "Engenharia é:": "engenhariae",
     "IA Brasil Notícias": "iabrasil",
     "Credly": "credly",
     "Pensador": "pensador",
