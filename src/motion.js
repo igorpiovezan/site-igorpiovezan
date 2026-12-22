@@ -412,14 +412,14 @@
         var a = from + (to - from) * i / n;
         var b = from + (to - from) * (i + 1) / n;
         var u = (to - (a + b) / 2) / Math.max(1, to - from); // 0 at head, 1 at tail tip
-        var k = Math.exp(-1.7 * u) * (1 - u);
+        var k = Math.exp(-1.1 * u) * (1 - u * u);
         var ax = m.x0 + m.dx * a, ay = m.y0 + m.dy * a;
         var bx = m.x0 + m.dx * b, by = m.y0 + m.dy * b;
         ctx.beginPath();
         ctx.moveTo(ax, ay);
         ctx.lineTo(bx, by);
-        ctx.strokeStyle = "rgba(" + halo + "," + (alpha * k * 0.22).toFixed(3) + ")";
-        ctx.lineWidth = width * (1.9 - 1.2 * u) + 0.5;
+        ctx.strokeStyle = "rgba(" + halo + "," + (alpha * k * 0.34).toFixed(3) + ")";
+        ctx.lineWidth = width * (2.2 - 1.4 * u) + 0.6;
         ctx.stroke();
         var mix = Math.min(1, u * 2.2);
         var cr = Math.round(255 - (255 - 226) * mix);
@@ -451,7 +451,7 @@
           var halo = GOLD;
           var a1 = Math.min(1, core);
           var sc = m.scale;
-          glow(hx, hy, (18 + 5 * flare) * sc, [[0, "rgba(" + halo + "," + (0.6 * a1).toFixed(3) + ")"], [0.35, "rgba(" + halo + "," + (0.26 * a1).toFixed(3) + ")"], [1, "rgba(" + halo + ",0)"]]);
+          glow(hx, hy, (18 + 4.5 * flare) * sc, [[0, "rgba(" + halo + "," + (0.7 * a1).toFixed(3) + ")"], [0.35, "rgba(" + halo + "," + (0.26 * a1).toFixed(3) + ")"], [1, "rgba(" + halo + ",0)"]]);
           glow(hx, hy, (6 + 1.5 * flare) * sc, [[0, "rgba(255,240,210," + (0.9 * a1).toFixed(3) + ")"], [0.6, "rgba(255,232,190," + (0.4 * a1).toFixed(3) + ")"], [1, "rgba(255,232,190,0)"]]);
           ctx.fillStyle = "rgba(255,248,232," + a1.toFixed(3) + ")";
           ctx.beginPath();
