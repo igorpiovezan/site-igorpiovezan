@@ -338,214 +338,96 @@
     });
   }
 
-  // Realistic meteor on a HiDPI canvas. Draws only while a meteor (or its afterglow) is on screen.
+  // Gold shooting star drawn as inline SVG (vector, crisp at any DPR) and moved only by a CSS
+  // transform/opacity animation on the compositor. Pattern: the original site star and Magic UI Meteors (MIT).
   function setupSky(host) {
-    var canvas = document.createElement("canvas");
-    canvas.className = "sky";
-    canvas.setAttribute("aria-hidden", "true");
-    host.insertBefore(canvas, host.firstChild);
-    var ctx = canvas.getContext("2d");
-    var GOLD = "226, 181, 106"; // site brass accent #e2b56a
-    if (!ctx) return;
-    var W = 0, H = 0, dpr = 1;
-    var meteor = null, raf = 0, timer = 0, last = 0, nextAt = 0;
+    var layer = document.createElement("div");
+    layer.className = "sky";
+    layer.setAttribute("aria-hidden", "true");
+    host.appendChild(layer);
+    var uid = 0, timer = 0, current = null, wait = 0;
 
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 3);
-      W = host.clientWidth;
-      H = host.clientHeight;
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    function svg(len, tall, id) {
+      var cy = tall / 2, head = len - tall * 0.42, r = tall * 0.4, core = tall > 50 ? 2.6 : 2.1;
+      return '<svg viewBox="0 0 ' + len + ' ' + tall + '" width="' + len + '" height="' + tall + '">' +
+        '<defs>' +
+        '<linearGradient id="mt' + id + '" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#e2b56a" stop-opacity="0"/>' +
+        '<stop offset="0.45" stop-color="#e2b56a" stop-opacity="0.5"/>' +
+        '<stop offset="0.8" stop-color="#e2b56a" stop-opacity="0.85"/>' +
+        '<stop offset="1" stop-color="#fff1d2" stop-opacity="1"/></linearGradient>' +
+        '<linearGradient id="mg' + id + '" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0.2" stop-color="#e2b56a" stop-opacity="0"/>' +
+        '<stop offset="1" stop-color="#e2b56a" stop-opacity="0.38"/></linearGradient>' +
+        '<radialGradient id="mh' + id + '">' +
+        '<stop offset="0" stop-color="#fff8e8" stop-opacity="1"/>' +
+        '<stop offset="0.22" stop-color="#ffe9bf" stop-opacity="0.85"/>' +
+        '<stop offset="0.5" stop-color="#e2b56a" stop-opacity="0.42"/>' +
+        '<stop offset="1" stop-color="#e2b56a" stop-opacity="0"/></radialGradient>' +
+        '</defs>' +
+        '<polygon points="0,' + cy + ' ' + head + ',' + (cy - tall * 0.075) + ' ' + head + ',' + (cy + tall * 0.075) + '" fill="url(#mg' + id + ')"/>' +
+        '<polygon points="0,' + cy + ' ' + head + ',' + (cy - core) + ' ' + head + ',' + (cy + core) + '" fill="url(#mt' + id + ')"/>' +
+        '<circle cx="' + head + '" cy="' + cy + '" r="' + r + '" fill="url(#mh' + id + ')"/>' +
+        '<circle cx="' + head + '" cy="' + cy + '" r="' + (core * 1.25) + '" fill="#fff8e8"/>' +
+        '</svg>';
     }
-    resize();
-    window.addEventListener("resize", resize);
-    var lastFrame = 0;
 
-    // Free sweep across the hero: full width, upper to mid height, over the text and the photo.
     function spawn() {
+      if (current || document.hidden) return;
       var r = Math.random;
-      var dir = 1; // always left to right
+      var W = host.clientWidth, H = host.clientHeight;
       var mobile = W < 800;
       var run = W * (mobile ? 0.75 + r() * 0.3 : 0.65 + r() * 0.25);
       var top = 6, bottom = H * (mobile ? 0.85 : 0.8);
-      // Keep the 18 to 32 degree fall, but flatten it if the long sweep would not fit the hero height.
-      var angle = Math.min((18 + r() * 14) * Math.PI / 180, Math.atan((bottom - top - 40) / run));
-      angle = Math.max(angle, 8 * Math.PI / 180);
-      var dist = run / Math.cos(angle);
-      var drop = dist * Math.sin(angle);
-      // Start partly off the edge so the sweep crosses the whole screen.
+      var angle = Math.min(18 + r() * 14, Math.atan((bottom - top - 40) / run) * 180 / Math.PI);
+      angle = Math.max(angle, 8);
+      var drop = run * Math.tan(angle * Math.PI / 180);
       var sx = -run * 0.15 + r() * Math.max(0, W + run * 0.3 - run);
-      var x0 = dir > 0 ? sx : sx + run;
       var y0 = top + r() * Math.max(0, bottom - top - drop);
-      var bright = 0.88 + r() * 0.12;
-      var sparks = [];
-      var count = 4 + Math.floor(r() * 4);
-      for (var i = 0; i < count; i++) {
-        sparks.push({ at: 0.3 + r() * 0.6, off: (r() - 0.5) * 12, drift: 8 + r() * 20, size: 0.8 + r() * 0.9, life: 0.22 + r() * 0.2 });
-      }
-      var scale = 1;
-      meteor = {
-        x0: x0, y0: y0, dx: dir * Math.cos(angle), dy: Math.sin(angle), dist: dist, scale: scale,
-        dur: 1100 + r() * 500, fade: 250 + r() * 150,
-        tail: dist * (0.55 + r() * 0.2), width: 3.5 + r() * 1.5, bright: bright,
-        flareAt: 0.55 + r() * 0.15, sparks: sparks, t: 0
-      };
+      var len = Math.round(run * (0.55 + r() * 0.2));
+      var tall = mobile ? 44 : 60;
+      var el = document.createElement("div");
+      el.className = "meteor";
+      el.style.width = len + "px";
+      el.style.height = tall + "px";
+      el.style.top = Math.round(y0 - tall / 2) + "px";
+      el.style.setProperty("--mx0", Math.round(sx - len) + "px");
+      el.style.setProperty("--my0", "0px");
+      el.style.setProperty("--mx1", Math.round(sx + run) + "px");
+      el.style.setProperty("--my1", Math.round(drop) + "px");
+      el.style.setProperty("--mang", angle.toFixed(2) + "deg");
+      el.style.setProperty("--mdur", Math.round(1100 + r() * 500) + "ms");
+      el.innerHTML = svg(len, tall, ++uid);
+      current = el;
+      el.addEventListener("animationend", function () {
+        if (el.parentNode) el.parentNode.removeChild(el);
+        if (current === el) current = null;
+        later(6000 + Math.random() * 4000);
+      });
+      layer.appendChild(el);
     }
 
-    function glow(x, y, radius, stops) {
-      var g = ctx.createRadialGradient(x, y, 0, x, y, radius);
-      for (var i = 0; i < stops.length; i++) g.addColorStop(stops[i][0], stops[i][1]);
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(x, y, radius, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Hairline trail from `from` to `to` (distance along the path), alpha falling off exponentially behind the head.
-    function trail(m, from, to, alpha, width) {
-      if (to - from < 1 || alpha <= 0.003) return;
-      var n = 36;
-      var halo = GOLD;
-      ctx.lineCap = "round";
-      for (var i = 0; i < n; i++) {
-        var a = from + (to - from) * i / n;
-        var b = from + (to - from) * (i + 1) / n;
-        var u = (to - (a + b) / 2) / Math.max(1, to - from); // 0 at head, 1 at tail tip
-        var k = Math.exp(-1.1 * u) * (1 - u * u);
-        var ax = m.x0 + m.dx * a, ay = m.y0 + m.dy * a;
-        var bx = m.x0 + m.dx * b, by = m.y0 + m.dy * b;
-        ctx.beginPath();
-        ctx.moveTo(ax, ay);
-        ctx.lineTo(bx, by);
-        ctx.strokeStyle = "rgba(" + halo + "," + (alpha * k * 0.34).toFixed(3) + ")";
-        ctx.lineWidth = width * (2.2 - 1.4 * u) + 0.6;
-        ctx.stroke();
-        var mix = Math.min(1, u * 2.2);
-        var cr = Math.round(255 - (255 - 226) * mix);
-        var cg = Math.round(250 - (250 - 181) * mix);
-        var cb = Math.round(236 - (236 - 106) * mix);
-        ctx.strokeStyle = "rgba(" + cr + "," + cg + "," + cb + "," + (alpha * k * 0.95).toFixed(3) + ")";
-        ctx.lineWidth = Math.max(0.3, width * Math.pow(1 - u, 1.3));
-        ctx.stroke();
-      }
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      var m = meteor;
-      if (!m) return;
-      var p = Math.min(1, m.t / m.dur);
-      var after = Math.max(0, m.t - m.dur) / m.fade; // 0..1 during afterglow
-      var head = m.dist * p;
-      var tailLen = Math.min(m.tail, head) * (p < 0.18 ? 0.4 + 0.6 * p / 0.18 : 1);
-      var flare = 1 + 1.3 * Math.exp(-Math.pow((p - m.flareAt) / 0.07, 2));
-      var born = Math.min(1, p / 0.08);
-      var dying = p > 0.86 ? Math.max(0, 1 - (p - 0.86) / 0.14) : 1;
-      var hx = m.x0 + m.dx * head, hy = m.y0 + m.dy * head;
-
-      if (after <= 0) {
-        trail(m, head - tailLen, head, Math.min(1, m.bright * born * (0.35 + 0.65 * dying) * 1.15), m.width * m.scale);
-        var core = m.bright * born * dying * flare;
-        if (core > 0.01) {
-          var halo = GOLD;
-          var a1 = Math.min(1, core);
-          var sc = m.scale;
-          glow(hx, hy, (18 + 4.5 * flare) * sc, [[0, "rgba(" + halo + "," + (0.7 * a1).toFixed(3) + ")"], [0.35, "rgba(" + halo + "," + (0.26 * a1).toFixed(3) + ")"], [1, "rgba(" + halo + ",0)"]]);
-          glow(hx, hy, (6 + 1.5 * flare) * sc, [[0, "rgba(255,240,210," + (0.9 * a1).toFixed(3) + ")"], [0.6, "rgba(255,232,190," + (0.4 * a1).toFixed(3) + ")"], [1, "rgba(255,232,190,0)"]]);
-          ctx.fillStyle = "rgba(255,248,232," + a1.toFixed(3) + ")";
-          ctx.beginPath();
-          ctx.arc(hx, hy, (3 + 1.1 * Math.min(1, flare - 1)) * sc, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      } else {
-        // Lingering ionization: the trail stays, thins and fades; the far end dissolves first.
-        var linger = (1 - after) * (1 - after);
-        trail(m, head - tailLen * (1 - 0.6 * after), head, m.bright * 0.6 * linger, m.width * m.scale * 0.8);
-      }
-
-      for (var i = 0; i < m.sparks.length; i++) {
-        var s = m.sparks[i];
-        var age = (m.t - s.at * m.dur) / (s.life * 1000);
-        if (age <= 0 || age >= 1) continue;
-        var base = m.dist * s.at;
-        var sx = m.x0 + m.dx * (base - s.drift * age) - m.dy * s.off;
-        var sy = m.y0 + m.dy * (base - s.drift * age) + m.dx * s.off + 3 * age;
-        glow(sx, sy, s.size * 3.2 * m.scale, [[0, "rgba(" + GOLD + "," + ((1 - age) * 0.55 * m.bright).toFixed(3) + ")"], [1, "rgba(" + GOLD + ",0)"]]);
-        ctx.fillStyle = "rgba(255, 226, 170," + ((1 - age) * 0.9 * m.bright).toFixed(3) + ")";
-        ctx.beginPath();
-        ctx.arc(sx, sy, s.size * m.scale, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    function frame(now) {
-      raf = 0;
-      if (document.hidden) return;
-      lastFrame = performance.now();
-      var dt = last ? Math.min(64, now - last) : 0;
-      last = now;
-      if (!meteor && now >= nextAt) spawn();
-      if (meteor) {
-        meteor.t += dt;
-        if (meteor.t >= meteor.dur + meteor.fade) {
-          meteor = null;
-          ctx.clearRect(0, 0, W, H);
-          nextAt = now + 6000 + Math.random() * 5000;
-        } else {
-          draw();
-        }
-      }
-      if (meteor) raf = window.requestAnimationFrame(frame);
-      else schedule();
-    }
-
-    // Quiet interval: no animation frames at all, just one timer.
-    function schedule() {
-      last = 0;
+    function later(ms) {
+      wait = ms;
       window.clearTimeout(timer);
-      timer = window.setTimeout(function () {
-        timer = 0;
-        if (!document.hidden && !raf) raf = window.requestAnimationFrame(frame);
-      }, Math.max(0, nextAt - performance.now()));
-    }
-
-    function start() {
-      if (!raf) raf = window.requestAnimationFrame(frame);
+      timer = window.setTimeout(function () { timer = 0; spawn(); }, ms);
     }
 
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) {
-        if (raf) window.cancelAnimationFrame(raf);
-        raf = 0;
-        window.clearTimeout(timer);
-        timer = 0;
+        if (timer) { window.clearTimeout(timer); timer = 0; }
+        if (current) current.style.animationPlayState = "paused";
       } else {
-        last = 0;
-        if (meteor || performance.now() >= nextAt) start();
-        else schedule();
+        if (current) current.style.animationPlayState = "running";
+        else if (!timer) later(Math.max(300, wait));
       }
     });
 
-    // Watchdog: if the loop ever stalls (lost timer, dropped frame, bfcache), restart it.
-    window.setInterval(function () {
-      if (document.hidden) return;
-      var now = performance.now();
-      if (raf && now - lastFrame > 2000) { window.cancelAnimationFrame(raf); raf = 0; last = 0; }
-      if (!raf && (meteor || now >= nextAt + 1500)) start();
-      else if (!raf && !timer) schedule();
-    }, 2000);
-    window.addEventListener("pageshow", function () {
-      if (!document.hidden && !raf) { last = 0; if (meteor || performance.now() >= nextAt) start(); else schedule(); }
-    });
-
-    nextAt = performance.now() + 1200 + Math.random() * 800;
-    schedule();
+    later(1200 + Math.random() * 800);
     host.replayMeteor = function () {
-      if (meteor) return;
-      nextAt = performance.now();
+      if (current) return;
       window.clearTimeout(timer);
-      start();
+      spawn();
     };
   }
 

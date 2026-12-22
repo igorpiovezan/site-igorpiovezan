@@ -1647,6 +1647,30 @@ figure.photo { margin: 0; }
     pointer-events: none;
   }
 
+  .meteor {
+    position: absolute;
+    left: 0;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: meteor-pass var(--mdur, 1400ms) cubic-bezier(.3, .1, .4, 1) forwards;
+  }
+
+  .meteor svg { display: block; overflow: visible; }
+
+  @keyframes meteor-pass {
+    0% {
+      opacity: 0;
+      transform: translate3d(var(--mx0), var(--my0), 0) rotate(var(--mang));
+    }
+    10% { opacity: 1; }
+    78% { opacity: 1; }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--mx1), var(--my1), 0) rotate(var(--mang));
+    }
+  }
+
   @media (min-width: 900px) {
     @supports (animation-timeline: scroll(root)) {
       .portrait.is-photo .portrait-frame {
