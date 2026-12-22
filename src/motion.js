@@ -361,56 +361,17 @@
     resize();
     window.addEventListener("resize", resize);
 
-    function rel(el) {
-      var hr = host.getBoundingClientRect();
-      var r = el.getBoundingClientRect();
-      return { left: r.left - hr.left, top: r.top - hr.top, right: r.right - hr.left, bottom: r.bottom - hr.top };
-    }
-
-    // Open sky lanes that stay clear of the kicker text, the logo, the portrait and the name.
-    function lanes() {
-      var kicker = host.querySelector(".kicker");
-      var h1 = host.querySelector("h1");
-      if (!kicker || !h1) return [];
-      var rg = document.createRange();
-      rg.selectNodeContents(kicker);
-      var kt = rel(rg);
-      var nameTop = rel(h1).top;
-      var logoEl = host.querySelector(".hero-employer");
-      var logo = logoEl ? rel(logoEl) : null;
-      var pic = host.querySelector(".portrait");
-      var pr = pic ? rel(pic) : null;
-      var sideBySide = pr && pr.left > W * 0.5 && pr.top < nameTop + 120;
-      var out = [];
-      if (sideBySide) {
-        // Right of the kicker text, above the name, left of the portrait.
-        out.push({ x0: kt.right + 28, x1: Math.min(pr.left, W) - 16, y0: 6, y1: nameTop - 12 });
-      } else {
-        // Above the kicker line.
-        out.push({ x0: 12, x1: W - 12, y0: 5, y1: kt.top - 5 });
-        // Right of the logo, between the kicker and the name.
-        var lx = logo ? logo.right + 18 : W * 0.45;
-        if (W - 12 - lx > 120) out.push({ x0: lx, x1: W - 12, y0: kt.bottom + 6, y1: nameTop - 10 });
-      }
-      return out.filter(function (l) { return l.x1 - l.x0 > 90 && l.y1 - l.y0 > 22; });
-    }
-
+    // Free sweep across the hero: full width, upper to mid height, over the text and the photo.
     function spawn() {
       var r = Math.random;
-      var list = lanes();
-      if (!list.length) return;
-      // Prefer the larger lane, but vary.
-      var lane = list.length > 1 && r() < 0.35 ? list[0] : list[list.length - 1];
-      var lw = lane.x1 - lane.x0, lh = lane.y1 - lane.y0;
       var dir = r() < 0.65 ? 1 : -1;
       var angle = (18 + r() * 14) * Math.PI / 180;
-      var drop = lh * (0.7 + r() * 0.25);
-      var dist = drop / Math.sin(angle);
-      var maxDist = lw * 0.8;
-      if (dist > maxDist) { dist = maxDist; drop = dist * Math.sin(angle); }
-      var sx = lane.x0 + r() * (lw - dist * Math.cos(angle));
-      var x0 = dir > 0 ? sx : sx + dist * Math.cos(angle);
-      var y0 = lane.y0 + r() * (lh - drop);
+      var mid = H * (W < 800 ? 0.8 : 0.65);
+      var dist = Math.min(W * (0.3 + r() * 0.2), (mid - 10) / Math.sin(angle));
+      var run = dist * Math.cos(angle), drop = dist * Math.sin(angle);
+      var sx = 8 + r() * Math.max(0, W - 16 - run);
+      var x0 = dir > 0 ? sx : sx + run;
+      var y0 = 6 + r() * Math.max(0, mid - drop - 6);
       var bright = 0.72 + r() * 0.28;
       var sparks = [];
       var count = bright > 0.82 ? 2 + Math.floor(r() * 3) : 0;
