@@ -1091,7 +1091,6 @@ STACK_LOGOS = {
     "Smart Buildings": "icon-building",
     "Telecommunications": "icon-radio-tower",
     "Computer Networks": "icon-network",
-    "Overclocking": "icon-gauge",
 }
 
 

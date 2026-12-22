@@ -102,7 +102,7 @@
       "• Hands-on depth: architecture reviews, pull requests, and root-cause debugging when it matters.",
       "• Customers: predictive AI on billions of events cut burglaries and false alarms; generative AI in production on Amazon Bedrock (SIGMA AI) cut monitoring-center operator response time by 50%+.",
       "15+ years in technology, from full-stack developer (Java, Python, JavaScript) to CTO. AWS Summit São Paulo speaker, six re:Invent conferences, AWS Certified Database Specialty and Cloud Practitioner. MIT Professional Education in Technology Management. MongoDB Certified DBA. AI First: AI is part of how my teams design, review, and ship.",
-      "Let's connect to talk about engineering leadership, large-scale systems, and AI. https://igorpiovezan.com",
+      "Let's connect to talk about engineering leadership, large-scale systems, and AI.",
       "Website: https://igorpiovezan.com | LinkedIn: https://www.linkedin.com/in/igorpiovezan"
     ],
     "pt-BR": [
@@ -117,7 +117,7 @@
       "• Profundidade prática: revisões de arquitetura, pull requests e causa raiz quando importa.",
       "• Clientes: IA preditiva em bilhões de eventos reduziu furtos e falsos alarmes; IA generativa em produção no Amazon Bedrock (SIGMA AI) reduziu em mais de 50% o tempo de resposta dos operadores nas centrais.",
       "15+ anos em tecnologia, de full-stack developer (Java, Python, JavaScript) a CTO. Speaker no AWS Summit São Paulo, seis re:Invent, AWS Certified Database Specialty e Cloud Practitioner. MIT Professional Education em Technology Management. MongoDB Certified DBA. AI First: a IA faz parte de como meus times desenham, revisam e entregam.",
-      "Vamos nos conectar para falar sobre liderança em engenharia, sistemas de larga escala e IA. https://igorpiovezan.com",
+      "Vamos nos conectar para falar sobre liderança em engenharia, sistemas de larga escala e IA.",
       "Site: https://igorpiovezan.com | LinkedIn: https://www.linkedin.com/in/igorpiovezan"
     ]
   },
@@ -248,7 +248,6 @@
     "Google Cloud Platform (GCP)",
     "AngularJS",
     "Nginx",
-    "Overclocking",
     "TDD"
   ],
   "languages": [
