@@ -360,28 +360,35 @@
     }
     resize();
     window.addEventListener("resize", resize);
+    var lastFrame = 0;
 
     // Free sweep across the hero: full width, upper to mid height, over the text and the photo.
     function spawn() {
       var r = Math.random;
       var dir = r() < 0.65 ? 1 : -1;
-      var angle = (18 + r() * 14) * Math.PI / 180;
-      var mid = H * (W < 800 ? 0.8 : 0.65);
-      var dist = Math.min(W * (0.3 + r() * 0.2), (mid - 10) / Math.sin(angle));
-      var run = dist * Math.cos(angle), drop = dist * Math.sin(angle);
-      var sx = 8 + r() * Math.max(0, W - 16 - run);
+      var mobile = W < 800;
+      var run = W * (mobile ? 0.75 + r() * 0.3 : 0.65 + r() * 0.25);
+      var top = 6, bottom = H * (mobile ? 0.85 : 0.8);
+      // Keep the 18 to 32 degree fall, but flatten it if the long sweep would not fit the hero height.
+      var angle = Math.min((18 + r() * 14) * Math.PI / 180, Math.atan((bottom - top - 40) / run));
+      angle = Math.max(angle, 8 * Math.PI / 180);
+      var dist = run / Math.cos(angle);
+      var drop = dist * Math.sin(angle);
+      // Start partly off the edge so the sweep crosses the whole screen.
+      var sx = -run * 0.15 + r() * Math.max(0, W + run * 0.3 - run);
       var x0 = dir > 0 ? sx : sx + run;
-      var y0 = 6 + r() * Math.max(0, mid - drop - 6);
-      var bright = 0.72 + r() * 0.28;
+      var y0 = top + r() * Math.max(0, bottom - top - drop);
+      var bright = 0.88 + r() * 0.12;
       var sparks = [];
-      var count = bright > 0.82 ? 2 + Math.floor(r() * 3) : 0;
+      var count = 4 + Math.floor(r() * 4);
       for (var i = 0; i < count; i++) {
-        sparks.push({ at: 0.35 + r() * 0.55, off: (r() - 0.5) * 5, drift: 6 + r() * 14, size: 0.35 + r() * 0.45, life: 0.18 + r() * 0.16 });
+        sparks.push({ at: 0.3 + r() * 0.6, off: (r() - 0.5) * 12, drift: 8 + r() * 20, size: 0.8 + r() * 0.9, life: 0.22 + r() * 0.2 });
       }
+      var scale = 1;
       meteor = {
-        x0: x0, y0: y0, dx: dir * Math.cos(angle), dy: Math.sin(angle), dist: dist,
-        dur: 750 + r() * 500, fade: 160 + r() * 90,
-        tail: dist * (0.6 + r() * 0.2), bright: bright,
+        x0: x0, y0: y0, dx: dir * Math.cos(angle), dy: Math.sin(angle), dist: dist, scale: scale,
+        dur: 1100 + r() * 500, fade: 250 + r() * 150,
+        tail: dist * (0.55 + r() * 0.2), width: 3.5 + r() * 1.5, bright: bright,
         flareAt: 0.55 + r() * 0.15, sparks: sparks, t: 0
       };
     }
@@ -405,21 +412,21 @@
         var a = from + (to - from) * i / n;
         var b = from + (to - from) * (i + 1) / n;
         var u = (to - (a + b) / 2) / Math.max(1, to - from); // 0 at head, 1 at tail tip
-        var k = Math.exp(-2.3 * u) * (1 - u);
+        var k = Math.exp(-1.7 * u) * (1 - u);
         var ax = m.x0 + m.dx * a, ay = m.y0 + m.dy * a;
         var bx = m.x0 + m.dx * b, by = m.y0 + m.dy * b;
         ctx.beginPath();
         ctx.moveTo(ax, ay);
         ctx.lineTo(bx, by);
         ctx.strokeStyle = "rgba(" + halo + "," + (alpha * k * 0.22).toFixed(3) + ")";
-        ctx.lineWidth = width * (2.6 - 1.6 * u);
+        ctx.lineWidth = width * (1.9 - 1.2 * u) + 0.5;
         ctx.stroke();
         var mix = Math.min(1, u * 2.2);
         var cr = Math.round(255 - (255 - 226) * mix);
         var cg = Math.round(250 - (250 - 181) * mix);
         var cb = Math.round(236 - (236 - 106) * mix);
         ctx.strokeStyle = "rgba(" + cr + "," + cg + "," + cb + "," + (alpha * k * 0.95).toFixed(3) + ")";
-        ctx.lineWidth = width * (1 - 0.7 * u);
+        ctx.lineWidth = Math.max(0.3, width * Math.pow(1 - u, 1.3));
         ctx.stroke();
       }
     }
@@ -432,28 +439,29 @@
       var after = Math.max(0, m.t - m.dur) / m.fade; // 0..1 during afterglow
       var head = m.dist * p;
       var tailLen = Math.min(m.tail, head) * (p < 0.18 ? 0.4 + 0.6 * p / 0.18 : 1);
-      var flare = 1 + 0.9 * Math.exp(-Math.pow((p - m.flareAt) / 0.07, 2));
+      var flare = 1 + 1.3 * Math.exp(-Math.pow((p - m.flareAt) / 0.07, 2));
       var born = Math.min(1, p / 0.08);
       var dying = p > 0.86 ? Math.max(0, 1 - (p - 0.86) / 0.14) : 1;
       var hx = m.x0 + m.dx * head, hy = m.y0 + m.dy * head;
 
       if (after <= 0) {
-        trail(m, head - tailLen, head, Math.min(1, m.bright * born * (0.35 + 0.65 * dying) * 1.15), 1.0);
+        trail(m, head - tailLen, head, Math.min(1, m.bright * born * (0.35 + 0.65 * dying) * 1.15), m.width * m.scale);
         var core = m.bright * born * dying * flare;
         if (core > 0.01) {
           var halo = GOLD;
           var a1 = Math.min(1, core);
-          glow(hx, hy, 3.5 + 1.8 * flare, [[0, "rgba(" + halo + "," + (0.55 * a1).toFixed(3) + ")"], [0.4, "rgba(" + halo + "," + (0.16 * a1).toFixed(3) + ")"], [1, "rgba(" + halo + ",0)"]]);
-          glow(hx, hy, 1.9, [[0, "rgba(255,248,232," + (0.95 * a1).toFixed(3) + ")"], [0.6, "rgba(255,248,232," + (0.45 * a1).toFixed(3) + ")"], [1, "rgba(255,248,232,0)"]]);
+          var sc = m.scale;
+          glow(hx, hy, (18 + 5 * flare) * sc, [[0, "rgba(" + halo + "," + (0.6 * a1).toFixed(3) + ")"], [0.35, "rgba(" + halo + "," + (0.26 * a1).toFixed(3) + ")"], [1, "rgba(" + halo + ",0)"]]);
+          glow(hx, hy, (6 + 1.5 * flare) * sc, [[0, "rgba(255,240,210," + (0.9 * a1).toFixed(3) + ")"], [0.6, "rgba(255,232,190," + (0.4 * a1).toFixed(3) + ")"], [1, "rgba(255,232,190,0)"]]);
           ctx.fillStyle = "rgba(255,248,232," + a1.toFixed(3) + ")";
           ctx.beginPath();
-          ctx.arc(hx, hy, 0.8, 0, Math.PI * 2);
+          ctx.arc(hx, hy, (3 + 1.1 * Math.min(1, flare - 1)) * sc, 0, Math.PI * 2);
           ctx.fill();
         }
       } else {
         // Lingering ionization: the trail stays, thins and fades; the far end dissolves first.
         var linger = (1 - after) * (1 - after);
-        trail(m, head - tailLen * (1 - 0.6 * after), head, m.bright * 0.45 * linger, 0.8);
+        trail(m, head - tailLen * (1 - 0.6 * after), head, m.bright * 0.6 * linger, m.width * m.scale * 0.8);
       }
 
       for (var i = 0; i < m.sparks.length; i++) {
@@ -463,9 +471,10 @@
         var base = m.dist * s.at;
         var sx = m.x0 + m.dx * (base - s.drift * age) - m.dy * s.off;
         var sy = m.y0 + m.dy * (base - s.drift * age) + m.dx * s.off + 3 * age;
-        ctx.fillStyle = "rgba(255, 214, 140," + ((1 - age) * 0.7 * m.bright).toFixed(3) + ")";
+        glow(sx, sy, s.size * 3.2 * m.scale, [[0, "rgba(" + GOLD + "," + ((1 - age) * 0.55 * m.bright).toFixed(3) + ")"], [1, "rgba(" + GOLD + ",0)"]]);
+        ctx.fillStyle = "rgba(255, 226, 170," + ((1 - age) * 0.9 * m.bright).toFixed(3) + ")";
         ctx.beginPath();
-        ctx.arc(sx, sy, s.size, 0, Math.PI * 2);
+        ctx.arc(sx, sy, s.size * m.scale, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -473,6 +482,7 @@
     function frame(now) {
       raf = 0;
       if (document.hidden) return;
+      lastFrame = performance.now();
       var dt = last ? Math.min(64, now - last) : 0;
       last = now;
       if (!meteor && now >= nextAt) spawn();
@@ -481,12 +491,12 @@
         if (meteor.t >= meteor.dur + meteor.fade) {
           meteor = null;
           ctx.clearRect(0, 0, W, H);
-          nextAt = now + 6000 + Math.random() * 7000;
+          nextAt = now + 6000 + Math.random() * 5000;
         } else {
           draw();
         }
       }
-      if (meteor || now < nextAt) raf = window.requestAnimationFrame(frame);
+      if (meteor) raf = window.requestAnimationFrame(frame);
       else schedule();
     }
 
@@ -495,6 +505,7 @@
       last = 0;
       window.clearTimeout(timer);
       timer = window.setTimeout(function () {
+        timer = 0;
         if (!document.hidden && !raf) raf = window.requestAnimationFrame(frame);
       }, Math.max(0, nextAt - performance.now()));
     }
@@ -508,6 +519,7 @@
         if (raf) window.cancelAnimationFrame(raf);
         raf = 0;
         window.clearTimeout(timer);
+        timer = 0;
       } else {
         last = 0;
         if (meteor || performance.now() >= nextAt) start();
@@ -515,7 +527,19 @@
       }
     });
 
-    nextAt = performance.now() + 1500 + Math.random() * 1000;
+    // Watchdog: if the loop ever stalls (lost timer, dropped frame, bfcache), restart it.
+    window.setInterval(function () {
+      if (document.hidden) return;
+      var now = performance.now();
+      if (raf && now - lastFrame > 2000) { window.cancelAnimationFrame(raf); raf = 0; last = 0; }
+      if (!raf && (meteor || now >= nextAt + 1500)) start();
+      else if (!raf && !timer) schedule();
+    }, 2000);
+    window.addEventListener("pageshow", function () {
+      if (!document.hidden && !raf) { last = 0; if (meteor || performance.now() >= nextAt) start(); else schedule(); }
+    });
+
+    nextAt = performance.now() + 1200 + Math.random() * 800;
     schedule();
     host.replayMeteor = function () {
       if (meteor) return;
