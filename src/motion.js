@@ -338,31 +338,97 @@
     });
   }
 
-  function spawnStar(host) {
-    var star = document.createElement("span");
-    star.className = "star";
-    star.setAttribute("aria-hidden", "true");
-    star.style.top = (4 + Math.random() * 18) + "%";
-    star.style.setProperty("--star-angle", (-12 - Math.random() * 14) + "deg");
-    star.style.setProperty("--star-from", (2 + Math.random() * 8) + "vh");
-    star.style.setProperty("--star-mid", (10 + Math.random() * 8) + "vh");
-    star.style.setProperty("--star-to", (-4 + Math.random() * 8) + "vh");
-    host.appendChild(star);
-    star.addEventListener("animationend", function () {
-      if (star.parentNode) star.parentNode.removeChild(star);
-    });
-  }
-
+  // Gold shooting star drawn as inline SVG (vector, crisp at any DPR) and moved only by a CSS
+  // transform/opacity animation on the compositor. Pattern: the original site star and Magic UI Meteors (MIT).
   function setupSky(host) {
-    window.setTimeout(function () { spawnStar(host); }, 1100);
-    function later() {
-      var wait = 8000 + Math.random() * 8000;
-      window.setTimeout(function () {
-        spawnStar(host);
-        later();
-      }, wait);
+    var layer = document.createElement("div");
+    layer.className = "sky";
+    layer.setAttribute("aria-hidden", "true");
+    host.appendChild(layer);
+    var uid = 0, timer = 0, current = null, wait = 0;
+
+    function svg(len, tall, id) {
+      var cy = tall / 2, head = len - tall * 0.42, r = tall * 0.4, core = tall > 50 ? 2.6 : 2.1;
+      return '<svg viewBox="0 0 ' + len + ' ' + tall + '" width="' + len + '" height="' + tall + '">' +
+        '<defs>' +
+        '<linearGradient id="mt' + id + '" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#e2b56a" stop-opacity="0"/>' +
+        '<stop offset="0.45" stop-color="#e2b56a" stop-opacity="0.5"/>' +
+        '<stop offset="0.8" stop-color="#e2b56a" stop-opacity="0.85"/>' +
+        '<stop offset="1" stop-color="#fff1d2" stop-opacity="1"/></linearGradient>' +
+        '<linearGradient id="mg' + id + '" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0.2" stop-color="#e2b56a" stop-opacity="0"/>' +
+        '<stop offset="1" stop-color="#e2b56a" stop-opacity="0.38"/></linearGradient>' +
+        '<radialGradient id="mh' + id + '">' +
+        '<stop offset="0" stop-color="#fff8e8" stop-opacity="1"/>' +
+        '<stop offset="0.22" stop-color="#ffe9bf" stop-opacity="0.85"/>' +
+        '<stop offset="0.5" stop-color="#e2b56a" stop-opacity="0.42"/>' +
+        '<stop offset="1" stop-color="#e2b56a" stop-opacity="0"/></radialGradient>' +
+        '</defs>' +
+        '<polygon points="0,' + cy + ' ' + head + ',' + (cy - tall * 0.075) + ' ' + head + ',' + (cy + tall * 0.075) + '" fill="url(#mg' + id + ')"/>' +
+        '<polygon points="0,' + cy + ' ' + head + ',' + (cy - core) + ' ' + head + ',' + (cy + core) + '" fill="url(#mt' + id + ')"/>' +
+        '<circle cx="' + head + '" cy="' + cy + '" r="' + r + '" fill="url(#mh' + id + ')"/>' +
+        '<circle cx="' + head + '" cy="' + cy + '" r="' + (core * 1.25) + '" fill="#fff8e8"/>' +
+        '</svg>';
     }
-    later();
+
+    function spawn() {
+      if (current || document.hidden) return;
+      var r = Math.random;
+      var W = host.clientWidth, H = host.clientHeight;
+      var mobile = W < 800;
+      var run = W * (mobile ? 0.75 + r() * 0.3 : 0.65 + r() * 0.25);
+      var top = 6, bottom = H * (mobile ? 0.85 : 0.8);
+      var angle = Math.min(18 + r() * 14, Math.atan((bottom - top - 40) / run) * 180 / Math.PI);
+      angle = Math.max(angle, 8);
+      var drop = run * Math.tan(angle * Math.PI / 180);
+      var sx = -run * 0.15 + r() * Math.max(0, W + run * 0.3 - run);
+      var y0 = top + r() * Math.max(0, bottom - top - drop);
+      var len = Math.round(run * (0.55 + r() * 0.2));
+      var tall = mobile ? 44 : 60;
+      var el = document.createElement("div");
+      el.className = "meteor";
+      el.style.width = len + "px";
+      el.style.height = tall + "px";
+      el.style.top = Math.round(y0 - tall / 2) + "px";
+      el.style.setProperty("--mx0", Math.round(sx - len) + "px");
+      el.style.setProperty("--my0", "0px");
+      el.style.setProperty("--mx1", Math.round(sx + run) + "px");
+      el.style.setProperty("--my1", Math.round(drop) + "px");
+      el.style.setProperty("--mang", angle.toFixed(2) + "deg");
+      el.style.setProperty("--mdur", Math.round(1100 + r() * 500) + "ms");
+      el.innerHTML = svg(len, tall, ++uid);
+      current = el;
+      el.addEventListener("animationend", function () {
+        if (el.parentNode) el.parentNode.removeChild(el);
+        if (current === el) current = null;
+        later(6000 + Math.random() * 4000);
+      });
+      layer.appendChild(el);
+    }
+
+    function later(ms) {
+      wait = ms;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () { timer = 0; spawn(); }, ms);
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        if (timer) { window.clearTimeout(timer); timer = 0; }
+        if (current) current.style.animationPlayState = "paused";
+      } else {
+        if (current) current.style.animationPlayState = "running";
+        else if (!timer) later(Math.max(300, wait));
+      }
+    });
+
+    later(1200 + Math.random() * 800);
+    host.replayMeteor = function () {
+      if (current) return;
+      window.clearTimeout(timer);
+      spawn();
+    };
   }
 
   function setupReplay(host) {
@@ -381,7 +447,7 @@
           continue;
         }
       }
-      spawnStar(host);
+      if (host.replayMeteor) host.replayMeteor();
     });
   }
 

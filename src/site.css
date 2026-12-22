@@ -1542,28 +1542,6 @@ figure.photo { margin: 0; }
     to { transform: translateY(-12px); }
   }
 
-  @keyframes shoot {
-    0% {
-      opacity: 0;
-      transform: translate3d(-32vw, var(--star-from, 8vh), 0) rotate(var(--star-angle, -18deg));
-    }
-    12% { opacity: 1; }
-    52% {
-      opacity: 1;
-      transform: translate3d(40vw, var(--star-mid, 14vh), 0) rotate(var(--star-angle, -18deg));
-    }
-    100% {
-      opacity: 0;
-      transform: translate3d(118vw, var(--star-to, 2vh), 0) rotate(calc(var(--star-angle, -18deg) + 6deg));
-    }
-  }
-
-  @keyframes star-flare {
-    0%, 100% { transform: translate(35%, -50%) scale(1); }
-    14% { transform: translate(35%, -50%) scale(1.85); }
-    30% { transform: translate(35%, -50%) scale(1); }
-  }
-
   .hero::before {
     animation: atmosphere 2.4s var(--ease) both;
   }
@@ -1660,48 +1638,37 @@ figure.photo { margin: 0; }
     animation: sheen 1.5s var(--ease) 2.05s both;
   }
 
-  .star {
+  .sky {
     position: absolute;
-    z-index: 50;
-    left: 0;
-    width: 36rem;
-    height: 1.4rem;
-    pointer-events: none;
-    transform-origin: right center;
-    animation: shoot 2.55s cubic-bezier(.42, .04, .18, 1) forwards;
-  }
-
-  .star::before,
-  .star::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-  }
-
-  .star::before {
-    right: 0.35rem;
-    top: 50%;
+    inset: 0;
+    z-index: 2;
     width: 100%;
     height: 100%;
-    transform: translateY(-50%);
-    background: linear-gradient(90deg, transparent 0%, rgba(226, 181, 106, 0.05) 18%, rgba(226, 181, 106, 0.45) 58%, #f6e7c1 86%, #fff 100%);
-    clip-path: polygon(0 50%, 100% 8%, 100% 92%);
-    filter: blur(1.5px);
-    box-shadow: 0 0 22px 4px rgba(226, 181, 106, 0.55);
+    pointer-events: none;
   }
 
-  .star::after {
-    right: 0;
-    top: 50%;
-    width: 0.85rem;
-    height: 0.85rem;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow:
-      0 0 8px 2px #fff,
-      0 0 18px 6px rgba(246, 231, 193, 0.95),
-      0 0 42px 12px rgba(226, 181, 106, 0.72);
-    animation: star-flare 2.55s cubic-bezier(.42, .04, .18, 1) forwards;
+  .meteor {
+    position: absolute;
+    left: 0;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: meteor-pass var(--mdur, 1400ms) cubic-bezier(.3, .1, .4, 1) forwards;
+  }
+
+  .meteor svg { display: block; overflow: visible; }
+
+  @keyframes meteor-pass {
+    0% {
+      opacity: 0;
+      transform: translate3d(var(--mx0), var(--my0), 0) rotate(var(--mang));
+    }
+    10% { opacity: 1; }
+    78% { opacity: 1; }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--mx1), var(--my1), 0) rotate(var(--mang));
+    }
   }
 
   @media (min-width: 900px) {
@@ -2029,7 +1996,7 @@ figure.photo { margin: 0; }
 }
 
 @media print {
-  .site-header, .consent, .skip, .progress, .play, .hero::before, .cursor, .star, .replay, .depth, .glass { display: none !important; }
+  .site-header, .consent, .skip, .progress, .play, .hero::before, .cursor, .sky, .replay, .depth, .glass { display: none !important; }
   body { background: #fff; color: #000; }
   .tagline li, .age {
     background: #fff;
