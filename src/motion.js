@@ -345,6 +345,7 @@
     canvas.setAttribute("aria-hidden", "true");
     host.insertBefore(canvas, host.firstChild);
     var ctx = canvas.getContext("2d");
+    var GOLD = "226, 181, 106"; // site brass accent #e2b56a
     if (!ctx) return;
     var W = 0, H = 0, dpr = 1;
     var meteor = null, raf = 0, timer = 0, last = 0, nextAt = 0;
@@ -419,7 +420,7 @@
       meteor = {
         x0: x0, y0: y0, dx: dir * Math.cos(angle), dy: Math.sin(angle), dist: dist,
         dur: 750 + r() * 500, fade: 160 + r() * 90,
-        tail: dist * (0.6 + r() * 0.2), bright: bright, warm: r() < 0.5,
+        tail: dist * (0.6 + r() * 0.2), bright: bright,
         flareAt: 0.55 + r() * 0.15, sparks: sparks, t: 0
       };
     }
@@ -437,7 +438,7 @@
     function trail(m, from, to, alpha, width) {
       if (to - from < 1 || alpha <= 0.003) return;
       var n = 36;
-      var halo = m.warm ? "255, 214, 150" : "176, 214, 255";
+      var halo = GOLD;
       ctx.lineCap = "round";
       for (var i = 0; i < n; i++) {
         var a = from + (to - from) * i / n;
@@ -453,9 +454,9 @@
         ctx.lineWidth = width * (2.6 - 1.6 * u);
         ctx.stroke();
         var mix = Math.min(1, u * 2.2);
-        var cr = Math.round(255 - (255 - (m.warm ? 246 : 196)) * mix);
-        var cg = Math.round(255 - (255 - (m.warm ? 226 : 222)) * mix);
-        var cb = Math.round(255 - (255 - (m.warm ? 190 : 255)) * mix);
+        var cr = Math.round(255 - (255 - 226) * mix);
+        var cg = Math.round(250 - (250 - 181) * mix);
+        var cb = Math.round(236 - (236 - 106) * mix);
         ctx.strokeStyle = "rgba(" + cr + "," + cg + "," + cb + "," + (alpha * k * 0.95).toFixed(3) + ")";
         ctx.lineWidth = width * (1 - 0.7 * u);
         ctx.stroke();
@@ -479,11 +480,11 @@
         trail(m, head - tailLen, head, Math.min(1, m.bright * born * (0.35 + 0.65 * dying) * 1.15), 1.0);
         var core = m.bright * born * dying * flare;
         if (core > 0.01) {
-          var halo = m.warm ? "255, 206, 140" : "170, 210, 255";
+          var halo = GOLD;
           var a1 = Math.min(1, core);
           glow(hx, hy, 3.5 + 1.8 * flare, [[0, "rgba(" + halo + "," + (0.55 * a1).toFixed(3) + ")"], [0.4, "rgba(" + halo + "," + (0.16 * a1).toFixed(3) + ")"], [1, "rgba(" + halo + ",0)"]]);
-          glow(hx, hy, 1.9, [[0, "rgba(255,255,255," + (0.95 * a1).toFixed(3) + ")"], [0.6, "rgba(255,255,255," + (0.45 * a1).toFixed(3) + ")"], [1, "rgba(255,255,255,0)"]]);
-          ctx.fillStyle = "rgba(255,255,255," + a1.toFixed(3) + ")";
+          glow(hx, hy, 1.9, [[0, "rgba(255,248,232," + (0.95 * a1).toFixed(3) + ")"], [0.6, "rgba(255,248,232," + (0.45 * a1).toFixed(3) + ")"], [1, "rgba(255,248,232,0)"]]);
+          ctx.fillStyle = "rgba(255,248,232," + a1.toFixed(3) + ")";
           ctx.beginPath();
           ctx.arc(hx, hy, 0.8, 0, Math.PI * 2);
           ctx.fill();
@@ -501,7 +502,7 @@
         var base = m.dist * s.at;
         var sx = m.x0 + m.dx * (base - s.drift * age) - m.dy * s.off;
         var sy = m.y0 + m.dy * (base - s.drift * age) + m.dx * s.off + 3 * age;
-        ctx.fillStyle = "rgba(255, 236, 200," + ((1 - age) * 0.7 * m.bright).toFixed(3) + ")";
+        ctx.fillStyle = "rgba(255, 214, 140," + ((1 - age) * 0.7 * m.bright).toFixed(3) + ")";
         ctx.beginPath();
         ctx.arc(sx, sy, s.size, 0, Math.PI * 2);
         ctx.fill();
