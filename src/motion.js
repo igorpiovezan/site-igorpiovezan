@@ -365,7 +365,7 @@
     // Free sweep across the hero: full width, upper to mid height, over the text and the photo.
     function spawn() {
       var r = Math.random;
-      var dir = r() < 0.65 ? 1 : -1;
+      var dir = 1; // always left to right
       var mobile = W < 800;
       var run = W * (mobile ? 0.75 + r() * 0.3 : 0.65 + r() * 0.25);
       var top = 6, bottom = H * (mobile ? 0.85 : 0.8);
