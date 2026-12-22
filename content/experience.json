@@ -498,7 +498,7 @@
         "pt-BR": "Remoto"
       },
       "start": "2020-08",
-      "end": null,
+      "end": "2026-12",
       "location": {
         "en": "Campinas, São Paulo, Brazil",
         "pt-BR": "Campinas, São Paulo, Brasil"
@@ -511,12 +511,12 @@
         "en": [
           "Zero major data breaches across platforms serving 16M+ people and 2M+ connected IoT devices.",
           "Passed enterprise client security and privacy audits while maintaining LGPD and GDPR compliance.",
-          "Leads data protection governance, privacy policies, data mapping, and security controls across engineering and operations (SAST, DAST, SIEM, WAF, IDS/IPS, IAM, RBAC, EDR/XDR)."
+          "Led data protection governance, privacy policies, data mapping, and security controls across engineering and operations (SAST, DAST, SIEM, WAF, IDS/IPS, IAM, RBAC, EDR/XDR)."
         ],
         "pt-BR": [
           "Zero incidentes graves de vazamento de dados nas plataformas que atendem mais de 16 milhões de pessoas e mais de 2 milhões de dispositivos IoT.",
           "Aprovação em auditorias de segurança e privacidade de grandes clientes enterprise, mantendo conformidade com LGPD e GDPR.",
-          "Lidera governança de proteção de dados, políticas de privacidade, mapeamento de dados e controles de segurança em engenharia e operação (SAST, DAST, SIEM, WAF, IDS/IPS, IAM, RBAC, EDR/XDR)."
+          "Liderou governança de proteção de dados, políticas de privacidade, mapeamento de dados e controles de segurança em engenharia e operação (SAST, DAST, SIEM, WAF, IDS/IPS, IAM, RBAC, EDR/XDR)."
         ]
       },
       "technologies": [
