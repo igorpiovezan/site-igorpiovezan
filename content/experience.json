@@ -69,18 +69,18 @@
       },
       "highlights": {
         "en": [
-          "Leads 100+ people across Technology, People, and Projects, with leaders at each level and clear KPIs. Raises intermediate leaders into tribe coordinators with ownership of strategy, people, and delivery.",
-          "Brought spec-driven development with AI to 100+ software developers: an AI-embedded SDLC with multi-model review on every pull request and in CI.",
-          "Set enterprise governance for the AI ecosystem: guardrails, privacy, and cost (FinOps) on the same scorecard as delivery.",
-          "Put generative AI in production on AWS: SIGMA AI on Amazon Bedrock with RealCloud cut operator response time by more than 50%, and a voice concierge runs on Amazon Nova Sonic.",
-          "Connected agents to cloud, repositories, CI/CD, observability, ticketing, and internal systems, across the OpenAI, Anthropic, xAI, and Kiro stacks."
+          "Leads 100+ tech professionals with leaders at each level and clear KPIs. Directly hired or promoted 15+ leaders (including tribe coordinators with domain ownership) and hired 30+ developers across 150+ interviews. 4 consecutive years in GPTW Top 100 Tech companies.",
+          "Brought spec-driven development with AI to 100+ developers (AI-embedded SDLC and multi-model code review on every PR and in CI), delivering 2x+ value (+100% delivery metrics) while cutting bugs by 40%.",
+          "FinOps and scale: reduced cloud cost per device by 45% while sustaining 30%+ annual workload growth and high profitability, with FinOps, guardrails, and privacy on the same scorecard as delivery.",
+          "Shipped production generative AI products on AWS for monitoring centers: SIGMA AI on Amazon Bedrock (public AWS/RealCloud case) cut operator event-response time by 50%+, alongside an AI voice concierge on Amazon Nova Sonic.",
+          "Runs AI on enterprise team plans: full Grok stack (Grok Bot, Grok Build), Cursor Teams/Enterprise, ChatGPT and OpenAI Codex, full Anthropic stack (Claude Code), and Kiro (Kiro Crew, Kiro CLI), with 24/7 autonomous agents and full integrations across cloud, repos, CI/CD, observability, ticketing, and internal systems."
         ],
         "pt-BR": [
-          "Lidera mais de 100 pessoas nos pilares de Tecnologia, Pessoas e Projetos, com lideranças em cada nível e KPIs claros. Eleva lideranças intermediárias a coordenadores de tribo, com responsabilidade sobre estratégia, pessoas e entrega.",
-          "Levou o desenvolvimento orientado a especificação com IA a mais de 100 desenvolvedores: ciclo de software com IA incorporada e revisão multimodelo em todo pull request e na CI.",
-          "Definiu a governança corporativa do ecossistema de IA: guardrails, privacidade e custo (FinOps) no mesmo painel de resultados da entrega.",
-          "Colocou IA generativa em produção na AWS: o SIGMA AI no Amazon Bedrock, com a RealCloud, reduziu em mais de 50% o tempo de resposta dos operadores, e um concierge de voz roda no Amazon Nova Sonic.",
-          "Conectou agentes a nuvem, repositórios, CI/CD, observabilidade, chamados e sistemas internos, nas stacks da OpenAI, Anthropic, xAI e Kiro."
+          "Lidera mais de 100 profissionais de tecnologia com lideranças em cada nível e KPIs claros. Contratou ou promoveu diretamente mais de 15 líderes (incluindo coordenadores de tribo com autonomia de domínio) e contratou mais de 30 desenvolvedores em mais de 150 entrevistas. 4 anos consecutivos no GPTW entre as 100 melhores empresas de tecnologia para se trabalhar.",
+          "Levou spec-driven development com IA a mais de 100 desenvolvedores (SDLC com IA incorporada e multi-model code review em todo pull request e na CI), entregando no mínimo 2x mais valor (+100% nas métricas de entrega) e reduzindo bugs em 40%.",
+          "FinOps e escala: reduziu em 45% o custo cloud por dispositivo mantendo crescimento de carga de trabalho acima de 30% ao ano e alta lucratividade, com FinOps, guardrails e privacidade no mesmo painel da entrega.",
+          "Colocou produtos de IA generativa em produção na AWS para centrais de monitoramento: o SIGMA AI no Amazon Bedrock (case público AWS/RealCloud) reduziu em mais de 50% o tempo de resposta dos operadores, junto a um voice concierge no Amazon Nova Sonic.",
+          "Opera IA em planos corporativos de equipe: stack completa do Grok (Grok Bot, Grok Build), Cursor Teams/Enterprise, ChatGPT e OpenAI Codex, stack completa da Anthropic (Claude Code) e Kiro (Kiro Crew, Kiro CLI), com agentes autônomos 24/7 e integrações completas com cloud, repositórios, CI/CD, observabilidade, ticketing e sistemas internos."
         ]
       },
       "technologies": [
@@ -131,19 +131,21 @@
         "pt-BR": "Campinas, São Paulo, Brasil"
       },
       "summary": {
-        "en": "Led engineering for alarm, access, video, and AI products on the cloud platforms that are a daily part of the lives of 16 million+ people and connect 2 million+ IoT devices across security, smart home, and multimedia.",
-        "pt-BR": "Liderou a engenharia dos produtos de alarme, acesso, vídeo e IA nas plataformas em nuvem que fazem parte do dia a dia de mais de 16 milhões de pessoas e conectam mais de 2 milhões de dispositivos IoT de segurança, casa inteligente e multimídia."
+        "en": "Led engineering for alarm, access, video, and AI products on cloud platforms used daily by 16M+ people and 2M+ IoT devices.",
+        "pt-BR": "Liderou a engenharia dos produtos de alarme, acesso, vídeo e IA nas plataformas cloud usadas diariamente por mais de 16 milhões de pessoas e mais de 2 milhões de dispositivos IoT."
       },
       "highlights": {
         "en": [
-          "Delivered real-time data to tens of thousands of around-the-clock users, with shorter response on critical events.",
+          "Protagonist in modernizing the alarm monitoring vertical by building a cloud SaaS platform, and in creating two new verticals, access control and video monitoring, which became Segware's main revenue source, expanding into two fast-growing markets and securing long-term business continuity.",
+          "Delivered real-time data to tens of thousands of 24/7 users, cutting response times on critical events.",
           "Built cloud video monitoring with two-way audio for large camera fleets, designed for global deployment.",
           "Improved daily life for 1M+ condo residents with access control: hardware integration and facial recognition.",
           "Shipped predictive models for alarm events across billions of events."
         ],
         "pt-BR": [
+          "Protagonista na modernização da vertical de monitoramento de alarmes com a criação de um SaaS cloud, e na criação de duas novas verticais, controle de acesso e videomonitoramento, que se tornaram a principal fonte de faturamento da empresa em dois mercados de alto crescimento, garantindo a perpetuidade e continuidade dos negócios.",
           "Entregou dados em tempo real a dezenas de milhares de usuários em operação 24 horas, com menor tempo de resposta em eventos críticos.",
-          "Construiu videomonitoramento em nuvem com áudio bidirecional para grandes frotas de câmeras, preparado para implantação global.",
+          "Construiu videomonitoramento cloud com áudio bidirecional para grandes frotas de câmeras, preparado para implantação global.",
           "Melhorou o dia a dia de mais de 1 milhão de moradores de condomínios com controle de acesso: integração de hardware e reconhecimento facial.",
           "Colocou em produção modelos preditivos para eventos de alarme em bilhões de eventos."
         ]
@@ -172,19 +174,21 @@
         "pt-BR": "Campinas, São Paulo, Brasil"
       },
       "summary": {
-        "en": "Head of the Technology, People, and Projects pillars. Connected strategy to day-to-day operations, led other leaders, and used financial analysis and budget management to buy efficiency. Built teams in a culture of innovation while keeping cloud software close to the problem.",
-        "pt-BR": "À frente dos pilares de Tecnologia, Pessoas e Projetos. Conectou a estratégia à operação do dia a dia, liderou outras lideranças e usou análise financeira e orçamento para ganhar eficiência. Formou times em uma cultura de inovação, com o software em nuvem perto do problema."
+        "en": "Head of the Technology, People, and Projects pillars. Connected strategy to day-to-day operations and led other leaders.",
+        "pt-BR": "À frente dos pilares de Tecnologia, Pessoas e Projetos. Conectou a estratégia à operação do dia a dia e liderou outras lideranças."
       },
       "highlights": {
         "en": [
+          "Segware's revenue grew 5x over 10 years while the technology scaled to 16M+ people.",
           "OKRs, KPIs, roadmap, and backlog, reported against the plan.",
           "Scrum, Kanban, and change management across the platform.",
-          "Financial analysis aimed at lower operating cost."
+          "Financial analysis and budget management aimed at lower operating cost."
         ],
         "pt-BR": [
+          "O faturamento da Segware cresceu 5 vezes em 10 anos, enquanto a tecnologia escalava para mais de 16 milhões de pessoas.",
           "OKRs, KPIs, roadmap e backlog, acompanhados contra o plano.",
           "Scrum, Kanban e gestão de mudanças na plataforma.",
-          "Análise financeira orientada à redução do custo operacional."
+          "Análise financeira e gestão de orçamento orientadas à redução do custo operacional."
         ]
       },
       "technologies": [
@@ -265,14 +269,16 @@
         "pt-BR": "Florianópolis, Santa Catarina, Brasil"
       },
       "summary": {
-        "en": "Treated reliability, security, and finance as the three pillars of the platform. Ran workloads across AWS, OVH, Google Cloud, Azure, Oracle Cloud, and IBM Cloud, with a deep day-to-day practice on AWS and the delivery and observability tools around it.",
-        "pt-BR": "Tratou confiabilidade, segurança e finanças como os três pilares da plataforma. Operou cargas na AWS, na OVH, no Google Cloud, no Azure, na Oracle Cloud e na IBM Cloud, com prática diária profunda na AWS e nas ferramentas de entrega e observabilidade ao redor."
+        "en": "Operational excellence with 99.99% availability for 24/7 monitoring platforms, cutting overall incidents by 80%+ and core-service incidents by 95%+.",
+        "pt-BR": "Excelência operacional com 99,99% de disponibilidade nas plataformas de monitoramento 24 horas, com redução de mais de 80% nos incidentes em geral e de mais de 95% nos serviços core."
       },
       "highlights": {
         "en": [
+          "Treated reliability, security, and finance as the three pillars of the platform, across AWS, OVH, Google Cloud, Azure, Oracle Cloud, and IBM Cloud.",
           "Quoted in MongoDB's Atlas Data Federation case study on querying hot and cold Segware event data with the same language."
         ],
         "pt-BR": [
+          "Tratou confiabilidade, segurança e finanças como os três pilares da plataforma, na AWS, OVH, Google Cloud, Azure, Oracle Cloud e IBM Cloud.",
           "Citado no caso da MongoDB sobre Atlas Data Federation, consultando dados quentes e frios de eventos da Segware com a mesma linguagem."
         ]
       },
@@ -498,12 +504,20 @@
         "pt-BR": "Campinas, São Paulo, Brasil"
       },
       "summary": {
-        "en": "Responsible for the privacy and security domains of the company: LGPD and GDPR, data mapping, disposal of personal data, privacy policy, and terms of use, plus the testing, detection, identity, and data-loss controls around them.",
-        "pt-BR": "Responsável pelos domínios de privacidade e segurança da empresa: LGPD e GDPR, mapeamento de dados, descarte de dados pessoais, política de privacidade e termos de uso, além dos controles de teste, detecção, identidade e perda de dados ao redor disso."
+        "en": "",
+        "pt-BR": ""
       },
       "highlights": {
-        "en": [],
-        "pt-BR": []
+        "en": [
+          "Zero major data breaches across platforms serving 16M+ people and 2M+ connected IoT devices.",
+          "Passed enterprise client security and privacy audits while maintaining LGPD and GDPR compliance.",
+          "Leads data protection governance, privacy policies, data mapping, and security controls across engineering and operations (SAST, DAST, SIEM, WAF, IDS/IPS, IAM, RBAC, EDR/XDR)."
+        ],
+        "pt-BR": [
+          "Zero incidentes graves de vazamento de dados nas plataformas que atendem mais de 16 milhões de pessoas e mais de 2 milhões de dispositivos IoT.",
+          "Aprovação em auditorias de segurança e privacidade de grandes clientes enterprise, mantendo conformidade com LGPD e GDPR.",
+          "Lidera governança de proteção de dados, políticas de privacidade, mapeamento de dados e controles de segurança em engenharia e operação (SAST, DAST, SIEM, WAF, IDS/IPS, IAM, RBAC, EDR/XDR)."
+        ]
       },
       "technologies": [
         "IAM",
@@ -562,15 +576,15 @@
         "pt-BR": "Florianópolis, Santa Catarina, Brasil"
       },
       "summary": {
-        "en": "Built and operated software across the whole path of a project. The work covered distributed systems, big data, IoT, and SaaS: architecture, data stores, tests, and release.",
-        "pt-BR": "Construiu e operou software ao longo de todo o caminho do projeto. O trabalho cobriu sistemas distribuídos, big data, IoT e SaaS: arquitetura, bases de dados, testes e release."
+        "en": "Built and operated software across the whole path of a project, covering distributed systems, big data, IoT, and SaaS.",
+        "pt-BR": "Construiu e operou software ao longo de todo o caminho do projeto, cobrindo sistemas distribuídos, big data, IoT e SaaS."
       },
       "highlights": {
         "en": [
-          "Java and Spring services for multi-region SaaS and IoT, built with microservices, TDD, and blue/green and canary releases."
+          "Built Java and Spring services for multi-region SaaS and IoT with microservices, TDD, and blue/green and canary releases."
         ],
         "pt-BR": [
-          "Serviços em Java e Spring para SaaS e IoT multirregião, construídos com microsserviços, TDD e releases blue/green e canary."
+          "Construiu serviços em Java e Spring para SaaS e IoT multi-region, com microservices, TDD e releases blue/green e canary."
         ]
       },
       "technologies": [

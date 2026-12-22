@@ -1467,6 +1467,18 @@ def render_world(bundle, lang, assets) -> str:
     )
 
 
+def role_summary_html(role, lang: str) -> str:
+    """Summary paragraph plus role links. Skipped when both are empty."""
+    summary = text(role["summary"], lang)
+    links = "".join(
+        f' <a href="{e(link["url"])}" rel="noopener noreferrer">{e(text(link["label"], lang))}</a>'
+        for link in (role.get("links") or [])
+    )
+    if not summary:
+        return f"<p>{links.strip()}</p>" if links else ""
+    return f"<p>{e(summary)}{links}</p>"
+
+
 def render_home(bundle, lang, assets) -> str:
     profile = bundle["profile"]
     experience = bundle["experience"]
@@ -1488,13 +1500,8 @@ def render_home(bundle, lang, assets) -> str:
                 f'<br>{e(text(role["location"], lang))} · {e(text(role["arrangement"], lang))}</p>'
                 "<div>"
                 f'<h4>{e(text(role["title"], lang))}</h4>'
-                f'<p>{e(text(role["summary"], lang))}'
-                + "".join(
-                    f' <a href="{e(link["url"])}" rel="noopener noreferrer">{e(text(link["label"], lang))}</a>'
-                    for link in (role.get("links") or [])
-                )
-                + "</p>"
-                f"{highlight_html}"
+                + role_summary_html(role, lang)
+                + f"{highlight_html}"
                 f'{stack_block(bundle, assets, lang, role.get("technologies") or [])}'
                 "</div></article>"
             )

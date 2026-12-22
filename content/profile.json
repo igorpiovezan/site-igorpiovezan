@@ -92,25 +92,31 @@
   "about": {
     "en": [
       "I lead engineering at scale. As CTO of Segware, I lead 100+ tech professionals across Technology, People, and Projects, including the leaders who lead them. I coach engineers, promote them into leaders, and hold every team to clear KPIs for quality, delivery, and cost.",
-      "Our cloud platforms for electronic security, video monitoring, access control, remote concierge, and IoT are a daily part of the lives of more than 16 million people, improving and making daily life easier. They connect 2 million+ IoT devices (alarm panels, access control equipment, cameras, and audio and video recorders), representing 10 million+ physical sensors and actuators, and process real-time data for monitoring centers that run around the clock. In the last year, they recorded more than 9 billion real events and actions on the platforms, more than 27 million a day.",
+      "I was a protagonist in modernizing Segware's alarm monitoring vertical by building a cloud SaaS platform, and in creating two new verticals, access control and video monitoring, which became the company's main revenue source. Over 10 years, Segware's revenue grew 5x.",
+      "Our cloud platforms for electronic security, video monitoring, access control, remote concierge, and IoT are a daily part of the lives of more than 16 million people. They connect 2 million+ IoT devices (alarm panels, access control equipment, cameras, and recorders), representing 10 million+ physical sensors and actuators, and process 9 billion+ real events a year (27 million+ a day) for 24/7 monitoring centers.",
       "What I bring:",
-      "People: I build teams and develop new leaders, from team lead to tribe coordinator, in a culture of autonomy, quality, and ownership.",
-      "Scale and reliability: distributed, multi-region SaaS and IoT systems on AWS, designed for throughput, reliability, and cost.",
-      "Hands-on depth: I join architecture and design reviews, read code and pull requests, and go to the root cause when it matters.",
-      "Product partnership: I work with product, projects, and the business on roadmaps, OKRs, and priorities, and I report results against the plan.",
-      "Customers: predictive AI models on billions of events cut burglaries and false alarms, and a generative AI case with RealCloud cut operator response time by more than 50%.",
-      "15+ years in technology, from full-stack developer (Java, Python, JavaScript) to CTO. AWS: speaker at AWS Summit São Paulo, six re:Invent conferences, AWS Certified Database – Specialty and Cloud Practitioner. MIT Professional Education in Technology Management. MongoDB Certified DBA. AI First: AI is part of how my teams design, review, and ship."
+      "• People: 4 consecutive years in GPTW Top 100 Tech; 15+ leaders hired or promoted and 30+ developers hired across 150+ interviews.",
+      "• Delivery and quality: 2x+ value delivery (+100% delivery metrics) and 40% fewer bugs.",
+      "• Scale and reliability: distributed, multi-region SaaS and IoT on AWS at 99.99% availability, cutting overall incidents by 80%+ and core-service incidents by 95%+.",
+      "• FinOps: 45% cloud cost reduction per device while sustaining 30%+ annual workload growth and high profitability.",
+      "• Hands-on depth: architecture reviews, pull requests, and root-cause debugging when it matters.",
+      "• Customers: predictive AI on billions of events cut burglaries and false alarms; generative AI in production on Amazon Bedrock (SIGMA AI) cut monitoring-center operator response time by 50%+.",
+      "15+ years in technology, from full-stack developer (Java, Python, JavaScript) to CTO. AWS Summit São Paulo speaker, six re:Invent conferences, AWS Certified Database Specialty and Cloud Practitioner. MIT Professional Education in Technology Management. MongoDB Certified DBA. AI First: AI is part of how my teams design, review, and ship.",
+      "Let's connect to talk about engineering leadership, large-scale systems, and AI. https://igorpiovezan.com"
     ],
     "pt-BR": [
-      "Lidero engenharia em escala. Como CTO da Segware, lidero mais de 100 profissionais de tecnologia nos pilares de Tecnologia, Pessoas e Projetos, incluindo os líderes desses times. Faço coaching com engenheiros, promovo pessoas a lideranças e acompanho cada time com KPIs claros de qualidade, entrega e custo.",
-      "As plataformas em nuvem da Segware para segurança eletrônica, videomonitoramento, controle de acesso, portaria remota e IoT fazem parte do dia a dia de mais de 16 milhões de pessoas, tornando a rotina mais fácil e melhor. Elas conectam mais de 2 milhões de dispositivos IoT (painéis de alarme, equipamentos e dispositivos de controle de acesso, câmeras e gravadores de áudio e vídeo), que representam mais de 10 milhões de sensores e atuadores físicos, e processam dados em tempo real para centrais de monitoramento que operam 24 horas. No último ano, registraram mais de 9 bilhões de acontecimentos reais e ações nas plataformas, mais de 27 milhões por dia.",
+      "Lidero engenharia em escala. Como CTO da Segware, lidero mais de 100 profissionais de tecnologia nos pilares de Tecnologia, Pessoas e Projetos, incluindo os líderes desses times. Faço coaching com engenheiros, promovo lideranças e acompanho cada time com KPIs claros de qualidade, entrega e custo.",
+      "Fui protagonista na modernização da vertical de monitoramento de alarmes com a criação de um SaaS cloud, e na criação de duas novas verticais, controle de acesso e videomonitoramento, que se tornaram a principal fonte de faturamento da empresa. Em 10 anos, o faturamento da Segware cresceu 5 vezes.",
+      "As plataformas cloud da Segware para segurança eletrônica, videomonitoramento, controle de acesso, portaria remota e IoT fazem parte do dia a dia de mais de 16 milhões de pessoas. Conectam mais de 2 milhões de dispositivos IoT (painéis de alarme, equipamentos de controle de acesso, câmeras e gravadores), com mais de 10 milhões de sensores e atuadores físicos, processando mais de 9 bilhões de eventos por ano (27 milhões+ por dia) para centrais 24 horas.",
       "O que eu levo:",
-      "Pessoas: formo times e desenvolvo novas lideranças, de líder de time a coordenador de tribo, em uma cultura de autonomia, qualidade e responsabilidade.",
-      "Escala e confiabilidade: sistemas distribuídos e multirregião de SaaS e IoT na AWS, desenhados para vazão, confiabilidade e custo.",
-      "Profundidade prática: participo de revisões de arquitetura e design, leio código e pull requests e vou à causa raiz quando importa.",
-      "Parceria com produto: trabalho com produto, projetos e o negócio em roadmaps, OKRs e prioridades, e reporto os resultados contra o plano.",
-      "Clientes: modelos preditivos de IA em bilhões de eventos reduziram furtos e falsos alarmes, e um caso de IA generativa com a RealCloud reduziu em mais de 50% o tempo de resposta dos operadores.",
-      "15+ anos em tecnologia, de desenvolvedor full-stack (Java, Python, JavaScript) a CTO. AWS: speaker no AWS Summit São Paulo, seis participações no re:Invent, AWS Certified Database – Specialty e Cloud Practitioner. MIT Professional Education em Technology Management. MongoDB Certified DBA. AI First: a IA faz parte de como meus times desenham, revisam e entregam."
+      "• Pessoas: 4 anos consecutivos no GPTW Top 100 Tecnologia; mais de 15 líderes contratados ou promovidos e mais de 30 devs contratados em mais de 150 entrevistas.",
+      "• Entrega e qualidade: no mínimo 2x mais entrega de valor (+100% nas métricas de entrega) e redução de 40% em bugs.",
+      "• Escala e confiabilidade: sistemas distribuídos multi-region de SaaS e IoT na AWS com 99,99% de disponibilidade, reduzindo em mais de 80% os incidentes em geral e em mais de 95% nos serviços core.",
+      "• FinOps: redução de 45% no custo cloud por dispositivo, sustentando mais de 30% de crescimento anual de carga de trabalho com alta lucratividade.",
+      "• Profundidade prática: revisões de arquitetura, pull requests e causa raiz quando importa.",
+      "• Clientes: IA preditiva em bilhões de eventos reduziu furtos e falsos alarmes; IA generativa em produção no Amazon Bedrock (SIGMA AI) reduziu em mais de 50% o tempo de resposta dos operadores nas centrais.",
+      "15+ anos em tecnologia, de full-stack developer (Java, Python, JavaScript) a CTO. Speaker no AWS Summit São Paulo, seis re:Invent, AWS Certified Database Specialty e Cloud Practitioner. MIT Professional Education em Technology Management. MongoDB Certified DBA. AI First: a IA faz parte de como meus times desenham, revisam e entregam.",
+      "Vamos nos conectar para falar sobre liderança em engenharia, sistemas de larga escala e IA. https://igorpiovezan.com"
     ]
   },
   "impact": [
