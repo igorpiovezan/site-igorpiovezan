@@ -1136,11 +1136,7 @@
         "logo": "kiro"
       },
       {
-        "name": "Amazon Nova Sonic",
-        "logo": "aws-nova"
-      },
-      {
-        "name": "Nova Sonic 2",
+        "name": "Amazon Nova 2 Sonic",
         "logo": "aws-nova"
       },
       {
@@ -1223,18 +1219,6 @@
       },
       {
         "name": "Opus"
-      },
-      {
-        "name": "Luna"
-      },
-      {
-        "name": "Terra"
-      },
-      {
-        "name": "Sol"
-      },
-      {
-        "name": "Fable"
       }
     ]
   },

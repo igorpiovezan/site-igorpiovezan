@@ -72,14 +72,14 @@
           "Leads 100+ tech professionals with leaders at each level and clear KPIs. Directly hired or promoted 15+ leaders (including tribe coordinators with domain ownership) and hired 30+ developers across 150+ interviews. 4 consecutive years in GPTW Top 100 Tech companies.",
           "Brought spec-driven development with AI to 100+ developers (AI-embedded SDLC and multi-model code review on every PR and in CI), delivering 2x+ value (+100% delivery metrics) while cutting bugs by 40%.",
           "FinOps and scale: reduced cloud cost per device by 45% while sustaining 30%+ annual workload growth and high profitability, with FinOps, guardrails, and privacy on the same scorecard as delivery.",
-          "Shipped production generative AI products on AWS for monitoring centers: SIGMA AI on Amazon Bedrock (public AWS/RealCloud case) cut operator event-response time by 50%+, alongside an AI voice concierge on Amazon Nova Sonic.",
+          "Shipped production generative AI products on AWS for monitoring centers: SIGMA AI on Amazon Bedrock (public AWS/RealCloud case) cut operator event-response time by 50%+, alongside an AI voice concierge on Amazon Nova 2 Sonic.",
           "Runs AI on enterprise team plans: full Grok stack (Grok Bot, Grok Build), Cursor Teams/Enterprise, ChatGPT and OpenAI Codex, full Anthropic stack (Claude Code), and Kiro (Kiro Crew, Kiro CLI), with 24/7 autonomous agents and full integrations across cloud, repos, CI/CD, observability, ticketing, and internal systems."
         ],
         "pt-BR": [
           "Lidera mais de 100 profissionais de tecnologia com lideranças em cada nível e KPIs claros. Contratou ou promoveu diretamente mais de 15 líderes (incluindo coordenadores de tribo com autonomia de domínio) e contratou mais de 30 desenvolvedores em mais de 150 entrevistas. 4 anos consecutivos no GPTW entre as 100 melhores empresas de tecnologia para se trabalhar.",
           "Levou spec-driven development com IA a mais de 100 desenvolvedores (SDLC com IA incorporada e multi-model code review em todo pull request e na CI), entregando no mínimo 2x mais valor (+100% nas métricas de entrega) e reduzindo bugs em 40%.",
           "FinOps e escala: reduziu em 45% o custo cloud por dispositivo mantendo crescimento de carga de trabalho acima de 30% ao ano e alta lucratividade, com FinOps, guardrails e privacidade no mesmo painel da entrega.",
-          "Colocou produtos de IA generativa em produção na AWS para centrais de monitoramento: o SIGMA AI no Amazon Bedrock (case público AWS/RealCloud) reduziu em mais de 50% o tempo de resposta dos operadores, junto a um voice concierge no Amazon Nova Sonic.",
+          "Colocou produtos de IA generativa em produção na AWS para centrais de monitoramento: o SIGMA AI no Amazon Bedrock (case público AWS/RealCloud) reduziu em mais de 50% o tempo de resposta dos operadores, junto a um voice concierge no Amazon Nova 2 Sonic.",
           "Opera IA em planos corporativos de equipe: stack completa do Grok (Grok Bot, Grok Build), Cursor Teams/Enterprise, ChatGPT e OpenAI Codex, stack completa da Anthropic (Claude Code) e Kiro (Kiro Crew, Kiro CLI), com agentes autônomos 24/7 e integrações completas com cloud, repositórios, CI/CD, observabilidade, ticketing e sistemas internos."
         ]
       },
@@ -89,10 +89,6 @@
         "Spec-driven development",
         "Opus",
         "Grok",
-        "Luna",
-        "Terra",
-        "Sol",
-        "Fable",
         "Nova Micro",
         "xAI (Grok, Grok Bot, Grok Build)",
         "Cursor Teams and Enterprise",
@@ -105,7 +101,7 @@
         "Small language and video models",
         "Agentic workflows",
         "Model Context Protocol",
-        "Nova Sonic 2",
+        "Amazon Nova 2 Sonic",
         "FinOps"
       ]
     },
@@ -695,7 +691,7 @@
         "Redis",
         "Memcached",
         "Redshift",
-        "AWS Athena",
+        "Athena",
         "PrestoDB",
         "Apache Cassandra",
         "Datomic"

@@ -9,8 +9,21 @@
         "pt-BR": "SIGMA AI no Amazon Bedrock"
       },
       "summary": {
-        "en": "Case study of Segware SIGMA AI with RealCloud. The quote is from Igor Piovezan, then technology manager.",
-        "pt-BR": "Case do SIGMA AI da Segware com a RealCloud. A citação é de Igor Piovezan, então gerente de tecnologia."
+        "en": "Case study of Segware SIGMA AI on Amazon Bedrock with RealCloud: 27M+ events/day, 19,000+ events/min stored in MongoDB, and an architecture built for 30B+ events and 1B+ images. The quote is from Igor Piovezan, then technology manager.",
+        "pt-BR": "Case do SIGMA AI da Segware no Amazon Bedrock com a RealCloud: mais de 27 milhões de eventos por dia, mais de 19 mil eventos por minuto armazenados no MongoDB e uma arquitetura preparada para mais de 30 bilhões de eventos e 1 bilhão de imagens. A citação é de Igor Piovezan, então gerente de tecnologia."
+      }
+    },
+    {
+      "outlet": "MongoDB",
+      "date": "2020-06-16",
+      "url": "https://www.mongodb.com/company/blog/technical/atlas-data-federation-segware-tames-growing-demands-security-companies-affordably",
+      "title": {
+        "en": "Atlas Data Federation at Segware",
+        "pt-BR": "Atlas Data Federation na Segware"
+      },
+      "summary": {
+        "en": "Quoted as a Segware software specialist on Atlas Data Federation and the MongoDB query language.",
+        "pt-BR": "Citado como especialista de software da Segware sobre Atlas Data Federation e a linguagem de consulta da MongoDB."
       }
     },
     {
@@ -55,7 +68,10 @@
     {
       "outlet": "TI Inside",
       "date": "2025-07-31",
-      "url": "https://tiinside.com.br/31/07/2025/segware-reduz-tempo-de-resposta-em-50-com-ia-generativa/",
+      "url": {
+        "en": "https://tiinside.com.br/en/31/07/2025/segware-reduces-response-time-by-50-with-generative-AI/",
+        "pt-BR": "https://tiinside.com.br/31/07/2025/segware-reduz-tempo-de-resposta-em-50-com-ia-generativa/"
+      },
       "title": {
         "en": "Segware cuts response time by 50% with generative AI",
         "pt-BR": "Segware reduz o tempo de resposta em 50% com IA generativa"
@@ -79,19 +95,6 @@
       }
     },
     {
-      "outlet": "MongoDB",
-      "date": "2020-06-16",
-      "url": "https://www.mongodb.com/blog/post/atlas-data-federation-segware-tames-growing-demands-security-companies-affordably",
-      "title": {
-        "en": "Atlas Data Federation at Segware",
-        "pt-BR": "Atlas Data Federation na Segware"
-      },
-      "summary": {
-        "en": "Quoted as a Segware software specialist on Atlas Data Federation and the MongoDB query language.",
-        "pt-BR": "Citado como especialista de software da Segware sobre Atlas Data Federation e a linguagem de consulta da MongoDB."
-      }
-    },
-    {
       "outlet": "Portal Security Brasil",
       "date": "2026-06-02",
       "url": "https://web.archive.org/web/20260611003112/https://revistasecurity.com.br/segware-celebra-25-anos-com-inovacao-em-portaria-remota-e-analitico-de-video-guiados-por-ia/",
@@ -102,6 +105,18 @@
       "summary": {
         "en": "Portal Security Brasil quotes the CTO on Segware Access Concierge and video analytics. The booth photograph is in the public gallery.",
         "pt-BR": "O Portal Security Brasil cita o CTO sobre o Segware Access Concierge e o analítico de vídeo. A fotografia do estande está na galeria pública."
+      }
+    },
+    {
+      "outlet": "LinkedIn",
+      "url": "https://www.linkedin.com/posts/igorpiovezan_segware-scond-scondbysegware-activity-7386740789047021568-C2SE",
+      "title": {
+        "en": "Selected for the AWS SaaS Forum: Segware and SCond",
+        "pt-BR": "Selecionada para o AWS SaaS Forum: Segware e SCond"
+      },
+      "summary": {
+        "en": "Igor's public LinkedIn post on Segware and SCond by Segware being selected for the AWS SaaS Forum.",
+        "pt-BR": "Post público de Igor no LinkedIn sobre a seleção da Segware e do SCond by Segware para o AWS SaaS Forum."
       }
     }
   ],
@@ -162,18 +177,38 @@
   "credentials": [
     {
       "issuer": "Credly",
-      "url": "https://www.credly.com/badges/2e9b834e-0d50-4543-af3a-1e5b232c81af",
-      "title": {
-        "en": "AWS Certified Database – Specialty",
-        "pt-BR": "AWS Certified Database – Specialty"
-      }
-    },
-    {
-      "issuer": "Credly",
       "url": "https://www.credly.com/badges/74584c30-2541-4bd1-9872-9f9a268094a5",
       "title": {
         "en": "AWS Certified Cloud Practitioner",
         "pt-BR": "AWS Certified Cloud Practitioner"
+      },
+      "detail": {
+        "en": "Nov 2026 to Nov 2029 · Active",
+        "pt-BR": "nov 2026 a nov 2029 · Ativa"
+      }
+    },
+    {
+      "issuer": "Credly",
+      "url": "https://www.credly.com/badges/2e9b834e-0d50-4543-af3a-1e5b232c81af",
+      "title": {
+        "en": "AWS Certified Database - Specialty",
+        "pt-BR": "AWS Certified Database - Specialty"
+      },
+      "detail": {
+        "en": "Nov 2023 to Nov 2026 · Expired (retired AWS exam DBS-C01)",
+        "pt-BR": "nov 2023 a nov 2026 · Expirada (exame AWS DBS-C01 descontinuado)"
+      }
+    },
+    {
+      "issuer": "Credly",
+      "url": "https://www.credly.com/badges/51674310-5aaf-4d09-be08-756d43b29b7c",
+      "title": {
+        "en": "MongoDB Associate Database Administrator (C100DBA)",
+        "pt-BR": "MongoDB Associate Database Administrator (C100DBA)"
+      },
+      "detail": {
+        "en": "2021",
+        "pt-BR": "2021"
       }
     },
     {
@@ -181,15 +216,11 @@
       "url": "https://www.credential.net/9a542380-c45f-4ab4-8151-e451e2fa5443",
       "title": {
         "en": "Technology Management: Roadmap & Development",
-        "pt-BR": "Gestão da Tecnologia: Roadmap & Development"
-      }
-    },
-    {
-      "issuer": "Credly",
-      "url": "https://www.credly.com/badges/51674310-5aaf-4d09-be08-756d43b29b7c",
-      "title": {
-        "en": "MongoDB Certified DBA Associate",
-        "pt-BR": "MongoDB Certified DBA Associate"
+        "pt-BR": "Technology Management: Roadmap & Development"
+      },
+      "detail": {
+        "en": "Oct 2023",
+        "pt-BR": "out 2023"
       }
     }
   ],
