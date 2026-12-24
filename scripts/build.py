@@ -845,6 +845,7 @@ ISSUER_LOGOS = {
     "Dale Carnegie Training": "dale",
     "Segware": "segware",
     "DVA Mercedes-Benz": "mercedes",
+    "LinkedIn": "linkedin",
 }
 
 STACK_LOGOS = {
@@ -884,10 +885,6 @@ STACK_LOGOS = {
         "Kiro CLI": "kiro",
         "Kiro Bot": "kiro",
     "Opus": "anthropic",
-    "Luna": "openai",
-    "Terra": "openai",
-    "Sol": "openai",
-    "Fable": "anthropic",
     "Nova Micro": "aws-nova",
     "Grok": "xai",
     "Spark": "apachespark",
@@ -1547,6 +1544,8 @@ def render_home(bundle, lang, assets) -> str:
         if honor.get("url"):
             label = ui(bundle, lang, "watch") if "youtube.com" in honor["url"] or "youtu.be" in honor["url"] else ui(bundle, lang, "read")
             link = f' <a href="{e(honor["url"])}">{e(label)}</a>'
+        for extra in honor.get("links") or []:
+            link += f' · <a href="{e(extra["url"])}">{e(text(extra["label"], lang))}</a>'
         still = still_by_url(assets, honor.get("url") or "")
         thumb = f'{still_img(still, lazy=True)}'.replace("<img ", '<img class="thumb" ', 1) if still else ""
         brand = org_marks(
@@ -1615,10 +1614,12 @@ def render_home(bundle, lang, assets) -> str:
         link = ""
         if cert.get("url"):
             link = f' <a href="{e(cert["url"])}">{e(ui(bundle, lang, "showCredential"))}</a>'
+        detail = f'<p class="muted">{e(text(cert["detail"], lang))}</p>' if cert.get("detail") else ""
         certs.append(
             '<article class="cert">'
             f'{org_marks(assets, ISSUER_LOGOS[cert["issuer"]])}'
             f'<h4>{e(text(cert["name"], lang))}</h4>'
+            f"{detail}"
             f'<p class="muted">{e(cert["issuer"])}{link}</p>'
             "</article>"
         )
@@ -1756,11 +1757,12 @@ def render_footprint(bundle, lang: str, assets) -> str:
     press = []
     for item in data["press"]:
         when = footprint_when(item.get("date") or "", lang)
+        url = text(item["url"], lang)
         press.append(
             '<article class="press-card reveal">'
             f'{org_marks(assets, ISSUER_LOGOS[item["outlet"]], *extra_logo_ids(text(item["title"], "en")))}'
             f'<p class="mast">{e(item["outlet"])}</p>'
-            f'<h4>{outbound(item["url"], text(item["title"], lang))}</h4>'
+            f'<h4>{outbound(url, text(item["title"], lang))}</h4>'
             f'{f"<p class=\"muted\">{e(when)}</p>" if when else ""}'
             f'<p>{e(text(item["summary"], lang))}</p>'
             "</article>"
@@ -1801,10 +1803,12 @@ def render_footprint(bundle, lang: str, assets) -> str:
         if badge:
             badge_art = img_tag(badge, alt="", class_name="badge-art")
         mark = org_marks(assets, ISSUER_LOGOS[item["issuer"]]) + badge_art
+        detail = f'<p class="muted">{e(text(item["detail"], lang))}</p>' if item.get("detail") else ""
         credentials.append(
             '<article class="seal">'
             f"{mark}"
             f'<h4>{outbound(item["url"], text(item["title"], lang))}</h4>'
+            f"{detail}"
             f'<p class="muted">{e(item["issuer"])}</p>'
             "</article>"
         )
@@ -2135,7 +2139,8 @@ def llms_full(bundle) -> str:
     lines.append("")
     for cert in bundle["credentials"]["certifications"]:
         url = f" {cert['url']}" if cert.get("url") else ""
-        lines.append(f"- {text(cert['name'], 'en')}, {cert['issuer']}.{url}")
+        detail = f" ({text(cert['detail'], 'en')})" if cert.get("detail") else ""
+        lines.append(f"- {text(cert['name'], 'en')}{detail}, {cert['issuer']}.{url}")
     lines.append("")
     lines.append("## Publications and talks")
     lines.append("")
