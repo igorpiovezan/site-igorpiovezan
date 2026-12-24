@@ -2030,9 +2030,40 @@ def sitemap(bundle, assets) -> str:
     )
 
 
+def llms_url(host: str, url) -> str:
+    """Plain absolute URL for llms files. Picks English when a link has one URL per language."""
+    url = text(url, "en")
+    url = url.replace(
+        "https://www.mongodb.com/blog/post/atlas-data-federation-segware-tames-growing-demands-security-companies-affordably",
+        "https://www.mongodb.com/company/blog/technical/atlas-data-federation-segware-tames-growing-demands-security-companies-affordably",
+    )
+    return host + url if url.startswith("/") else url
+
+
+def llms_cv_lines(bundle) -> list[str]:
+    host = bundle["site"]["canonicalHost"]
+    names = {"en": "CV (English, PDF)", "pt-BR": "CV (Portuguese, PDF)"}
+    cvs = sorted(bundle["_assets"].get("cvs") or [], key=lambda c: c["lang"] != "en")
+    return [f"- {names.get(c['lang'], c['download'])}: {host}{c['href']}" for c in cvs]
+
+
+def llms_press_lines(bundle) -> list[str]:
+    host = bundle["site"]["canonicalHost"]
+    out = []
+    for item in bundle["footprint"]["press"]:
+        url = item["url"]
+        line = f"- {item['outlet']}: {text(item['title'], 'en')} {llms_url(host, url)}"
+        if isinstance(url, dict) and url.get("pt-BR") and url.get("pt-BR") != url.get("en"):
+            line += f" (Portuguese: {url['pt-BR']})"
+        out.append(line)
+    return out
+
+
 def llms_txt(bundle) -> str:
     host = bundle["site"]["canonicalHost"]
     profile = bundle["profile"]
+    about = profile["about"]["en"]
+    scale = [p for p in about if "16" in p and ("million" in p or "IoT" in p)][:1]
     return "\n".join([
         f"# {profile['name']}",
         "",
@@ -2051,6 +2082,22 @@ def llms_txt(bundle) -> str:
         "",
         "This site publishes his public career only. The email and WhatsApp link above are the contact details he approved from his résumé. It has no contact form.",
         "",
+        "## Summary",
+        "",
+        *[p for p in about if p not in scale and not p.startswith(("What I bring", "•", "Website:", "Let's connect"))][:3],
+        *scale,
+        "",
+        "## CV",
+        "",
+        *llms_cv_lines(bundle),
+        "",
+        "## Certifications",
+        "",
+        *[
+            f"- {text(cert['name'], 'en')}, {cert['issuer']}." + (f" {cert['url']}" if cert.get("url") else "")
+            for cert in bundle["credentials"]["certifications"]
+        ],
+        "",
         "## Footprint",
         "",
         text(profile["description"], "en"),
@@ -2058,10 +2105,7 @@ def llms_txt(bundle) -> str:
         f"Press, talks, credentials, and milestones: {host}/#footprint",
         f"Portuguese: {host}/pt-br/#footprint",
         "",
-        *[
-            f"- {item['outlet']}: {text(item['title'], 'en')} {item['url']}"
-            for item in bundle["footprint"]["press"]
-        ],
+        *llms_press_lines(bundle),
         "",
         "## Pages",
         "",
@@ -2104,6 +2148,10 @@ def llms_full(bundle) -> str:
             lines.append("")
             lines.append("Technologies: " + "; ".join(role["technologies"]) + ".")
         lines.append("")
+    lines.append("## CV")
+    lines.append("")
+    lines.extend(llms_cv_lines(bundle))
+    lines.append("")
     lines.append("## Public footprint")
     lines.append("")
     lines.append("Milestones")
@@ -2113,12 +2161,11 @@ def llms_full(bundle) -> str:
         prefix = f"{text(item['when'], 'en')}, {age}" if age else text(item["when"], "en")
         lines.append(f"- {prefix}: {text(item['summary'], 'en')}")
         for link in item.get("links") or []:
-            lines.append(f"  {text(link['label'], 'en')}: {link['url']}")
+            lines.append(f"  {text(link['label'], 'en')}: {llms_url(bundle['site']['canonicalHost'], link['url'])}")
     lines.append("")
     lines.append("Press")
     lines.append("")
-    for item in bundle["footprint"]["press"]:
-        lines.append(f"- {item['outlet']}: {text(item['title'], 'en')} {item['url']}")
+    lines.extend(llms_press_lines(bundle))
     lines.append("")
     lines.append("Talks and videos")
     lines.append("")
@@ -2139,8 +2186,7 @@ def llms_full(bundle) -> str:
     lines.append("")
     for cert in bundle["credentials"]["certifications"]:
         url = f" {cert['url']}" if cert.get("url") else ""
-        detail = f" ({text(cert['detail'], 'en')})" if cert.get("detail") else ""
-        lines.append(f"- {text(cert['name'], 'en')}{detail}, {cert['issuer']}.{url}")
+        lines.append(f"- {text(cert['name'], 'en')}, {cert['issuer']}.{url}")
     lines.append("")
     lines.append("## Publications and talks")
     lines.append("")
@@ -2148,7 +2194,7 @@ def llms_full(bundle) -> str:
         url = f" {honor['url']}" if honor.get("url") else ""
         lines.append(f"- {text(honor['title'], 'en')} ({honor['issuer']}).{url}")
     for pub in bundle["credentials"]["publications"]:
-        lines.append(f"- {text(pub['title'], 'en')}, {pub['publisher']}. {pub['url']}")
+        lines.append(f"- {text(pub['title'], 'en')}, {pub['publisher']}. {llms_url(bundle['site']['canonicalHost'], pub['url'])}")
     lines.append("")
     lines.append("## Public LinkedIn posts")
     lines.append("")
