@@ -288,8 +288,8 @@ def cv_links(assets, lang: str = "en") -> str:
 
 
 VIDEO_UPLOAD_DATES = {
-    "yrm7_OIMaY8": "2024-09-04",
-    "wlxcWPRgmYg": "2026-05-08",
+    "yrm7_OIMaY8": "2024-09-04T00:00:00-03:00",
+    "wlxcWPRgmYg": "2026-05-08T00:00:00-03:00",
 }
 
 
@@ -2313,8 +2313,8 @@ def build(env: str, out: Path) -> None:
         )
         target = out / page["file"]
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(html_doc, encoding="utf-8")
-    (out / "404.html").write_text(render_404(bundle, css, ga), encoding="utf-8")
+        target.write_text(with_csp(html_doc), encoding="utf-8")
+    (out / "404.html").write_text(with_csp(render_404(bundle, css, ga)), encoding="utf-8")
     host = bundle["site"]["canonicalHost"]
     (out / "robots.txt").write_text(robots_txt(host, env), encoding="utf-8")
     (out / "sitemap.xml").write_text(sitemap(bundle, assets), encoding="utf-8")
@@ -2332,6 +2332,38 @@ def indexnow_key(site: dict) -> str:
         raise SystemExit("content/site.json indexNow must be 32 lowercase hex characters")
     return key
 
+
+SCRIPT_RE = re.compile(r"<script(?![^>]*\ssrc=)([^>]*)>(.*?)</script>", re.S)
+
+
+def with_csp(html_doc: str) -> str:
+    """Add a meta Content-Security-Policy that allows only same-origin scripts,
+    GA4, and the page's own inline scripts (by sha256 hash)."""
+    import base64
+    import hashlib
+
+    hashes = []
+    for attrs, body in SCRIPT_RE.findall(html_doc):
+        if "application/ld+json" in attrs:
+            continue
+        digest = base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode("ascii")
+        hashes.append(f"'sha256-{digest}'")
+    ga = "https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com"
+    policy = "; ".join([
+        "default-src 'self'",
+        "script-src 'self' " + " ".join(dict.fromkeys(hashes)) + " https://www.googletagmanager.com",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: " + ga,
+        "font-src 'self' data:",
+        "connect-src 'self' " + ga,
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+    ])
+    tag = '<meta name="referrer" content="strict-origin-when-cross-origin">'
+    if tag not in html_doc:
+        raise SystemExit("referrer meta not found; cannot place CSP")
+    return html_doc.replace(tag, tag + f'\n<meta http-equiv="Content-Security-Policy" content="{policy}">', 1)
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build igorpiovezan.com into a static folder")
