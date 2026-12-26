@@ -212,6 +212,15 @@
       },
       {
         "name": "Functional programming"
+      },
+      {
+        "name": "GMUD (Change Management)"
+      },
+      {
+        "name": "Quality Assurance"
+      },
+      {
+        "name": "Roadmap Management"
       }
     ]
   },
@@ -814,6 +823,9 @@
       },
       {
         "name": "Monoliths"
+      },
+      {
+        "name": "SIP PABX"
       }
     ]
   },
@@ -1085,6 +1097,9 @@
       },
       {
         "name": "WebAssembly"
+      },
+      {
+        "name": "Hack (HHVM)"
       }
     ]
   },
@@ -1219,6 +1234,18 @@
       },
       {
         "name": "Opus"
+      },
+      {
+        "name": "LVMs (Large Video Models)"
+      },
+      {
+        "name": "Multimodal real-time LLMs"
+      },
+      {
+        "name": "AI Ethics Framework"
+      },
+      {
+        "name": "Knowledge bases"
       }
     ]
   },
@@ -1520,6 +1547,9 @@
       },
       {
         "name": "Responsive design"
+      },
+      {
+        "name": "Hybrid mobile application development"
       }
     ]
   },
