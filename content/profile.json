@@ -23,7 +23,7 @@
   },
   "description": {
     "en": "Igor Agenor Piovezan is the CTO at Segware. He leads 100+ tech professionals and the leaders who lead them, on large-scale distributed systems for 16M+ people: AI-native platforms for electronic security, video monitoring, access control, remote concierge, and IoT. He connects technology, people, and projects, from cloud and AWS architecture to the products in production.",
-    "pt-BR": "Igor Agenor Piovezan é o CTO da Segware. Ele lidera mais de 100 profissionais de tecnologia e os líderes desses times, em sistemas distribuídos de grande escala para mais de 16 milhões de pessoas: plataformas AI-native de segurança eletrônica, videomonitoramento, controle de acesso, portaria remota e IoT. Ele conecta tecnologia, pessoas e projetos, da arquitetura em nuvem e AWS aos produtos em produção."
+    "pt-BR": "Igor Agenor Piovezan é o CTO da Segware. Ele lidera mais de 100 profissionais de tecnologia e os líderes desses times, em sistemas distribuídos de grande escala para mais de 16 milhões de pessoas: plataformas AI-native de segurança eletrônica, videomonitoramento, VoIP, controle de acesso, portaria remota e IoT. Ele conecta tecnologia, pessoas e projetos, da arquitetura em nuvem e AWS aos produtos em produção."
   },
   "headline": {
     "en": "CTO at Segware | I lead 100+ tech professionals and the leaders who lead them | Large-scale distributed systems for 16M+ people | AWS | AI First | 6x AWS re:Invent",
@@ -93,7 +93,7 @@
     "en": [
       "I lead engineering at scale. As CTO of Segware, I lead 100+ tech professionals across Technology, People, and Projects, including the leaders who lead them. I coach engineers, promote them into leaders, and hold every team to clear KPIs for quality, delivery, and cost.",
       "I was a protagonist in modernizing Segware's alarm monitoring vertical by building a cloud SaaS platform, and in creating two new verticals, access control and video monitoring, which became the company's main revenue source. Over 10 years, Segware's revenue grew 5x.",
-      "Our cloud platforms for electronic security, video monitoring, access control, remote concierge, and IoT are a daily part of the lives of more than 16 million people. They connect 2 million+ IoT devices (alarm panels, access control equipment, cameras, and recorders), representing 10 million+ physical sensors and actuators, and process 9 billion+ real events a year (27 million+ a day) for 24/7 monitoring centers.",
+      "Our cloud platforms for electronic security, video monitoring, VoIP, access control, remote concierge, and IoT improve the daily lives of more than 16 million people. They connect 2 million+ IoT devices (alarm panels, access control equipment, cameras, and recorders), representing 10 million+ physical sensors and actuators, and process 9 billion+ real events a year (27 million+ a day) for 24/7 monitoring centers.",
       "What I bring:",
       "• People: 4 consecutive years in GPTW Top 100 Tech; 15+ leaders hired or promoted and 30+ developers hired across 150+ interviews.",
       "• Delivery and quality: 2x+ value delivery (+100% delivery metrics) and 40% fewer bugs.",
@@ -109,7 +109,7 @@
     "pt-BR": [
       "Lidero engenharia em escala. Como CTO da Segware, lidero mais de 100 profissionais de tecnologia nos pilares de Tecnologia, Pessoas e Projetos, incluindo os líderes desses times. Faço coaching com engenheiros, promovo lideranças e acompanho cada time com KPIs claros de qualidade, entrega e custo.",
       "Fui protagonista na modernização da vertical de monitoramento de alarmes com a criação de um SaaS cloud, e na criação de duas novas verticais, controle de acesso e videomonitoramento, que se tornaram a principal fonte de faturamento da empresa. Em 10 anos, o faturamento da Segware cresceu 5 vezes.",
-      "As plataformas cloud da Segware para segurança eletrônica, videomonitoramento, controle de acesso, portaria remota e IoT fazem parte do dia a dia de mais de 16 milhões de pessoas. Conectam mais de 2 milhões de dispositivos IoT (painéis de alarme, equipamentos de controle de acesso, câmeras e gravadores), com mais de 10 milhões de sensores e atuadores físicos, processando mais de 9 bilhões de eventos por ano (27 milhões+ por dia) para centrais 24 horas.",
+      "As plataformas cloud da Segware para segurança eletrônica, videomonitoramento, VoIP, controle de acesso, portaria remota e IoT melhoram a vida diária de mais de 16 milhões de pessoas. Conectam mais de 2 milhões de dispositivos IoT (painéis de alarme, equipamentos de controle de acesso, câmeras e gravadores), com mais de 10 milhões de sensores e atuadores físicos, processando mais de 9 bilhões de eventos por ano (27 milhões+ por dia) para centrais 24 horas.",
       "O que eu levo:",
       "• Pessoas: 4 anos consecutivos no GPTW Top 100 Tecnologia; mais de 15 líderes contratados ou promovidos e mais de 30 devs contratados em mais de 150 entrevistas.",
       "• Entrega e qualidade: no mínimo 2x mais entrega de valor (+100% nas métricas de entrega) e redução de 40% em bugs.",
