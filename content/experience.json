@@ -69,14 +69,14 @@
       },
       "highlights": {
         "en": [
-          "Leads 100+ tech professionals with leaders at each level and clear KPIs. Directly hired or promoted 15+ leaders (including tribe coordinators with domain ownership) and hired 30+ developers across 150+ interviews. 4 consecutive years in GPTW Top 100 Tech companies.",
+          "Leads 100+ tech professionals with leaders at each level and clear KPIs. Directly hired or promoted 15+ leaders (including tribe coordinators with domain ownership) and hired and mentored 30+ developers across 150+ interviews. 4 consecutive years in GPTW Top 100 Tech companies.",
           "Brought spec-driven development with AI to 100+ developers (AI-embedded SDLC and multi-model code review on every PR and in CI), delivering 2x+ value (+100% delivery metrics) while cutting bugs by 40%.",
           "FinOps and scale: reduced cloud cost per device by 45% while sustaining 30%+ annual workload growth and high profitability, with FinOps, guardrails, and privacy on the same scorecard as delivery.",
           "Shipped production generative AI products on AWS for monitoring centers: SIGMA AI on Amazon Bedrock (public AWS/RealCloud case) cut operator event-response time by 50%+, alongside an AI voice concierge on Amazon Nova 2 Sonic.",
           "Runs AI on enterprise team plans: full Grok stack (Grok Bot, Grok Build), Cursor Teams/Enterprise, ChatGPT and OpenAI Codex, full Anthropic stack (Claude Code), and Kiro (Kiro Crew, Kiro CLI), with 24/7 autonomous agents and full integrations across cloud, repos, CI/CD, observability, ticketing, and internal systems."
         ],
         "pt-BR": [
-          "Lidera mais de 100 profissionais de tecnologia com lideranças em cada nível e KPIs claros. Contratou ou promoveu diretamente mais de 15 líderes (incluindo coordenadores de tribo com autonomia de domínio) e contratou mais de 30 desenvolvedores em mais de 150 entrevistas. 4 anos consecutivos no GPTW entre as 100 melhores empresas de tecnologia para se trabalhar.",
+          "Lidera mais de 100 profissionais de tecnologia com lideranças em cada nível e KPIs claros. Contratou ou promoveu diretamente mais de 15 líderes (incluindo coordenadores de tribo com autonomia de domínio) e contratou e mentorou mais de 30 desenvolvedores em mais de 150 entrevistas. 4 anos consecutivos no GPTW entre as 100 melhores empresas de tecnologia para se trabalhar.",
           "Levou spec-driven development com IA a mais de 100 desenvolvedores (SDLC com IA incorporada e multi-model code review em todo pull request e na CI), entregando no mínimo 2x mais valor (+100% nas métricas de entrega) e reduzindo bugs em 40%.",
           "FinOps e escala: reduziu em 45% o custo cloud por dispositivo mantendo crescimento de carga de trabalho acima de 30% ao ano e alta lucratividade, com FinOps, guardrails e privacidade no mesmo painel da entrega.",
           "Colocou produtos de IA generativa em produção na AWS para centrais de monitoramento: o SIGMA AI no Amazon Bedrock (case público AWS/RealCloud) reduziu em mais de 50% o tempo de resposta dos operadores, junto a um voice concierge no Amazon Nova 2 Sonic.",
@@ -136,14 +136,14 @@
           "Delivered real-time data to tens of thousands of 24/7 users, cutting response times on critical events.",
           "Built cloud video monitoring with two-way audio for large camera fleets, designed for global deployment.",
           "Improved daily life for 1M+ condo residents with access control: hardware integration and facial recognition.",
-          "Shipped predictive models for alarm events across billions of events."
+          "Shipped predictive models for alarm events across billions of events using Kafka event streaming."
         ],
         "pt-BR": [
           "Protagonista na modernização da vertical de monitoramento de alarmes com a criação de um SaaS cloud, e na criação de duas novas verticais, controle de acesso e videomonitoramento, que se tornaram a principal fonte de faturamento da empresa em dois mercados de alto crescimento, garantindo a perpetuidade e continuidade dos negócios.",
           "Entregou dados em tempo real a dezenas de milhares de usuários em operação 24 horas, com menor tempo de resposta em eventos críticos.",
           "Construiu videomonitoramento cloud com áudio bidirecional para grandes frotas de câmeras, preparado para implantação global.",
           "Melhorou o dia a dia de mais de 1 milhão de moradores de condomínios com controle de acesso: integração de hardware e reconhecimento facial.",
-          "Colocou em produção modelos preditivos para eventos de alarme em bilhões de eventos."
+          "Colocou em produção modelos preditivos para eventos de alarme em bilhões de eventos usando Kafka event streaming."
         ]
       },
       "technologies": []
@@ -265,8 +265,8 @@
         "pt-BR": "Florianópolis, Santa Catarina, Brasil"
       },
       "summary": {
-        "en": "Operational excellence with 99.99% availability for 24/7 monitoring platforms, cutting overall incidents by 80%+ and core-service incidents by 95%+.",
-        "pt-BR": "Excelência operacional com 99,99% de disponibilidade nas plataformas de monitoramento 24 horas, com redução de mais de 80% nos incidentes em geral e de mais de 95% nos serviços core."
+        "en": "Operational excellence with 99.99% availability for 24/7 monitoring platforms, with on-call and incident ownership, cutting overall incidents by 80%+ and core-service incidents by 95%+.",
+        "pt-BR": "Excelência operacional com 99,99% de disponibilidade nas plataformas de monitoramento 24 horas, com on-call e ownership de incidentes, com redução de mais de 80% nos incidentes em geral e de mais de 95% nos serviços core."
       },
       "highlights": {
         "en": [
@@ -572,10 +572,10 @@
       },
       "highlights": {
         "en": [
-          "Built Java and Spring services for multi-region SaaS and IoT with microservices, TDD, and blue/green and canary releases."
+          "Built Java/Spring Boot microservices for multi-region SaaS and IoT cloud platforms, with TDD and blue/green and canary releases."
         ],
         "pt-BR": [
-          "Construiu serviços em Java e Spring para SaaS e IoT multi-region, com microservices, TDD e releases blue/green e canary."
+          "Construiu Java/Spring Boot microservices para plataformas cloud de SaaS e IoT multi-region, com TDD e releases blue/green e canary."
         ]
       },
       "technologies": [
