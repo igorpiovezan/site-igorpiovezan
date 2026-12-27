@@ -19,8 +19,9 @@ keywords = ["+", "("]
 description = "Igor approved the public email, phone, and WhatsApp on the site, the contact block in the résumé PDFs, and the public AWS Cloud Practitioner credential id in the source notes."
 paths = ['''assets/cv/igor-piovezan-linkedin-(?:en|pt-br)\.pdf''']
 regexes = [
-  '''igoragenor@gmail\.com''',
+  '''^igoragenor@gmail\.com$''',
   '''ae030534fc764c35a03eda244a344798''',
-  '''\+55 48 99148-6685''',
-  '''\+5548\d{7}''',
+  '''^(?:\+55[ .-]?|\(?48\)?[ .-]?|55)?\(?48\)?[ .-]?99148[ .-]?6685$''',
+  '''^(?:tel:)?\+55[4]899[1]486[6]85$''',
+  '''^(?:55)?48991486685$''',
 ]
