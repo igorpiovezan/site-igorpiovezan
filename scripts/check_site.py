@@ -202,6 +202,10 @@ def check_prod(out: Path) -> None:
     published_email = site.get("email") or ""
     if published_email:
         blob = blob.replace(published_email, "")
+    approved_phone = site.get("phone") or ""
+    if approved_phone:
+        blob = blob.replace(approved_phone, "").replace(approved_phone.replace(" ", "").replace("-", ""), "")
+        blob = blob.replace("tel:" + approved_phone.replace(" ", "").replace("-", ""), "")
     approved_whatsapp = site.get("whatsapp") or ""
     if approved_whatsapp:
         found = set(re.findall(r"https://wa\.me/\d+", blob))

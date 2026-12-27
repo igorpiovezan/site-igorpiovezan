@@ -464,6 +464,8 @@ def json_ld(bundle, lang: str, page_url: str, title: str, description: str, og_u
         "jobTitle": job_titles(profile, lang),
         "description": text(profile["description"], lang),
         "url": host + "/",
+        "email": "mailto:" + bundle["site"]["email"],
+        "telephone": bundle["site"]["phoneHref"].replace("tel:", ""),
         "image": portrait_url,
         "sameAs": [url for url in bundle["site"]["sameAs"] if "youtube.com" not in url and "youtu.be" not in url],
         "subjectOf": talk_subjects(bundle, lang, assets),
@@ -657,6 +659,8 @@ def footer(bundle, lang, assets) -> str:
         f'<a href="{e(notes)}">{e(ui(bundle, lang, "navNotes"))}</a>'
         f'{marked_link(assets, site["linkedin"], "LinkedIn", "linkedin")}'
         f'{marked_link(assets, site["github"], "GitHub", "github")}'
+        f'<a href="mailto:{e(site["email"])}">{e(site["email"])}</a>'
+        f'<a href="{e(site["phoneHref"])}">{e(site["phone"])}</a>'
         f'{cv_links(assets)}'
         "</p></div></footer>"
     )
@@ -1361,6 +1365,7 @@ def render_hero(bundle, lang, assets) -> str:
         '<p class="hero-actions">'
         f'{marked_link(assets, bundle["site"]["linkedin"], "LinkedIn", "linkedin")}'
         f'<a href="mailto:{e(bundle["site"]["email"])}">{e(bundle["site"]["email"])}</a>'
+        f'<a href="{e(bundle["site"]["phoneHref"])}">{e(bundle["site"]["phone"])}</a>'
         f'<a href="{e(bundle["site"]["whatsapp"])}" rel="noopener noreferrer">{e(ui(bundle, lang, "whatsapp"))}</a>'
         f'{cv_links(assets, lang)}'
         f'<a href="#igor">{e(ui(bundle, lang, "publicStills"))}</a>'
@@ -2145,9 +2150,10 @@ def llms_txt(bundle) -> str:
         f"LinkedIn: {bundle['site']['linkedin']}",
         f"GitHub: {bundle['site']['github']}",
         f"Email: {bundle['site']['email']}",
+        f"Phone: {bundle['site']['phone']}",
         f"WhatsApp: {bundle['site']['whatsapp']}",
         "",
-        "This site publishes his public career only. The email and WhatsApp link above are the contact details he approved from his résumé. It has no contact form.",
+        "This site publishes his public career only. The email, phone, and WhatsApp link above are the contact details he approved from his résumé. It has no contact form.",
         "",
         "## Summary",
         "",
@@ -2193,6 +2199,10 @@ def llms_full(bundle) -> str:
         f"# {profile['name']}",
         "",
         text(profile["description"], "en"),
+        "",
+        f"Email: {bundle['site']['email']}",
+        f"Phone: {bundle['site']['phone']}",
+        f"LinkedIn: {bundle['site']['linkedin']}",
         "",
         "## About",
         "",
