@@ -386,17 +386,32 @@ PORTRAIT_CAPTION = {
 }
 
 
+def jpeg_size(data: bytes) -> tuple[int, int]:
+    """Width and height from a JPEG header, no image library needed."""
+    i = 2
+    while i + 9 < len(data):
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+            i += 2
+            continue
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+        i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
+    raise SystemExit("could not read portrait JPEG size")
+
+
 def write_stable_portrait(assets: dict, assets_dir: Path) -> None:
     """Unhashed JPEG copy of the hero portrait at a stable URL for search and AI."""
-    from PIL import Image
-
-    src = ASSETS / "photos" / "igor-1.png"
+    src = ASSETS / "photos" / PORTRAIT_FILE
     if not src.is_file():
         return
-    with Image.open(src) as im:
-        im = im.convert("RGB")
-        im.save(assets_dir / PORTRAIT_FILE, "JPEG", quality=92, progressive=True, optimize=True)
-        assets["portrait_jpg"] = {"href": "/assets/" + PORTRAIT_FILE, "w": im.width, "h": im.height}
+    data = src.read_bytes()
+    (assets_dir / PORTRAIT_FILE).write_bytes(data)
+    w, h = jpeg_size(data)
+    assets["portrait_jpg"] = {"href": "/assets/" + PORTRAIT_FILE, "w": w, "h": h}
 
 
 def portrait_image_object(bundle, lang: str):
