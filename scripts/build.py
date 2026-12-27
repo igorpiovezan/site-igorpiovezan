@@ -379,6 +379,58 @@ def ga_script(measurement_id: str) -> str:
 </script>"""
 
 
+PORTRAIT_FILE = "igor-agenor-piovezan.jpg"
+PORTRAIT_CAPTION = {
+    "en": "Igor Agenor Piovezan, CTO at Segware",
+    "pt-BR": "Igor Agenor Piovezan, CTO na Segware",
+}
+
+
+def jpeg_size(data: bytes) -> tuple[int, int]:
+    """Width and height from a JPEG header, no image library needed."""
+    i = 2
+    while i + 9 < len(data):
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+            i += 2
+            continue
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+        i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
+    raise SystemExit("could not read portrait JPEG size")
+
+
+def write_stable_portrait(assets: dict, assets_dir: Path) -> None:
+    """Unhashed JPEG copy of the hero portrait at a stable URL for search and AI."""
+    src = ASSETS / "photos" / PORTRAIT_FILE
+    if not src.is_file():
+        return
+    data = src.read_bytes()
+    (assets_dir / PORTRAIT_FILE).write_bytes(data)
+    w, h = jpeg_size(data)
+    assets["portrait_jpg"] = {"href": "/assets/" + PORTRAIT_FILE, "w": w, "h": h}
+
+
+def portrait_image_object(bundle, lang: str):
+    jpg = (bundle.get("_assets") or {}).get("portrait_jpg")
+    if not jpg:
+        return None
+    host = bundle["site"]["canonicalHost"]
+    url = host + jpg["href"]
+    return {
+        "@type": "ImageObject",
+        "@id": host + "/#portrait",
+        "url": url,
+        "contentUrl": url,
+        "width": jpg["w"],
+        "height": jpg["h"],
+        "caption": PORTRAIT_CAPTION["pt-BR" if lang == "pt-BR" else "en"],
+    }
+
+
 def json_ld(bundle, lang: str, page_url: str, title: str, description: str, og_url: str, portrait_url: str, assets=None) -> str:
     host = bundle["site"]["canonicalHost"]
     profile = bundle["profile"]
@@ -441,6 +493,9 @@ def json_ld(bundle, lang: str, page_url: str, title: str, description: str, og_u
     if award_list:
         person["award"] = award_list
     profile_page = page_url.rstrip("/") in {host, f"{host}/pt-br"}
+    portrait_obj = portrait_image_object(bundle, lang) if profile_page else None
+    if portrait_obj:
+        person["image"] = portrait_obj
     webpage = {
         "@type": ["WebPage", "ProfilePage"] if profile_page else "WebPage",
         "@id": page_url + "#webpage",
@@ -450,7 +505,7 @@ def json_ld(bundle, lang: str, page_url: str, title: str, description: str, og_u
         "isPartOf": {"@id": website_id},
         "about": {"@id": person_id},
         "inLanguage": "pt-BR" if lang == "pt-BR" else "en",
-        "primaryImageOfPage": og_url,
+        "primaryImageOfPage": portrait_obj if portrait_obj else og_url,
     }
     if profile_page:
         webpage["mainEntity"] = {"@id": person_id}
@@ -2001,7 +2056,18 @@ def sitemap(bundle, assets) -> str:
             )
             image_xml = ""
             if images:
-                image_xml = (
+                jpg = assets.get("portrait_jpg")
+                portrait_xml = ""
+                if jpg:
+                    cap = PORTRAIT_CAPTION[lang]
+                    portrait_xml = (
+                        "\n    <image:image>\n"
+                        f"      <image:loc>{e(host + jpg['href'])}</image:loc>\n"
+                        "      <image:title>Igor Agenor Piovezan</image:title>\n"
+                        f"      <image:caption>{e(cap)}</image:caption>\n"
+                        "    </image:image>"
+                    )
+                image_xml = portrait_xml + (
                     "\n    <image:image>\n"
                     f"      <image:loc>{e(hero)}</image:loc>\n"
                     "      <image:title>Igor Agenor Piovezan</image:title>\n"
@@ -2075,6 +2141,7 @@ def llms_txt(bundle) -> str:
         "Languages: English (primary), Portuguese (Brazil) at /pt-br/",
         "Location: São Paulo, Brazil",
         f"Role: {text(profile['jobTitle'], 'en')} at {profile['worksFor']['name']} ({profile['worksFor']['url']})",
+        *([f"Portrait: {host}/assets/{PORTRAIT_FILE}"] if bundle["_assets"].get("portrait_jpg") else []),
         f"LinkedIn: {bundle['site']['linkedin']}",
         f"GitHub: {bundle['site']['github']}",
         f"Email: {bundle['site']['email']}",
@@ -2284,6 +2351,7 @@ def build(env: str, out: Path) -> None:
         assets["portrait_w"] = portrait["width"]
         assets["portrait_h"] = portrait["height"]
         assets["portrait_alt"] = portrait.get("alt") or {}
+        write_stable_portrait(assets, assets_dir)
     for photo in media.get("photos") or []:
         pair = sharp_asset(ASSETS / photo["file"], assets_dir, photo["width"], photo["height"])
         if photo.get("avif"):
