@@ -42,6 +42,12 @@ CV_CONTACT_OK = {
     "assets/docs/usj-acafe-2015-1-edital-051-2014-aprovados.pdf",
 }
 PUBLISHED_EMAIL_FILES = {"content/site.json"}
+PUBLISHED_PHONE_FILES = {"content/site.json"}
+
+
+def published_phone() -> str:
+    site = json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
+    return site.get("phone") or ""
 
 
 def published_email() -> str:
@@ -66,6 +72,12 @@ def main() -> None:
                 others = [match.group(0) for match in pattern.finditer(text) if match.group(0) != allowed]
                 if others:
                     failures.append(f"{rel}: email")
+                continue
+            if label == "phone" and rel in PUBLISHED_PHONE_FILES and published_phone():
+                ok = {published_phone(), (json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8")).get("phoneHref") or "").replace("tel:", "")}
+                others = [m.group(0) for m in pattern.finditer(text) if m.group(0) not in ok]
+                if others:
+                    failures.append(f"{rel}: phone")
                 continue
             match = pattern.search(text)
             if match:
