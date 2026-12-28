@@ -1,6 +1,17 @@
 {
   "posts": [
     {
+      "kind": "own",
+      "date": "2026-12-26",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542455268773617664/",
+      "author": "Igor Agenor Piovezan",
+      "authorTitle": "CTO at Segware",
+      "title": "Em maio estive no Vale do Silício.",
+      "excerpt": "Em maio estive no Vale do Silício. Passei por Google, Meta, NVIDIA, Apple, Microsoft, Oracle, PlayStation, Electronic Arts (EA) e Salesforce, além de Stanford University, NASA Ames Research Center e o Computer History Museum, e participei de dois dias do AI Dev Summit, em South San Francisco.",
+      "imageOnly": false,
+      "featured": true
+    },
+    {
       "kind": "repost",
       "date": "2026-10-08",
       "url": "https://www.linkedin.com/feed/update/urn:li:activity:7514003325734920192/",
