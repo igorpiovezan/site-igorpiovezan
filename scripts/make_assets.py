@@ -36,7 +36,7 @@ def icon(size):
     draw = ImageDraw.Draw(image)
     margin = int(size * 0.08)
     draw.rounded_rectangle((margin, margin, size - margin, size - margin), radius=int(size * 0.12), outline=BRASS, width=max(2, size // 32))
-    draw.text((size / 2, size * 0.56), "IP", font=font(SERIF, int(size * 0.38)), fill=CREAM, anchor="mm")
+    draw.text((size / 2, size * 0.56), "IP", font=font(SERIF, int(size * 0.57)), fill=CREAM, anchor="mm")
     return image
 
 
