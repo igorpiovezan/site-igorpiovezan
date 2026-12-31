@@ -530,6 +530,27 @@ def json_ld(bundle, lang: str, page_url: str, title: str, description: str, og_u
     return f'<script type="application/ld+json">{payload}</script>'
 
 
+def language_script(path, alts, lang) -> str:
+    js = """(function(){
+document.addEventListener("click",function(e){
+var a=e.target.closest&&e.target.closest(".lang a");
+if(!a)return;
+var l=(a.getAttribute("lang")||"").toLowerCase().indexOf("pt")===0?"pt-br":"en";
+try{localStorage.setItem("lang",l);}catch(err){
+if(l==="en"){var u=new URL(a.href);u.searchParams.set("lang","en");a.href=u.href;}
+}
+},true);"""
+    if lang == "en" and path != "/404.html":
+        js += """
+var saved=null;
+try{saved=localStorage.getItem("lang");}catch(e){}
+var l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();
+if(saved===null&&l.indexOf("pt")===0&&location.hash!=="#nolang"&&!new URLSearchParams(location.search).has("lang")&&!/bot|crawl|spider|slurp|google-inspectiontool|googleother|mediapartners-google|lighthouse|facebookexternalhit|chatgpt-user|perplexity|claude-|anthropic|grokagent|embedly/i.test(navigator.userAgent||"")){
+location.replace(TARGET+location.search+location.hash);
+}""".replace("TARGET", json.dumps(alts["pt-BR"]))
+    return "<script>" + js + ";})();</script>"
+
+
 def head(bundle, *, lang, title, description, path, robots, css, ga, assets) -> str:
     site = bundle["site"]
     host = site["canonicalHost"]
@@ -562,6 +583,7 @@ def head(bundle, *, lang, title, description, path, robots, css, ga, assets) -> 
         '<meta name="theme-color" content="#10211e">',
         '<meta name="color-scheme" content="light dark">',
         '<meta name="referrer" content="strict-origin-when-cross-origin">',
+        language_script(path, alts, lang),
         '<meta property="og:site_name" content="Igor Agenor Piovezan">',
         f'<meta property="og:type" content="{"profile" if path in ("/", "/pt-br/") else "website"}">',
         f'<meta property="og:title" content="{e(title)}">',
