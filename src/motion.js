@@ -345,7 +345,9 @@
     layer.className = "sky";
     layer.setAttribute("aria-hidden", "true");
     host.appendChild(layer);
-    var uid = 0, timer = 0, current = null, wait = 0;
+    var uid = 0, timer = 0, current = null, started = 0;
+    var starMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var previous = null;
 
     function svg(len, tall, id) {
       var cy = tall / 2, head = len - tall * 0.42, r = tall * 0.4, core = tall > 50 ? 2.6 : 2.1;
@@ -373,7 +375,7 @@
     }
 
     function spawn() {
-      if (current || document.hidden) return;
+      if (current || document.hidden || starMedia.matches) return;
       var r = Math.random;
       var W = host.clientWidth, H = host.clientHeight;
       var mobile = W < 800;
@@ -384,6 +386,17 @@
       var drop = run * Math.tan(angle * Math.PI / 180);
       var sx = -run * 0.15 + r() * Math.max(0, W + run * 0.3 - run);
       var y0 = top + r() * Math.max(0, bottom - top - drop);
+      if (previous && Math.abs(angle - previous.angle) < 3) {
+        angle = angle < 23 ? angle + 4 : angle - 4;
+        drop = run * Math.tan(angle * Math.PI / 180);
+        y0 = top + r() * Math.max(0, bottom - top - drop);
+      }
+      if (previous && Math.abs(y0 - previous.y) < H * 0.04) {
+        var maxY = top + Math.max(0, bottom - top - drop);
+        var shift = (y0 - top < maxY - y0) ? 1 : -1;
+        y0 = Math.max(top, Math.min(maxY, y0 + shift * H * 0.06));
+      }
+      previous = { angle: angle, y: y0 };
       var len = Math.round(run * (0.55 + r() * 0.2));
       var tall = mobile ? 44 : 60;
       var el = document.createElement("div");
@@ -402,31 +415,57 @@
       el.addEventListener("animationend", function () {
         if (el.parentNode) el.parentNode.removeChild(el);
         if (current === el) current = null;
-        later(6000 + Math.random() * 4000);
+        if (!starMedia.matches) later(6000 + Math.random() * 12000);
       });
       layer.appendChild(el);
     }
 
+    var remaining = 1200 + Math.random() * 800;
+
     function later(ms) {
-      wait = ms;
+      remaining = ms;
       window.clearTimeout(timer);
+      timer = 0;
+      if (document.hidden || starMedia.matches) return;
+      started = Date.now();
       timer = window.setTimeout(function () { timer = 0; spawn(); }, ms);
+    }
+
+    function pauseStar() {
+      if (timer) {
+        window.clearTimeout(timer);
+        timer = 0;
+        remaining = Math.max(0, remaining - (Date.now() - started));
+      }
     }
 
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) {
-        if (timer) { window.clearTimeout(timer); timer = 0; }
+        pauseStar();
         if (current) current.style.animationPlayState = "paused";
-      } else {
+      } else if (!starMedia.matches) {
         if (current) current.style.animationPlayState = "running";
-        else if (!timer) later(Math.max(300, wait));
+        else if (!timer) later(Math.max(300, remaining));
       }
     });
 
-    later(1200 + Math.random() * 800);
+    function starPreferenceChanged() {
+      if (starMedia.matches) {
+        pauseStar();
+        if (current && current.parentNode) current.parentNode.removeChild(current);
+        current = null;
+      } else if (!current && !timer) {
+        later(6000 + Math.random() * 12000);
+      }
+    }
+    if (starMedia.addEventListener) starMedia.addEventListener("change", starPreferenceChanged);
+    else if (starMedia.addListener) starMedia.addListener(starPreferenceChanged);
+
+    later(remaining);
     host.replayMeteor = function () {
-      if (current) return;
+      if (current || document.hidden || starMedia.matches) return;
       window.clearTimeout(timer);
+      timer = 0;
       spawn();
     };
   }
@@ -1011,4 +1050,92 @@
       }
     }
   }
+})();
+
+
+/* Independent, subtle repeats for the portrait and hero. */
+(function () {
+  var hero = document.querySelector(".hero");
+  if (!hero || !window.matchMedia) return;
+  var media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var paused = [];
+  var effects = [];
+
+  function randomDelay() { return 6000 + Math.random() * 12000; }
+
+  function effect(play, stop) {
+    var fx = { timer: 0, remaining: randomDelay(), started: 0, play: play, stop: stop };
+    fx.resume = function () {
+      if (fx.timer || document.hidden || media.matches) return;
+      fx.started = Date.now();
+      fx.timer = window.setTimeout(function () {
+        fx.timer = 0;
+        if (document.hidden || media.matches) return;
+        if (!document.hidden) fx.play();
+        fx.remaining = randomDelay();
+        fx.resume();
+      }, fx.remaining);
+    };
+    fx.pause = function () {
+      if (!fx.timer) return;
+      window.clearTimeout(fx.timer);
+      fx.timer = 0;
+      fx.remaining = Math.max(0, fx.remaining - (Date.now() - fx.started));
+    };
+    effects.push(fx);
+    fx.resume();
+    return fx;
+  }
+
+  var portrait = hero.querySelector(".portrait.is-photo .portrait-frame");
+  if (portrait) {
+    var flip = false;
+    effect(function () {
+      flip = !flip;
+      portrait.classList.toggle("shine-a", flip);
+      portrait.classList.toggle("shine-b", !flip);
+    }, function () {
+      portrait.classList.remove("shine-a", "shine-b");
+    });
+  }
+
+
+
+  function stopAll() {
+    for (var i = 0; i < effects.length; i++) {
+      effects[i].pause();
+      effects[i].stop();
+    }
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      for (var i = 0; i < effects.length; i++) effects[i].pause();
+      if (hero.getAnimations) {
+        var anims = hero.getAnimations({ subtree: true });
+        for (var j = 0; j < anims.length; j++) {
+          if (anims[j].playState === "running" &&
+              (anims[j].animationName === "sheen" || anims[j].animationName === "sheen-repeat")) {
+            anims[j].pause();
+            paused.push(anims[j]);
+          }
+        }
+      }
+    } else {
+      for (var k = 0; k < paused.length; k++) {
+        if (!media.matches) {
+          try { paused[k].play(); } catch (err) {}
+        }
+      }
+      paused = [];
+      for (var m = 0; m < effects.length; m++) effects[m].resume();
+    }
+  });
+
+  function preferenceChanged() {
+    if (media.matches) stopAll();
+    else for (var i = 0; i < effects.length; i++) effects[i].resume();
+  }
+  if (media.addEventListener) media.addEventListener("change", preferenceChanged);
+  else if (media.addListener) media.addListener(preferenceChanged);
 })();

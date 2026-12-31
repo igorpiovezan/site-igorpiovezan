@@ -2011,3 +2011,17 @@ figure.photo { margin: 0; }
     color: #000;
   }
 }
+
+/* Random repeats: only transform and opacity change. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sheen-repeat {
+    from { transform: translateX(-130%); }
+    to { transform: translateX(130%); }
+  }
+  .portrait.is-photo .portrait-frame.shine-a::after {
+    animation: sheen 1.5s var(--ease) both;
+  }
+  .portrait.is-photo .portrait-frame.shine-b::after {
+    animation: sheen-repeat 1.5s var(--ease) both;
+  }
+}
