@@ -672,6 +672,12 @@
         "logo": "prometheus"
       },
       {
+        "name": "New Relic"
+      },
+      {
+        "name": "Datadog"
+      },
+      {
         "name": "Azure",
         "logo": "azure"
       },

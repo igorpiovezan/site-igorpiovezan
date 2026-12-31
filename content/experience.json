@@ -395,6 +395,8 @@
         "Hive",
         "Grafana",
         "Prometheus",
+        "New Relic",
+        "Datadog",
         "InfluxDB"
       ]
     },
@@ -635,6 +637,8 @@
         "WebSocket",
         "Grafana",
         "Prometheus",
+        "New Relic",
+        "Datadog",
         "React",
         "Angular",
         "Ionic",
